@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="4-chapter4md">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — <a href="chapter4.html">chapter4.md</a></h1>
+<h2 id="_1">开篇段落</h2>
+<p>本章致力于将抛物型偏微分方程应用于计算机视觉中的核心任务——图像去噪。我们首先回顾最基础的<strong>线性各向同性扩散（热方程）</strong>，并分析其作为高斯滤波的数学本质和局限性。随后，我们将引入本章的核心内容：<strong>各向异性扩散 (Anisotropic Diffusion)</strong>，特别是经典的 Perona–Malik (P-M) 模型。该模型通过设计依赖于局部图像结构的扩散系数，实现了<strong>边缘保持</strong>的去噪效果。本章不仅探讨模型的数学构建，还将深入分析其数值实现中的关键挑战，特别是稳定性问题。</p>
+<hr />
+<h2 id="41">4.1 图像去噪问题与噪声模型</h2>
+<p>图像去噪是一个经典的逆问题，旨在从含噪观测 $I_0$ 中恢复原始的清晰图像 $I$。数学上通常表示为：
+$$I_0(\mathbf{x}) = I(\mathbf{x}) + \eta(\mathbf{x}), \quad \mathbf{x} \in \Omega \subset \mathbb{R}^2$$
+PDE 驱动的方法将去噪视为一个<strong>时间演化过程</strong> $I(\mathbf{x}, t)$，其中 $I(\mathbf{x}, t=0) = I_0(\mathbf{x})$，目标是让 $I(\mathbf{x}, t)$ 随着 $t \to \infty$ 时趋向于一个更平滑、更接近 $I$ 的解。</p>
+<h3 id="_2">常见的噪声模型</h3>
+<ol>
+<li><strong>加性高斯白噪声 (AWGN):</strong> $\eta(\mathbf{x})$ 服从均值为零、方差为 $\sigma^2$ 的高斯分布。这是大多数基于 PDE/变分法（特别是基于 $L_2$ 范数损失）的模型首要处理的目标。</li>
+<li><strong>乘性噪声 / 斑点噪声 (Speckle Noise):</strong> 常见于合成孔径雷达 (SAR) 图像，其强度与图像局部亮度有关。</li>
+<li><strong>椒盐噪声 (Impulse Noise):</strong> 随机出现的异常高值或低值像素。这种噪声通常由基于统计排序的方法（如中值滤波）处理效果更好，或通过基于 $L_1$ 范数的全变差模型（见第 5 章）处理。</li>
+</ol>
+<h2 id="42">4.2 线性各向同性扩散：热方程与高斯平滑</h2>
+<h3 id="_3">物理基础与数学形式</h3>
+<p>线性各向同性扩散由热方程描述：
+$$\frac{\partial I}{\partial t} = \Delta I$$
+其中 $\Delta I = \frac{\partial^2 I}{\partial x^2} + \frac{\partial^2 I}{\partial y^2}$ 是拉普拉斯算子。</p>
+<p><strong>物理意义：</strong> 这个方程基于<strong>能量守恒</strong>和<strong>傅里叶热传导定律（或菲克扩散定律）</strong>。它描述了热量（在图像中即像素强度）如何从局部高浓度区域流向低浓度区域，直到整个区域达到热平衡。
+$$ \frac{\partial I}{\partial t} = - \nabla \cdot \mathbf{J} $$
+其中 $\mathbf{J} = -\nabla I$ 是热流密度向量（Flux）。热方程假设热流正比于温度梯度，且比例系数（扩散系数）恒定为 1。</p>
+<h3 id="_4">稳态解与尺度空间</h3>
+<ol>
+<li>
+<p><strong>高斯滤波等价性 (Fundamental Solution):</strong> 热方程的解 $I(\mathbf{x}, t)$ 可以通过将初始条件 $I_0(\mathbf{x})$ 与一个方差 $\sigma^2 = 2t$ 的高斯核 $G(\mathbf{x}, t)$ 卷积得到：
+$$I(\mathbf{x}, t) = I_0(\mathbf{x}) * G(\mathbf{x}, t)$$
+这意味着运行热方程 $t$ 秒，等价于对图像进行标准差为 $\sqrt{2t}$ 的高斯平滑。时间 $t$ 在此扮演了<strong>尺度参数</strong>的角色。</p>
+</li>
+<li>
+<p><strong>尺度空间 (Scale-Space):</strong> 由 Lindeberg 提出的尺度空间理论证明，线性扩散是生成多尺度图像表示的唯一满足因果律、齐次性等基本要求的线性方法。</p>
+</li>
+<li>
+<p><strong>局限性：</strong> 线性扩散是各向同性 (Isotropic) 的——它在所有空间方向上以相同的速度平滑。因此，它无法区分高频噪声和高频边缘，导致在去除噪声的同时，边缘也被模糊。</p>
+</li>
+</ol>
+<h2 id="43">4.3 傅里叶视角下的扩散机制</h2>
+<p>通过傅里叶变换，我们可以清晰地看到线性扩散作为低通滤波器的机制。
+$$\frac{\partial I}{\partial t} = \Delta I \xrightarrow{\mathcal{F}} \frac{\partial \hat{I}(\omega)}{\partial t} = -|\omega|^2 \hat{I}(\omega)$$
+其中 $\omega = (\omega_x, \omega_y)$ 是频率向量。该一阶常微分方程的解是：
+$$\hat{I}(\omega, t) = \hat{I}_0(\omega) \exp(-|\omega|^2 t)$$
+<strong>分析：</strong></p>
+<ol>
+<li><strong>高频衰减：</strong> 于高频分量（即 $|\omega|$ 很大，对应于噪声和细微纹理），衰减因子 $\exp(-|\omega|^2 t)$ 接近零，其频谱能量被迅速抹去。</li>
+<li><strong>低频保留：</strong> 对于低频分量（即 $|\omega|$ 接近零，对应于图像的大致结构），衰减因子接近 1，结构信息得以保留。</li>
+</ol>
+<p>这种均匀的指数衰减是线性扩散模糊边缘的根本原因。</p>
+<h2 id="44-peronamalik">4.4 各向异性扩散：Perona–Malik 模型</h2>
+<p>为了实现<strong>边缘保持</strong>，扩散过程必须是<strong>非线性和各向异性</strong>的。Perona 和 Malik (1990) 提出通过控制扩散系数 $c$ 来实现：
+$$\frac{\partial I}{\partial t} = \nabla \cdot \left( c(|\nabla I|) \nabla I \right)$$</p>
+<h3 id="j">扩散通量 $J$ 的控制</h3>
+<p>关键在于重新定义热流密度 $\mathbf{J}$：
+$$\mathbf{J}(\mathbf{x}, t) = c(|\nabla I|) \nabla I$$</p>
+<ol>
+<li><strong>各向同性（线性）：</strong> $c=1$，通量仅取决于梯度 $\nabla I$。</li>
+<li><strong>各向异性（P-M）：</strong> $c$ 取决于局部梯度强度 $s=|\nabla I|$。</li>
+</ol>
+<p><strong>几何解释：</strong></p>
+<ul>
+<li>梯度 $\nabla I$ 总是垂直于图像的<strong>等值线（Level Set）</strong>。</li>
+<li>在边缘处，等值线密集， $|\nabla I|$ 很大。我们希望在垂直于边缘的方向（即法线方向）停止平滑。</li>
+<li>P-M 模型通过令 $c(|\nabla I|)$ 在 $|\nabla I|$ 大时趋于零，使得法线方向的通量 $J_{\mathbf{n}}$ 大幅下降，从而抑制了跨越边缘的扩散。</li>
+</ul>
+<p><strong>ASCII Diagram 几何分解:</strong>
+假设水平线是图像的等值线 $I(x, y)=C$.</p>
+<div class="codehilite"><pre><span></span><code>       &lt;-- 法线方向 (n)  &lt;-- 跨越边缘，应停止扩散
+--- 边缘 (Level Set) ---
+       I(x) 梯度大
+--- 边缘 (Level Set) ---
+       ^
+       |
+       切线方向 (t)     &lt;-- 沿着边缘，应允许平滑噪声
+</code></pre></div>
+
+<h2 id="45">4.5 扩散系数设计：边缘保持和平滑的折中</h2>
+<p>扩散函数 $c(s)$ 的设计是 P-M 模型成功的核心。它是一个平滑函数，将梯度强度 $s=|\nabla I|$ 映射到 $[0, 1]$ 范围内的扩散权重。</p>
+<h3 id="p-m">经典 P-M 扩散函数</h3>
+<p>均需要一个关键参数 $K &gt; 0$，作为区分噪声度和边缘梯度的阈值。</p>
+<ol>
+<li>
+<p><strong>指数衰减型 ($c_1$)：</strong>
+$$c_1(s) = e^{-(s/K)^2}$$
+衰减速度快，当 $s$ 稍大于 $K$ 时，扩散几乎停止。它提供了更强的边缘保护，但对噪声或纹理的轻微误判可能导致<strong>阶梯效应</strong>（Staircasing）或病态（见 4.6）。</p>
+</li>
+<li>
+<p><strong>平方反比衰减型 ($c_2$)：</strong>
+$$c_2(s) = \frac{1}{1+(s/K)^2}$$
+衰减速度较慢（多项式衰减）。即使在强边缘处，也会保留微小的扩散。通常在数值上更稳定，且在纹理区域的处理上更为温和。</p>
+</li>
+</ol>
+<h3 id="k-rule-of-thumb">K 值的选择策略 (Rule-of-Thumb)</h3>
+<p>$K$ 值是模型的唯一自由参数，其选择至关重要：</p>
+<ul>
+<li>如果 $K$ 太小，它会把噪声视为边缘，扩散不足。</li>
+<li>如果 $K$ 太大，它会把边缘视为噪声，扩散过度（退化为高斯模糊）。</li>
+</ul>
+<p><strong>Rule-of-Thumb:</strong> $K$ 应设置为图像梯度幅度直方图中，略高于主要噪声梯度的位置。常见的启发式方法是：
+$$K \approx \text{Percentile}_{90\%} (|\nabla I_0|)$$
+即取初始图像梯度幅度的 90% 分位数。这假设前 90% 的梯度变化是噪声或平坦区域，而后 10% 属于强边缘。</p>
+<h2 id="46">4.6 数值实现：稳定性与隐式方法</h2>
+<p>P-M 方程是一种<strong>非线性、强耦合</strong>的抛物型 PDE。其数值实现必须面对其内在的<strong>病态性 (ill-posedness)</strong> 和由此带来的数值稳定性挑战。</p>
+<h3 id="461">4.6.1 离散化空间算子</h3>
+<p>我们使用有限差分法离散化空间导数。对于 $\frac{\partial I}{\partial t} = \nabla \cdot (c(|\nabla I|) \nabla I)$，离散后的 $\nabla \cdot (\mathbf{J})$ 项在像素 $(i, j)$ 处涉及到四个相邻通量的净流入：
+$$ (\nabla \cdot \mathbf{J})_{i, j} \approx J_{i+1/2, j} - J_{i-1/2, j} + J_{i, j+1/2} - J_{i, j-1/2} $$
+其中，通量 $J$ 必须在像素间的<strong>半整数</strong>位置计算（例如 $J_{i+1/2, j}$ 是连接 $(i, j)$ 和 $(i+1, j)$ 的通量），确保<strong>通量守恒 (Flux Conservation)</strong>。</p>
+<h3 id="462-explicit-scheme">4.6.2 显式时间步进 (Explicit Scheme)</h3>
+<p>$$I^{n+1}_{i, j} = I^n_{i, j} + \Delta t \cdot (\nabla \cdot \mathbf{J}^n)_{i, j}$$
+其中 $\mathbf{J}^n = c(|\nabla I^n|) \nabla I^n$。</p>
+<p><strong>挑战：数值不稳定与病态性</strong>
+P-M 模型在数学上在某些区域具有<strong>后向扩散 (Backward Diffusion)</strong> 的性质，这意味着它会放大高频信息，而不是平滑它们。在数值实现中，显式方案的稳定性受限于 $\Delta t \le C (\Delta x)^2$，且由于 $c(|\nabla I|)$ 的非线性特性，实际的 $C$ 值很难确定。如果 $\Delta t$ 稍大，极可能导致局部像素振荡并最终爆炸。</p>
+<h3 id="463">4.6.3 鲁棒的半隐式 / 全隐式方案</h3>
+<p>为了解决稳定性问题，通常采用隐式或半隐式方法，这能允许更大的时间步长 $\Delta t$。</p>
+<p><strong>半隐式方法 (Semi-Implicit Scheme):</strong>
+我们只将非线性部分（扩散系数 $c$）固定在时间步 $n$，而将线性扩散项 $\nabla I$ 升级到时间步 $n+1$:
+$$ \frac{I^{n+1} - I^n}{\Delta t} = \nabla \cdot \left( c(|\nabla I^n|) \nabla I^{n+1} \right) $$
+整理后得到关于 $I^{n+1}$ 的线性方程组：
+$$\left( I - \Delta t \cdot \nabla \cdot \left( c(|\nabla I^n|) \nabla (\cdot) \right) \right) I^{n+1} = I^n$$
+这是一个稀疏线性系统 $A I^{n+1} = I^n$。虽然每一步都需要解一个线性系统（如使用共轭梯度法或迭代法），但这提供了远优于显式方案的稳定性，并且通常是实现 P-M 扩散的首选方法。</p>
+<h2 id="47-tv">4.7 非线性扩散与 TV（全变差）去噪之间的关系</h2>
+<p>P-M 扩散可以看作是变分能量最小化方法的一种近似或前身。</p>
+<p><strong>全变差 (TV) Denoising：</strong> 是一种基于能量泛函 $E_{\text{TV}}(I)$ 的去噪方法（见第 5 章）：
+$$E_{\text{TV}}(I) = \underbrace{\int |\nabla I| d\mathbf{x}}_{\text{正则项}} + \underbrace{\frac{\lambda}{2} \int (I - I_0)^2 d\mathbf{x}}_{\text{数据保真项}}$$
+TV 模型的<strong>梯度流</strong>（欧拉-拉格朗日方程的负梯度流）定义了图像从 $I_0$ 演化到最小能量状态的路径。这个梯度流 PDE 为：
+$$\frac{\partial I}{\partial t} = \nabla \cdot \left( \frac{\nabla I}{|\nabla I|} \right) + \lambda (I_0 - I)$$</p>
+<h3 id="_5">扩散系数的对比</h3>
+<p>| 模型 | 扩散系数 $c(|\nabla I|)$ | 性质 | 特点 |</p>
+<p>| 模型 | 扩散系数 $c(|\nabla I|)$ | 性质 | 特点 |
+| :--- | :--- | :--- | :--- |
+| <strong>热方程</strong> | $c = 1$ | 线性，各向同性 | 均匀平滑，模糊边缘。 |
+| <strong>Perona-Malik</strong> | $c_{PM} = e^{-(s/K)^2}$ 或 $\frac{1}{1+(s/K)^2}$ | 非线性，各向异性 | 边缘保持，但数学上病态。 |
+| <strong>TV 扩散</strong> | $c_{TV} = \frac{1}{|\nabla I|}$ | 非线性，强各向异性 | 稳态解是分段常数，数学上良态。 |</p>
+<p>TV 模型的扩散系数在 $|\nabla I| \to \infty$ 时趋近于零，在强边缘处停止平滑；但在 $|\nabla I| \to 0$ 时趋向无穷大，因此需要在数值实现中引入正则化参数 $\epsilon$（如 $1/\sqrt{|\nabla I|^2 + \epsilon^2}$）来避免奇异性。</p>
+<h2 id="48-cnn">4.8 与卷积神经网络（CNN）滤波的对比与联系</h2>
+<p>经典的 PDE 模型，特别是各向异性扩散和 TV 最小化，为图像处理提供了结构化的<strong>低层视觉先验</strong>：即“图像应该由平滑区域和清晰边缘构成”。</p>
+<ul>
+<li><strong>PDE 模型优势：</strong> 可解释性强，参数（$K, \lambda, t$）具有明确的物理意义或几何意义，鲁棒性高。</li>
+<li><strong>CNN 模型优势：</strong> 通过大规模数据训练，能够学习到更复杂的、非局部的先验知识，性能通常超越传统模型。</li>
+</ul>
+<p><strong>联系：深度展开 (Deep Unfolding)</strong>
+现代研究将 PDE 的迭代求解器视为一种神经网络结构。例如，一个 TV 最小化或 P-M 扩散的 $N$ 次迭代可以被“展开”成一个 $N$ 层的网络。在这个网络中，扩散系数 $c(|\nabla I|)$ 或正则化参数 $\lambda$ 不再是固定值，而是作为网络权重，通过反向传播进行端到端的学习。这结合了 PDE 的数学保证（结构）和深度学习的灵活数据驱动能力。</p>
+<hr />
+<h2 id="49-rule-of-thumb">4.9 Rule-of-Thumb</h2>
+<p>| 概念 | Rule-of-Thumb |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">Rule-of-Thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PDE 建模噪声</strong></td>
+<td style="text-align: left;">PDE 去噪模型最擅长处理<strong>加性高斯白噪声</strong>，因为它直接源于最小化 $L_2$ 数据保项（与热方程的联系）。对于椒盐噪声，请优先考虑中值滤波或 $L_1$ 范数的 TV 模型。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>时间步长 $\Delta t$</strong></td>
+<td style="text-align: left;">在实现各向异性扩散时，永远不要相信显式方案的稳定性。对于 P-M 模型，使用<strong>半隐式或全隐式</strong>方案是工程实践的标准，即使计算代价更高。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>边缘阈值 $K$</strong></td>
+<td style="text-align: left;">设定 $K$ 值时，应首先对含噪图像的梯度幅值 $</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>迭代次数 $T$</strong></td>
+<td style="text-align: left;">迭代次数 $T$ 越大，平滑效果越强。线性扩散中 $T$ 对应 $\sigma^2/2$。对于 P-M 扩散，通常选择一个适中的 $T$，因为过度迭代会放大“阶梯效应”。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="410">4.10 本章小结</h2>
+<p>本章详细分析了扩散方程在图像去噪中的应用。我们首先明确了线性扩散（热方程）作为各向同性平滑器的局限性。随后，核心关注点转移到<strong>各向异性扩散</strong>的原理：通过设计依赖于图像局部梯度 $s=|\nabla I|$ 的扩散系数 $c(s)$，实现了在平坦区域平滑噪声，在强边缘区域停止扩散的目标。我们讨论了两种经典的 P-M 扩散函数，并强调了在数值实现中必须采用半隐式方法来应对 P-M 方程的病态性和刚性。最后，我们梳理了 P-M 扩散和更鲁棒的全变差 (TV) 梯度流之间的数学联系和差异。</p>
+<p><strong>关键公式：</strong></p>
+<ul>
+<li>P-M 扩散方程：$\frac{\partial I}{\partial t} = \nabla \cdot (c(|\nabla I|) \nabla I)$</li>
+<li>TV 扩散系数（非正则化）：$c_{TV} = 1/|\nabla I|$</li>
+</ul>
+<hr />
+<h2 id="411">4.11 习题与参考答案（答案折叠）</h2>
+<h3 id="basic-questions">基础题 (Basic Questions)</h3>
+<p><strong>B1. 线性扩散与边界条件</strong>
+在线性扩散（热方程）中，如果对图像边界使用 Dirichlet 边界条件，即固定边界像素 $I|_{\partial \Omega} = I_B$，这对最终的稳态解 $I_{\infty}$ 有何影响？如果 $t \to \infty$，图像的内部区域将呈什么形态？</p>
+<p><strong>Hint:</strong> 稳态解 $I_{\infty}$ 是调和函数，它由边界值完全决定。</p>
+<details>
+<summary>查看答案</summary>
+<p>稳态解 $I_{\infty}$ 必须满足 $\Delta I_{\infty} = 0$，且在边界上等于 $I_B$。如果边界 $I_B$ 是非恒定的（例如，图像边缘有结构），那么 $I_{\infty}$ 将是满足边界条件的、没有局部极大值或极小值的<strong>最平滑插值</strong>（即调和插值）。这意味着图像的内部结构（如纹理和细节）将完全消失，只留下由边界值平滑过渡形成的形态。因此，Dirichlet 边界条件通常不适用于需要保留边界附近信息的去噪任务。</p>
+</details>
+<p><strong>B2. 离散化中的通量守恒</strong>
+在数值实现各向异性扩散时，为什么要求在计算 $\nabla \cdot (c \nabla I)$ 散度时，扩散系数 $c$ 和梯度 $\nabla I$ 必须在空间上采用<strong>交错网格 (staggered grid)</strong> 的思想，即在半整数位置计算？</p>
+<p><strong>Hint:</strong> 这与离散化过程是否保持能量（或强度）的入和输出平衡有关。</p>
+<details>
+<summary>查看答案</summary>
+<p>采用交错网格是为了确保<strong>离散通量守恒</strong>。微分方程 $\frac{\partial I}{\partial t} = -\nabla \cdot \mathbf{J}$ 本质上是守恒律。在离散化中：</p>
+<ol>
+<li>如果 $c$ 和 $\nabla I$ 都在中心点 $(i, j)$ 计算，然后用中心差分计算散度，通量 $J$ 在像素边界上会不匹配。</li>
+<li>通过在像素 $(i, j)$ 和 $(i+1, j)$ 之间的边界上计算通量 $J_{i+1/2, j}$，我们可以精确地表示从一个像素流向另一个像素的净强度变化。这保证了在离散系统层面，像素强度的总变化等于边界上的净通量，从而模拟了物理上的能量守恒特性。</li>
+</ol>
+</details>
+<p><strong>B3. $K$ 值与噪声的关系</strong>
+假设图像中的高斯噪声的标准差为 $\sigma_n$。在使用 P-M 模型时，如果 $K$ 值远小于 $|\nabla I|$ 的平均噪声幅度，去噪过程会发生什么？为什么这有时被认为是“危险的”？</p>
+<p><strong>Hint:</strong> $K$ 值过小意味着大多数像点，包括噪声区域，都被视为边缘。</p>
+<details>
+<summary>查看答案</summary>
+<p>如果 $K$ 值远小于平均噪声幅度，那么在图像的平坦区域，即使是微小的噪声梯度 $|\nabla I| \approx \sigma_n$ 也将满足 $|\nabla I| \gg K$。这意味着扩散系数 $c(|\nabla I|)$ 将趋近于零。
+结果是：<strong>扩散过程几乎停止</strong>。去噪效果极差，因为噪声没有被平滑。
+这被认为是“危险的”，因为 P-M 模型在 $c \to 0$ 时，方程可能局部趋向于后向扩散，虽然数值可能不会爆炸，但其演化方向与所需的平滑相反，导致不稳定或解的质量非常差。</p>
+</details>
+<p><strong>B4. TV 去噪的平滑极限</strong>
+全变差去噪的扩散系数 $c_{TV} = 1/|\nabla I|$ 在 $|\nabla I| \to 0$ 时趋向于无穷大。为什么这种看似不稳定的系数，反而使得 TV 模型在数学上是<strong>良态 (well-posed)</strong> 的？（无需考虑 $\epsilon$ 正则化）</p>
+<p><strong>Hint:</strong> TV 去噪的扩散项 $\nabla \cdot (1/|\nabla I| \nabla I)$ 实际上是曲率流（Mean Curvature Motion）。</p>
+<details>
+<summary>查看答案</summary>
+<p>TV 去噪的扩散项 $\nabla \cdot \left( \frac{\nabla I}{|\nabla I|} \right)$ 等价于<strong>平均曲率流 (Mean Curvature Motion)</strong>。
+在数学上，平均曲率流具有良好的性质：它只允许界面（边缘）垂直于自身方向移动，且速度正比于局部曲率。曲率流是<strong>良态的</strong>，它将界面最短化。
+虽然系数 $1/|\nabla I|$ 具有奇异性，但整个微分算子 $\nabla \cdot (\nabla I / |\nabla I|)$ 是一个几何良态的算子。它确保了能量 $E_{\text{TV}}$ 持续下降，并且不会出现 P-M 模型中的后向扩散区域。这种奇异性只是数值实现中的挑战，而非物理/几何上的缺陷。</p>
+</details>
+<hr />
+<h3 id="challenge-questions">挑战题 (Challenge Questions)</h3>
+<p><strong>C1. 结构张量与各向异性扩散</strong>
+如何使用<strong>结构张量 (Structure Tensor)</strong> $J = \nabla I (\nabla I)^T$ 来指导各向异性扩散，以实现比 P-M 模型更精细的边缘感知？请描述基本思路，并说明这种方法如何自然地分离出边缘的法线和切线方向。</p>
+<p><strong>Hint:</strong> 结构张量的特征值和特征向量提供了局部方向性的信息。最大的特征值对应于最大的变化方向（法线）。</p>
+<details>
+<summary>查看答案</summary>
+<p>P-M 模型只依赖于梯度幅度 $|\nabla I|$，是沿梯度方向（法线）抑制扩散。更高级的扩散模型（如 Weickert 扩散）使用一个 $2 \times 2$ 的<strong>扩散张量 $D$</strong> 来替换 P-M 中的标量 $c$：
+$$\frac{\partial I}{\partial t} = \nabla \cdot (D(\mathbf{x}) \nabla I)$$
+扩散张量 $D$ 是基于结构张量 $J$ 的特征分解构建的。</p>
+<ol>
+<li><strong>特征分解：</strong> $J$ 的特征值 $\lambda_1 \ge \lambda_2 \ge 0$ 和对应的特征向量 $\mathbf{e}_1, \mathbf{e}_2$。<ul>
+<li>$\mathbf{e}_1$ 对应最大的变化方向（垂直于边缘/法线方向）。</li>
+<li>$\mathbf{e}_2$ 对应最小的变化方向（平行于边缘/切线方向）。</li>
+</ul>
+</li>
+<li><strong>构造 $D$：</strong> $D$ 的特征值 $d_1, d_2$ 根 $\lambda_1, \lambda_2$ 确定。我们希望在法线方向（由 $\mathbf{e}_1$ 引导）扩散弱，在切线方向（由 $\mathbf{e}_2$ 引导）扩散强，以平滑沿着边缘的噪声。<ul>
+<li>$d_1 \approx 0$（由 $\lambda_1$ 决定，当 $\lambda_1$ 大时 $d_1$ 小）。</li>
+<li>$d_2 \approx 1$（由 $\lambda_2$ 决定，通常保持较大）。
+通过 $D = d_1 \mathbf{e}_1 \mathbf{e}_1^T + d_2 \mathbf{e}_2 \mathbf{e}_2^T$，我们可以实现真正的各向异性平滑，即在<strong>切线方向强平滑</strong>，在<strong>法线方向强抑制</strong>。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>C2. 稳定性与时间步进的物理约束</strong>
+对于显式时间步进，CFL (Courant–Friedrichs–Lewy) 条件通常被描述为纯数值约束。请从<strong>信息传播</strong>的物理角度解释为什么 $\Delta t$ 必须与 $(\Delta x)^2$ 成比例？为什么线性双曲型方程（如波动方程）的 CFL 条件只要求 $\Delta t$ 与 $\Delta x$ 成比例？</p>
+<p><strong>Hint:</strong> 抛物型方程与双曲型方程在信息传播速度上有本质区别。</p>
+<details>
+<summary>查看答案</summary>
+<ol>
+<li><strong>抛物型方程 (扩散):</strong> $\frac{\partial I}{\partial t} = \Delta I$。这类方程描述的物理过程是<strong>无限快</strong>传播的（即使是微小的扰动也会瞬间影响整个域）。然而，数值模拟必须是局部的。在显式有限差分中，一个像素 $I_{i, j}^{n+1}$ 的值只依赖于其直接相邻的 $I^n$ 值。CFL 条件 $\Delta t \propto (\Delta x)^2$ 确保了数值扩散系数 $\frac{\Delta t}{(\Delta x)^2}$ 保持在一个合理范围，保证数值扩散不会“跳过”相邻节点，即<strong>数值信息传播速度不超过物理（解析）解的信息传播速度</strong>。</li>
+<li><strong>双曲型方程 (波动):</strong> $\frac{\partial^2 I}{\partial t^2} = c^2 \Delta I$。这类方程描述的是<strong>有限速度</strong>（速度 $c$）的波传播。其 CFL 条件 $\Delta t \propto \Delta x$ 确保了在 $\Delta t$ 时间内，物理波的传播距离 $c \Delta t$ 不会超过网格步长 $\Delta x$。如果违反此条件，数值方案就无法捕波的物理路径，导致数值不稳定。
+总结：扩散方程的二次方约束来自于其描述的二阶空间导数（无限速），而波动方程的线性约束来自于其描述的一阶时间/空间导数（有限速）。</li>
+</ol>
+</details>
+<p><strong>C3. 图像去模糊与扩散</strong>
+图像去模糊（Deconvolution）是恢复被卷积核 $K$ 模糊的图像 $I_B$ 的过程，即 $I_B = K * I + \eta$。如何将一个扩散项（例如 $\Delta I$ 或各向异性扩散）整合到一个去模糊模型中，并解释该扩散项在此的作用？</p>
+<p><strong>Hint:</strong> 扩散项在此充当正则化项，解决去模糊问题的病态性。</p>
+<details>
+<summary>查看答案</summary>
+<p>去模糊是一个典型的逆问题，通常使用 Tikhonov 正则化或 TV 正则化来解决其病态性（即多个解都能拟合 $I_B$）。
+最简单的 Tikhonov 正则化模型是最小化能量泛函：
+$$E(I) = \frac{1}{2} \int (K * I - I_B)^2 d\mathbf{x} + \frac{\lambda}{2} \int |\nabla I|^2 d\mathbf{x}$$
+其中，正则项 $\int |\nabla I|^2 d\mathbf{x}$ 对应于线性扩散（拉普拉斯算子）的静止状态。
+该能量泛函的梯度流（欧拉-拉格朗日方程的负梯度方向）定义了一个 PDE 演化过程：
+$$\frac{\partial I}{\partial t} = K^T * (I_B - K * I) + \lambda \Delta I$$
+这里的 $\lambda \Delta I$ 就是一个线性扩散项。它的作用是：</p>
+<ol>
+<li><strong>正则化：</strong> 抑制解的高频分量，保证去模糊得到的解是平滑的。</li>
+<li><strong>去噪：</strong> 在恢复图像 $I$ 的同时，平滑残余的噪声 $\eta$。
+如果将 $\int |\nabla I|^2$ 替换为全变差 $\int |\nabla I|$，则得到更强大的 TV-去模糊模型，其中扩散项变为 $\nabla \cdot (\nabla I / |\nabla I|)$，实现边缘保持的去模糊。</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter3.html" class="nav-link prev">← 第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</a><a href="chapter5.html" class="nav-link next">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

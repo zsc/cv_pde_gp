@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="6-pde-chapter6md">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — <a href="chapter6.html">chapter6.md</a></h1>
+<h2 id="_1">开篇段落</h2>
+<p>在低层视觉任务中，我们已经看到了 PDE 如何通过扩散和变分能量泛函来处理图像的连续属性。本章将焦点转向计算机视觉的核心问题之一：<strong>图像分割 (Image Segmentation)</strong>。不同于去噪（将输入图像 $I$ 映射到平滑图像 $u$），分割的目标是识别并精确追踪图像中物体的边界。</p>
+<p>我们将深入研究一类特殊的 PDE：<strong>几何演化方程 (Geometric Evolution Equations)</strong>，它们描述了曲线或曲面如何根据其内在几何特性（如曲率）和外部图像信息进行动态演化。特别是，我们将详细介绍由 Osher 和 Sethian 于 20 世纪 80 年代提出的 <strong>水平集方法 (Level Set Method, LSM)</strong>。水平集方法通将 $N$ 维边界提升到 $N+1$ 维函数的零等值面，优雅地克服了传统活动轮廓模型在处理复杂<strong>拓扑变化</strong>（如边界分裂与合并）时的巨大障碍。</p>
+<p><strong>本章学习目标：</strong></p>
+<ol>
+<li>掌握曲率驱动流的物理直觉和数学定义，理解其在边界平滑中的作用。</li>
+<li>彻底理解水平集方法的基本原理、隐式表示的优势及其与符号距离函数 (SDF) 的关系。</li>
+<li>详细分析经典几何分割模型：Geodesic Active Contour (GAC) 和 Chan-Vese (CV)，理解它们的能量泛函和驱动力 $F$。</li>
+<li>掌握水平集方法的数值实现细节，特别是重新初始化技术的必要性和实现机制。</li>
+<li>探讨几何 PDE 模型与现代深度学习分割方法的结合策略。</li>
+</ol>
+<hr />
+<h2 id="61">6.1 图像分割问题与边界 / 区域模型</h2>
+<p>图像分割是将图像域 $\Omega$ 划分为互不重叠的子区域 $\Omega_k$ 的过程。在连续建模框架下，这通常归结为找到最优的边界曲线 $C$（或曲面 $\Sigma$）。</p>
+<h3 id="611-boundary-based-models">6.1.1 界模型 (Boundary-based Models)</h3>
+<p>边界模型关注边界自身的几何特性和其与局部图像梯度之间的关系。这类模型的能量泛函通常惩罚曲线的长度，并奖励其停留在图像的高梯度区域。</p>
+<p><strong>经典的活动轮廓模型 (Snakes):</strong> 最初的 Snakes 使用参数化曲线 $C(s)$，通过最小化一个包含内部能量（平滑性）和外部能量（图像梯度吸引）的泛函来寻找边界。
+$$
+E_{Snake}(C) = \int_{0}^{L} \left( E_{internal}(C(s)) + E_{external}(C(s)) \right) ds
+$$
+然而，Snakes 在曲线需要自交叉、分裂或合并时，必须进行复杂的重新参数化，这严重限制了其在复杂图像中的应用。</p>
+<h3 id="612-region-based-models">6.1.2 区域模型 (Region-based Models)</h3>
+<p>区域模型将边界 $C$ 看作划分两个区域 $R_{in}$ 和 $R_{out}$ 的分隔符。模型目标是使 $R_{in}$ 内的像素特性相似，同时 $R_{out}$ 内的像素特性相似，且两者之间存在显著差异。</p>
+<p>这种模型对图像梯度不敏感，即使在弱边缘没有明显梯度的区域（如纹理均匀但有模糊边界的区域），也能有效地分割。Chan-Vese 模型是区域模型的典型代表。</p>
+<h2 id="62">6.2 曲率驱动流与界面演化：直观几何解释</h2>
+<p>几何演化方程描述了界面的法向速度 $V_n$ 如何依赖于界面的形状和环境。</p>
+<h3 id="621-mean-curvature-flow-mcf">6.2.1 平均曲率流 (Mean Curvature Flow, MCF)</h3>
+<p>MCF 是几何 PDE 中最基础的流。它规定界面的法向速度 $V_n$ 与界面的局部平均曲率 $\kappa$ 成正比（通常取负号，使其收缩）：
+$$
+V_n = -\kappa
+$$
+在 2D 中，$\kappa$ 是曲线曲率。在 3D 中，$\kappa$ 是两个主曲率的平均值。</p>
+<p><strong>物理直觉 (肥皂泡)：</strong> MCF 就像一个表面张力驱动的过程。肥皂泡会自然演化以最小化其表面积。曲率大的地方（尖锐或不规则处）具有更大的“表面张力”，导致这些地方收缩更快。最终结果是，任何复杂的初始界面都会收缩并趋于最光滑的形状（在 2D 中是圆，在 3D 中是球）。</p>
+<p><strong>MCF 在视觉中的应用：</strong>
+MCF 的作用是<strong>几何平滑</strong>。它能有效地去除边界上的噪声、锯齿和毛刺，同时保持大尺度结构。它与第 4 章的扩散方程有深刻联系：热方程可以被视为<strong>体积平滑</strong>，而 MCF 是<strong>界面平滑</strong>。</p>
+<h3 id="622">6.2.2 广义几何流</h3>
+<p>更一般的几何流可以包含一个外部数据驱动项 $F_{data}$ 和一个维持项 $V_{advection}$：
+$$
+V_n = F_{data} + \beta \kappa + V_{advection}
+$$</p>
+<ul>
+<li><strong>$F_{data}$ (数据力):</strong> 吸引曲线到目标特征（如高梯度边缘）。</li>
+<li><strong>$\beta \kappa$ (几何力):</strong> 平滑曲线并最小化长度/面积。</li>
+<li><strong>$V_{advection}$ (维持力):</strong> 一个恒定的膨胀或收缩力，帮助曲线跨越弱边缘或均匀区域。</li>
+</ul>
+<p><strong>Rule-of-Thumb (几何力与数据力的平衡):</strong>
+在设计分割模型时，几何力 (曲率项) 负责保持边界的拓扑结构和光滑性；数据力负责保证曲线停在正确的位置。如果数据力太弱，曲线可能因几何力过度平滑而收消失；如果数据力太强，曲线会变得非常粗糙，并停留在噪声点上。</p>
+<hr />
+<h2 id="63">6.3 水平集方法基本思想：隐式曲线表示</h2>
+<p>水平集方法的核心思想是将 $N$ 维空间中的边界 $C$（如 2D 图像中的曲线）提升到 $N+1$ 维空间中的一个函数 $\phi$ 的等值面。</p>
+<h3 id="631">6.3.1 隐式表示的数学基础</h3>
+<p>对于 2D 曲线 $C$，我们定义一个 3D 函数 $\phi(x, y, t)$：
+$$
+C(t) = \{(x, y) \mid \phi(x, y, t) = 0\}
+$$
+我们通常约定：</p>
+<ul>
+<li>$\phi(x, y) &gt; 0$ 表示曲线 $C$ 的外部区域 $R_{out}$。</li>
+<li>$\phi(x, y) &lt; 0$ 表示曲线 $C$ 的内部区域 $R_{in}$。</li>
+</ul>
+<p>在数值实现中，最理想的 $\phi$ 函数是<strong>符号距离函数 (SDF)</strong>，即 $\phi(x, y)$ 的绝对值等于点 $(x, y)$ 到最近边界 $C$ 的最短欧氏距离。</p>
+<p><strong>SDF 的性质：</strong>
+$$
+|\nabla \phi| = 1 \quad \text{在整个域内成立}
+$$</p>
+<h3 id="632">6.3.2 拓扑变化的自动处理</h3>
+<p>这是水平集方法最强大的优势。当曲线 $C$ 演化时，我们不是直接修改 $C$，而是修改高维函数 $\phi$。</p>
+<p>想象一下，一个曲线 $C$ 在演化过程中分裂成了两条 $C_1$ 和 $C_2$。在参数化方法中，这需要复杂的代码来检测自交叉并创建新的曲线。在 LSM 中，当 $\phi$ 函数演化时，它的零等值面可能会自然地断裂，<strong>拓扑变化是 $\phi$ 函数演化过程的自然结果</strong>，无需任何额外处理。</p>
+<hr />
+<h2 id="64-pde">6.4 水平集演化 PDE 及其数值离散</h2>
+<h3 id="641">6.4.1 水平集方程的推导</h3>
+<p>如果曲线 $C$ 以法向速度 $F$ 演化，那么为了保证 $C$ 始终是 $\phi=0$ 等值面，$\phi$ 必须满足如下一阶非线性 PDE（Hamilton-Jacobi 方程的一种形式）：
+$$
+\frac{\partial \phi}{\partial t} + F |\nabla \phi| = 0
+$$
+这里，速度 $F$ 是沿曲线 $C$ 法线方向的速度。由于 $\mathbf{n} = \nabla \phi / |\nabla \phi|$，因此 $F |\nabla \phi|$ 实际上是 $F$ 沿着 $\phi$ 梯度的方向（也是法线方向）传播的速度。</p>
+<h3 id="642">6.4.2 几何项在水平集中的表示</h3>
+<p>所有几量都可以用 $\phi$ 的导数来表示：</p>
+<ol>
+<li><strong>法线向量 (Normal Vector):</strong> $\mathbf{n} = \frac{\nabla \phi}{|\nabla \phi|}$</li>
+<li><strong>曲率 (Curvature):</strong> $\kappa = \nabla \cdot \left( \frac{\nabla \phi}{|\nabla \phi|} \right)$</li>
+</ol>
+<p>将曲率项代入速度 $F$ 中，例如 GAC 模型的 $F$：
+$$
+F = g(I) \left( \nabla \cdot \left( \frac{\nabla \phi}{|\nabla \phi|} \right) + \beta \right)
+$$
+代入水平集方程，得到一个高阶、非线性的 PDE，需要通过数值方法求解。</p>
+<h3 id="643">6.4.3 数值离散：时间和空间差分</h3>
+<p>由于水平集方程是双曲型的（信息沿特征线传播），标准的中心差分格式会导致严重的数值震荡。必须使用<strong>迎风格式 (Upwind Schemes)</strong> 来保证数值稳定性，特别是对于 $|\nabla \phi|$ 的计算。</p>
+<p><strong>空间离散：迎风差分</strong>
+迎风差分确保数值信息沿着流的方向传播。例如，在计算 $\partial \phi / \partial x$ 时，需要根据速度函数 $F$ 的符号来选择使用前向差分还是后向差分。</p>
+<p>$$
+\frac{\partial \phi}{\partial t} = -F \cdot \nabla \phi
+$$
+如果 $F&gt;0$（曲线向外扩张），我们应该使用负半侧的梯度信息（向内计算）。如果 $F&lt;0$（曲线向内收缩），则使用正半侧的梯度信息（向外计算）。这保证了数值耗散，提供了稳定性。</p>
+<p><strong>时间离散：</strong>
+通常使用显式欧拉方法（但要求时间步长 $\Delta t$ 极小）或更稳定的 Runge-Kutta 方法。
+$$
+\phi^{k+1} = \phi^k + \Delta t \left( -F^k |\nabla \phi^k| \right)
+$$</p>
+<p><strong>Rule-of-Thumb (数值格式):</strong>
+在实现水平集时，通常使用 <strong>ENO (Essentially Non-Oscillatory)</strong> 或 <strong>WENO (Weighted Essentially Non-Oscillatory)</strong> 等高精度迎风格式来处理空间导数，以在保持精度的同时最大限度地减少数值振荡。对于初学者，可以使用基本的迎风差分。</p>
+<hr />
+<h2 id="65-geodesic-active-contour-chanvese">6.5 经典模型：Geodesic Active Contour / Chan–Vese 模型</h2>
+<h3 id="651-geodesic-active-contour-gac">6.5.1 Geodesic Active Contour (GAC)</h3>
+<p>GAC 模型的数学基础是将曲线演化看作寻找加权最路径的问题（测地线）。它由 Caselles、Kimmel 和 Sapiro 引入。</p>
+<p><strong>GAC 能量泛函 (简化形式):</strong>
+$$
+E_{GAC}(C) = \int_{C} g(|\nabla I|) ds
+$$
+其中 $g(|\nabla I|) = 1/(1 + |\nabla I|^2)$ 是边缘指示函数。最小化此能量会迫使曲线 $C$ 停留在 $g$ 最小的地方（即 $|\nabla I|$ 最大的边缘处）。</p>
+<p><strong>对应的水平集速度 $F$:</strong>
+通过能量泛函的梯度流（欧拉-拉格朗日方程），可以导出水平集的速度函数 $F$:
+$$
+F = g(I) (\kappa + V_0) - \nabla g \cdot \mathbf{n}
+$$
+其中：</p>
+<ul>
+<li>$g(I) \kappa$: 数据加权的曲率平滑项。</li>
+<li>$g(I) V_0$: 一个全局的平移项 $V_0$（常数），用于驱动曲线向内或向外扩张（例如，帮助曲线穿过微弱的梯度）。</li>
+<li>$-\nabla g \cdot \mathbf{n}$: 这是<strong>图像力</strong>或<strong>停止力</strong>。它沿着边界法线方向作用，确保曲线被拉向梯度极值（即边缘）。当曲线停在边缘时，$\nabla g$ 垂直于边缘（平行于 $\mathbf{n}$），使得此项达到定平衡。</li>
+</ul>
+<h3 id="652-chanvese-cv">6.5.2 Chan–Vese (CV) 模型</h3>
+<p>Chan-Vese (CV) 模型是基于区域的分割模型，非常适合处理模糊或没有明显梯度的图像。它基于 Mumford–Shah 泛函的简化版本，核心思想是图像在分割区域内应是分段常数。</p>
+<p><strong>CV 能量泛函:</strong>
+$$
+E_{CV}(\phi, c_1, c_2) = \mu \cdot \text{Length}(\phi=0) + \lambda_1 \int_{R_{in}} (I - c_1)^2 dA + \lambda_2 \int_{R_{out}} (I - c_2)^2 dA
+$$
+其中：</p>
+<ul>
+<li>$c_1, c_2$ 分别是 $\phi &lt; 0$ 和 $\phi &gt; 0$ 区域内的平均像素强度。这两个值在每次迭代中更新。</li>
+<li>$\mu$ 是正则化参数，控制边界长度的平滑程度。</li>
+</ul>
+<p><strong>对应的水平集速度 $F$:</strong>
+$$
+F = \mu \kappa - \lambda_1 (I - c_1)^2 + \lambda_2 (I - c_2)^2
+$$
+<strong>CV 的独特驱动机制：</strong>
+CV 模型的驱动力来自于区域强度差异。如果曲线内外的强度方差大，则 $|F|$ 大。曲线被驱动向能够最小化 $\lambda$ 项（即最小化区域方差）的方向移动。例如，如果曲线内部的像素 $I$ 近 $c_2$（外部平均值），则 $\lambda_2 (I - c_2)^2 \approx 0$，而 $-\lambda_1 (I - c_1)^2 &lt; 0$，导致曲线向内收缩，将该像素排除在外。</p>
+<hr />
+<h2 id="66">6.6 体素级别的三维分割与水平集扩展</h2>
+<p>水平集方法对维度的扩展是直接且自然的。</p>
+<h3 id="661-3d">6.6.1 3D 水平集表示</h3>
+<p>在三维空间中，图像 $I(x, y, z)$，水平集函数 $\phi(x, y, z, t)$ 是一个四维函数。零等值面 $C$ 现在是一个 3D 曲面。</p>
+<p><strong>3D 几何量：</strong></p>
+<ul>
+<li><strong>法线：</strong> $\mathbf{n} = \frac{\nabla \phi}{|\nabla \phi|}$ (依然是 3D 梯度)</li>
+<li><strong>平均曲率：</strong> 3D 平均曲率 $\kappa$ 仍由 $\kappa = \nabla \cdot \mathbf{n}$ 给出。</li>
+</ul>
+<p>所有 2D 模型的能量泛函和相应的演化 PDE 都可以通过将积分从曲线长度替换为曲面面积、将 2D 梯度替换为 3D 梯度来直接扩展。</p>
+<h3 id="662">6.6.2 应用：医学图像处理</h3>
+<p>LSM 在医学图像（CT、MRI）处理中极为重要。这些图像是 3D 体素数据，传统的 2D 方法需要切片处理，无法保曲面的连续性和平滑性。3D LSM 可以直接在体素空间中演化曲面，实现对器官、病灶或血管的精确、拓扑一致的分割。例如，3D CV 模型在分割具有均匀强度的脑组织或肿瘤时表现出色。</p>
+<hr />
+<h2 id="67">6.7 重新初始化与数值稳定性问题</h2>
+<h3 id="671">6.7.1 为什么需要重新初始化？</h3>
+<p>尽管水平集方程 $\partial \phi / \partial t + F |\nabla \phi| = 0$ 在理论上保证了零等值面 $C$ 的正确演化，但它<strong>不保证</strong> $\phi$ 始终保持 SDF 性质 ($|\nabla \phi|=1$)。</p>
+<p>在数值计算中，经过多次迭代后，$\phi$ 函数可能会变得过于平坦（梯度接近 0）或过于陡峭（梯度远大于 1）。</p>
+<ol>
+<li><strong>平坦区域：</strong> 导致曲率 $\kappa$ 的计算（涉及高阶导数和 $|\nabla \phi|$）在分母接近零时出现严重的数值不稳定或溢出。</li>
+<li><strong>陡峭区域：</strong> 浪费计算资源，且可能导致时间步进误差积累。</li>
+</ol>
+<h3 id="672-pde">6.7.2 重新初始化 PDE</h3>
+<p>为了定期将 $\phi$ 恢复到 SDF 状态，们使用一个独立的稳态 PDE 过程。我们引入一个伪时间 $\tau$ 来演化 $\phi$：</p>
+<p>$$
+\frac{\partial \phi}{\partial \tau} = \text{sgn}(\phi_0) (1 - |\nabla \phi|)
+$$
+其中 $\phi_0$ 是重新初始化前的函数，$\text{sgn}(\phi_0)$ 确保了符号距离函数的符号保持不变（内部为负，外部为正）。</p>
+<p>这个 PDE 描述了一个<strong>单位速度的流</strong>：</p>
+<ul>
+<li>如果 $|\nabla \phi| &gt; 1$，则 $\partial \phi / \partial \tau$ 具有与 $\phi_0$ 相反的符号，$\phi$ 曲线会被“推平”，梯度减小。</li>
+<li>如果 $|\nabla \phi| &lt; 1$，则 $\partial \phi / \partial \tau$ 具有与 $\phi_0$ 相同的符号，$\phi$ 曲线会被“推陡”，梯度增大。</li>
+</ul>
+<p>当 $\partial \phi / \partial \tau = 0$ 时，达到稳定状态，此时 $|\nabla \phi| = 1$，$\phi$ 成为 SDF。</p>
+<h3 id="673-narrow-band-method">6.7.3 窄带法 (Narrow Band Method)</h3>
+<p>重新初始化涉及整个图像域的 PDE 求解，计算量巨大。由于我们只关心零等值面 $C$ 附近的 $\phi$ 值（因为 $F$ 主要依赖 $C$ 附近的几何信息），可以使用窄带法：</p>
+<ol>
+<li><strong>定义窄带：</strong> 只在 $C$ 周围的一个固定宽度 $W$ 内（如 $\pm 5$ 像素）存储和演化 $\phi$。</li>
+<li><strong>重新初始化：</strong> 当 $C$ 接近窄带边缘时，触发重新初始化。只在窄带内求解 SDF 方程。
+窄带法显著减少了计算复杂性，使得 LSM 适用于更大的图像和 3D 数据。</li>
+</ol>
+<hr />
+<h2 id="68-u-net">6.8 与深度学习分割方法（U-Net 等）的对比与结合思路</h2>
+<p>深度学习模型通过端到端的学习解决了分割问题，通常输出像素级别的分类（Mask）。然而，CNN 模型输出的边界往往不够平滑、精度受限于像素网格，并且缺乏明确的几何意义。</p>
+<h3 id="681">6.8.1 对比分析</h3>
+<p>| 特性 | 水平集方法 (LSM) | 深度学习分割 (CNNs) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特性</th>
+<th style="text-align: left;">水平集方法 (LSM)</th>
+<th style="text-align: left;">深度学习分割 (CNNs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>几何特性</strong></td>
+<td style="text-align: left;">内嵌曲率、长度等几何先验，边界平滑度高。</td>
+<td style="text-align: left;">几何先验需要通过正则化或专门设计实现。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>拓扑处理</strong></td>
+<td style="text-align: left;">自动处理分裂/合并。</td>
+<td style="text-align: left;">难以自然处理，通常输出是固定拓扑的 Mask。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可解释性</strong></td>
+<td style="text-align: left;">驱动力 $F$ 清晰，物理意义强。</td>
+<td style="text-align: left;">黑箱模型，难以解释其边界决策。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>数据依赖</strong></td>
+<td style="text-align: left;">对数据量需求低，依赖于精确的参数和初始化。</td>
+<td style="text-align: left;">数据驱动，需要大量标注数据，但鲁棒性极高。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>速度</strong></td>
+<td style="text-align: left;">迭代过程，求解 PDE 耗时（除非使用 GPU/窄带）。</td>
+<td style="text-align: left;">前向推理速度快。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="682-lsm-cnn">6.8.2 LSM 与 CNN 的结合：混合模型</h3>
+<p>结合两者优势是当前的研究热点：</p>
+<ol>
+<li>
+<p><strong>几何正则化损失：</strong>
+   使用 LSM 的能量泛函作为 CNN 的损失函数。例如，在 CNN 输出的概率图 $P$ 上计算长度或区域方差项，将其添加到标准的交叉熵损失中。这鼓励网络输出的边界具有更好的几何特性和亚像素精度。
+   $$
+L_{total} = L_{Dice/CE} + \alpha \cdot E_{CV}(P)
+$$</p>
+</li>
+<li>
+<p><strong>数据驱动的 LSM 驱动力：</strong>
+   使用 CNN 预测的结果作为 LSM 演化的输入。</p>
+</li>
+</ol>
+<ul>
+<li><strong>初始化：</strong> CNN 的 Mask 输出（其 Softmax 结果）直接作为 LSM 的初始 $\phi$ 函数，解决 LSM 对初始化的敏感问题。</li>
+<li><strong>外部力 $F_{data}$：</strong> CNN 可以学习预测更复杂的、局部适应性的边缘指示函数 $g(I)$ 或区域差异项，取代传统的基于梯度的 $g$ 函数。</li>
+</ul>
+<ol start="3">
+<li><strong>可微分 LSM (Differentiable Level Sets):</strong>
+   这是最复杂的结合方式，将整个水平集演化过程视为一个可微分层，嵌入到深度学习框架中。这允许梯度通过迭代的 LSM 过程反向传播，实现端到端的训练，但对数值实现的要求极高。</li>
+</ol>
+<hr />
+<h2 id="69">6.9 本章小结</h2>
+<ul>
+<li><strong>几何 PDE</strong> 描述界面的演化，核心是<strong>曲率驱动流</strong>，用于边界平滑和长度最小化。</li>
+<li><strong>水平集方法</strong> (LSM) 通过将边界 $C$ 隐式表示为高维函数 $\phi$ 的零等值面，完美解决了<strong>拓扑变化</strong>问题。</li>
+<li><strong>LSM 演化方程</strong> 为 $\partial \phi / \partial t = F |\nabla \phi|$，其中速度函数 $F$ 结合了几何力（曲率 $\kappa$）和数据。</li>
+<li><strong>GAC 模型</strong> 是边界模型，通过 $g(I)$ 驱动曲线停留在高梯度边缘。</li>
+<li><strong>Chan-Vese 模型</strong> 是区域模型，通过最小化曲线内外的像素强度方差来驱动演化。</li>
+<li><strong>重新初始化</strong> 是关键数值技术，用于定期校准 $\phi$ 为符号距离函数 (SDF, $|\nabla \phi|=1$)，以保持数值稳定。</li>
+<li>LSM 可与 CNN 结合，以提供几何先验和强大的边界平滑能力。</li>
+</ul>
+<hr />
+<h2 id="610-gotchas">6.10 常见陷阱与错误 (Gotchas)</h2>
+<p>| 陷阱/错误 | 描述 | Rule-of-Thumb / 调试建议 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">陷阱/错误</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">Rule-of-Thumb / 调试建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>梯度模长为零</strong></td>
+<td style="text-align: left;">在计算曲率 $\kappa = \nabla \cdot (\nabla \phi /</td>
+<td style="text-align: left;">\nabla \phi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>不正确的迎风格式</strong></td>
+<td style="text-align: left;">在离散 $\partial \phi / \partial t + F</td>
+<td style="text-align: left;">\nabla \phi</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CV 模型参数 $c_1, c_2$ 偏差</strong></td>
+<td style="text-align: left;">在 Chan-Vese 模型中，如果 $c_1$ 和 $c_2$ 的计算范围不准确，曲线可能永远无法收敛。</td>
+<td style="text-align: left;"><strong>使用 Heaviside 函数：</strong> 使用平滑的 Heaviside 函数 $H_\epsilon(\phi)$ 和 Dirac 脉冲函数 $\delta_\epsilon(\phi)$ 来定义区域和边界，确保 $c_1$ 和 $c_2$ 仅根据当前的零等值面计算。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>过快的平移/收缩</strong></td>
+<td style="text-align: left;">速度函数 $F$ 中的平移项 $V_{advection}$ 过大，导致曲线在未到达边缘前就穿过去了。</td>
+<td style="text-align: left;"><strong>谨慎使用平移项：</strong> $V_{advection}$ 应该是一个很小的常数（例如 $0.1$ 到 $0.5$），主要用于提供微小的推动力，而不是主要的驱动力。数据力 $F_{data}$ 应该是主要的驱动者。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="611">6.11 习题与参考答案（答案折叠）</h2>
+<h3 id="_2">基础题</h3>
+<p><strong>习题 6.1 (Level Set 零等值面的意义):</strong>
+在水平集方法中，为什么我们将函数 $\phi(x, y)$ 的零等值面 $\phi=0$ 定义为曲线边界 $C$，而不是 $\phi=1$ 或其他值？</p>
+<p><strong>Hint:</strong> 零等值面是两个区域（正值和负值）的自然分隔。</p>
+<details>
+<summary>查看答案</summary>
+<p>零等值面是正值区域（外部）和负值区域（内部）的天然分界线。选择零作为标准：</p>
+<ol>
+<li><strong>拓扑不变性:</strong> 即使 $\phi$ 发生剧烈变化，只要它是一个连续函数，两个区域之间的边界点必须满足 $\phi=0$。</li>
+<li><strong>符号距离函数 (SDF):</strong> SDF 天然地定义了边界，零距离处即为边界。</li>
+</ol>
+</details>
+<p><strong>习题 6.2 (迎风差分的必要性):</strong>
+为什么在水平集方程的数值求解中，我们必须使用迎风差分（例如 WENO/ENO），而不能使用简单的中心差分来计算空间梯度？</p>
+<p><strong>Hint:</strong> 考虑信息传播的方向，以及水平集方程的数学类型。</p>
+<details>
+<summary>查看答案</summary>
+<p>水平集演化方程 $\partial \phi / \partial t + F |\nabla \phi| = 0$ 属于<strong>双曲型 PDE</strong>。双曲型方程的解依赖于初始条件和边界条件，并且信息沿特征线（即流的方向）传播。
+中心差分是稳定的，但它无法捕捉信息的传播方向，容易导致数值耗散（过度平滑）或在解中引入非物理的震荡和不连续性。迎风差分确保数值方案的计算方向与流的方向一致，从而保证了数值的稳定性和解的物理合理性。</p>
+</details>
+<p><strong>习题 6.3 (GAC 中的停止力):</strong>
+在 Geodesic Active Contour (GAC) 模型中，图像力 $F_{data}$ 通常包含一个项 $-\nabla g \cdot \mathbf{n}$。请解释当曲线到达理想边缘并稳定时，这个项是如何工作的？ ($\mathbf{n}$ 是法线向量，指向曲线外部。)</p>
+<p><strong>Hint:</strong> 理想边缘是 $g$ 达到最小值的地方。回忆梯度 $\nabla g$ 的方向。</p>
+<details>
+<summary>查看答案</summary>
+<p>理想边缘是 $g$ 函数值最小（图像梯度最大）的地方。</p>
+<ol>
+<li><strong>梯度方向：</strong> $\nabla g$ 指向 $g$ 增加最快的方向。由于 $g$ 在边缘处最小，$\nabla g$ 垂直于边缘，指向 $g$ 变大的区域，即远离边缘、进入平坦区域的方向。</li>
+<li><strong>停止机制：</strong> 当曲线位于边缘上时，$\nabla g$ 与法线向量 $\mathbf{n}$ 方向基本对齐（或者反向对齐）。当曲线偏离边缘时，$\nabla g$ 与 $\mathbf{n}$ 的点积 $-\nabla g \cdot \mathbf{n}$ 将产生一个力，将曲线“推回”到 $g$ 值最低的边缘上。当曲线稳定在边缘时，此项趋于零或与曲率项平衡。</li>
+</ol>
+</details>
+<p><strong>习题 6.4 (3D 水平集曲率):</strong>
+2D 曲线的曲率 $\kappa$ 描述了曲线的局部弯曲程度。在 3D 水平集曲面演化中，使用的几何量是<strong>平均曲率</strong>。请解释平均曲率与曲面面积最小化之间的关系。</p>
+<p><strong>Hint:</strong> 考虑平均曲率流 (MCF) 的作用。</p>
+<details>
+<summary>查看答案</summary>
+<p>平均曲率 $\kappa$ 是曲面上两个主曲率 $\kappa_1$ 和 $\kappa_2$ 的平均值，即 $\kappa = (\kappa_1 + \kappa_2)/2$。
+平均曲率流 (MCF) $V_n = -\kappa$ 描述了曲面在表面张力作用下的演化。根据变分原理，曲面的法向速度如果正比于负平均曲率，则该曲面演化方向是<strong>最小化其表面积</strong>（长度的 3D 类比）的方向。因此，平均曲率项在 3D 分割中充当了强大的正则化器，使分割结果具有最小的表面积。</p>
+</details>
+<h3 id="_3">挑战题</h3>
+<p><strong>习题 6.5 (Heaviside/Dirac 函数的数值应用):</strong>
+在 Chan–Vese 模型的数值实现中，为了计算区域平均强度 $c_1$ 和 $c_2$，我们需要使用<strong>平滑的 Heaviside 函数 $H_\epsilon(\phi)$</strong> 和 <strong>Dirac 脉冲函数 $\delta_\epsilon(\phi)$</strong>。</p>
+<ol>
+<li>解释 $H_\epsilon(\phi)$ 在能量泛函中的作用。</li>
+<li>解释 $\delta_\epsilon(\phi)$ 在 $F$ 的推导中的作用。</li>
+</ol>
+<p><strong>Hint:</strong> $H$ 用于指示区域；$\delta$ 是 $H$ 的导数，用于边界积分。</p>
+<details>
+<summary>查看答案</summary>
+<ol>
+<li>
+<p><strong>Heaviside 函数 $H_\epsilon(\phi)$ 的作用：</strong>
+理想的 Heaviside 函数 $H(\phi)$ 是阶跃函数（$\phi&lt;0$ 时为 0，$\phi \ge 0$ 时为 1）。在 CV 能量泛函中，我们使用 $H(\phi)$ 来将积分域从 $\Omega$ 分离为 $R_{in}$ 和 $R_{out}$：
+$$
+E_{CV} = \dots + \lambda_1 \int_{\Omega} (I - c_1)^2 H(-\phi) dA + \lambda_2 \int_{\Omega} (I - c_2)^2 H(\phi) dA
+$$
+通过使用平滑近似 $H_\epsilon(\phi)$，我们使得能量泛函 $E_{CV}$ 在整个域内是可微分的，这对于通过梯度流推导 PDE 至关重要。</p>
+</li>
+<li>
+<p><strong>Dirac 脉冲函数 $\delta_\epsilon(\phi)$ 的作用：</strong>
+在推导 CV 能量的欧拉-拉格朗日方程（即 $F$）时，需要对 $H_\epsilon(\phi)$ 求导： $\partial H_\epsilon(\phi) / \partial \phi = \delta_\epsilon(\phi)$。
+$\delta_\epsilon(\phi)$ 是一个在 $\phi=0$ 附近集中的尖峰函数。这使得变分梯度流（即速度 $F$）只在曲线边界 $\phi=0$ 附近非零。 $\delta_\epsilon(\phi)$ 负责将所有积分（包括区域项和长度项）限制在零等值面附近的窄带内进行，这是数值实现的关键。</p>
+</li>
+</ol>
+</details>
+<p><strong>习题 6.6 (水平集与变分法的联系):</strong>
+请从数学上解释，为什么最小化一个能量泛函 $E(\phi)$ 的<strong>梯度下降流</strong>，通常可以推导出水平集形式的 PDE？（即，为什么 $E(\phi)$ 的变分导数 $\frac{\delta E}{\delta \phi}$ 决定了演化速度 $F$？）</p>
+<p><strong>Hint:</strong> 能量下降最快的方向是负梯度方向。</p>
+<details>
+<summary>查看答案</summary>
+<p>变分法的目标是找到使泛函 $E(\phi)$ 最小的函数 $\phi$。我们使用梯度下降的方法，即让 $\phi$ 沿着其负变分导数（负梯度）的方向演化：
+$$
+\frac{\partial \phi}{\partial t} = - \frac{\delta E}{\delta \phi}
+$$
+同时，我们知道 $\phi$ 的演化方程必须是水平集形式，以确保零等值面的运动：
+$$
+\frac{\partial \phi}{\partial t} = F |\nabla \phi|
+$$
+为了使这两个形式一致，必须设定：
+$$
+F = \frac{1}{|\nabla \phi|} \left( - \frac{\delta E}{\delta \phi} \right)
+$$
+因此，能量泛函的变分导数 $\frac{\delta E}{\delta \phi}$ 决定了界面的法向演化速度，但需要通过 $|\nabla \phi|$ 进行归一化，确保 $F$ 是法向速度。这就是为什么能量泛函的变分推导（如在 GAC 或 CV 模型中）能够自然地产生水平集方程的驱动力 $F$。</p>
+</details>
+<p><strong>习题 6.7 (亚像素精度与数值网格):</strong>
+水平集方法声称能够达到亚像素级精度，但这似乎与我们在离散网格上使用有限差分计算梯度和曲率相矛盾。请解释水平集如何实现亚像素精度，以及这在数值上意味着什么。</p>
+<p><strong>Hint:</strong> 亚像素精度不是指 $\phi$ 函数本身是连续的，而是指零等值面的位置。</p>
+<details>
+<summary>查看答案</summary>
+<p>水平集实现的亚像素精度是指<strong>零等值面的位置</strong>可以被精确地估计到网格点之间的连续空间中，而不是指 $\phi$ 函数在计算时是连续的。</p>
+<p><strong>实现机制：</strong></p>
+<ol>
+<li><strong>SDF 插值</strong> 当 $\phi$ 演化到稳定状态后，我们不直接使用离散网格上的 $\phi$ 值作为边界。相反，我们使用<strong>线性或高阶插值</strong>来精确估计零点 $\phi(x, y)=0$ 所在的位置。例如，如果网格点 $(i, j)$ 处的 $\phi_{i, j}$ 为负，而 $\phi_{i+1, j}$ 为正，那么边界 $C$ 位于两者之间，我们可以通过线性插值 $\phi_{i, j} + \alpha (\phi_{i+1, j} - \phi_{i, j}) = 0$ 来求解 $\alpha \in [0, 1]$，从而精确确定边界点的位置。</li>
+<li><strong>符号距离函数:</strong> 由于 $\phi$ 接近 SDF ($|\nabla \phi| \approx 1$)，其梯度在边界附近近似为 1。这意味着 $\phi$ 的值与到边界的距离成正比，使得插值定位更加精确和可靠。</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← 第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</a><a href="chapter7.html" class="nav-link next">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="1-chapter1md">第 1 章 计算机视觉与连续建模概览 — <a href="chapter1.html">chapter1.md</a></h1>
+<h2 id="_1">🎯 开篇段落与学习目标</h2>
+<p>计算机视觉（CV）在过去几十年中取得了巨大的进步，但无论是最先进的深度学习方法，还是经典的几何模型，其底层逻辑都绕不开对图像/视频数据的数学抽象。本教程聚焦于将图像、运动和形状视为<strong>连续函数或场</strong>，并使用偏微分方程（PDE）和高斯过程（GP）这两种强大的工具进行建模和分析。PDE 提供了描述局部结构和演化规律的确定性框架；而 GP 提供了在函数空间上定义先验和平滑性的概率框架。</p>
+<p>本章作为序曲，旨在建立读者从离散像素网格到连续数学模型的认知基础，明确 PDE 和 GP 在解决计算机视觉中常见的<strong>不适定问题（Ill-Posed Problems）</strong>中的核心作用。</p>
+<p><strong>学习目标：</strong></p>
+<ol>
+<li>熟悉计算机视觉中，特别是低层视觉任务的数学挑战。</li>
+<li>理解图像的连续函数表示及其在微积分中的应用。</li>
+<li>区分 PDE（结构/演化模型）和 GP（概率/不确定性模型）的基本哲学。</li>
+<li>掌握连续建模思想在经典 CV 任务中的历史定位。</li>
+</ol>
+<hr />
+<h2 id="11">1.1 计算机视觉的典型任务与挑战</h2>
+<p>我们将 CV 任务按其数学处理的复杂度和关注点进行分类，重点关注与连续建模相关的部分：</p>
+<h3 id="_2">典型任务概述</h3>
+<p>| 任务类型 | 关注点 | 经典示例 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">任务类型</th>
+<th style="text-align: left;">关注点</th>
+<th style="text-align: left;">经典示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>图像恢复 (Restoration)</strong></td>
+<td style="text-align: left;">从退化数据（噪声、模糊）中恢复理想图像。</td>
+<td style="text-align: left;">去噪、去模糊、去雨/雾。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>图像生成与插值 (Synthesis/Interpolation)</strong></td>
+<td style="text-align: left;">在缺失或稀疏数据点之间构建合理的连续场。</td>
+<td style="text-align: left;">图像补全 (Inpainting)、超分辨率、彩色化。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>几何与运动估计 (Geometry/Motion)</strong></td>
+<td style="text-align: left;">估计连续的几何属性（曲率、形状）或运动矢量。</td>
+<td style="text-align: left;">图像分割、光流估计、三维重建。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">连续建模面临的挑战</h3>
+<p>在这些任务中，数学建模的核心挑战在于它们常是<strong>不适定问题 (Ill-Posed Problems)</strong>：</p>
+<ol>
+<li><strong>非唯一性：</strong> 仅凭观测数据，可能存在无限多的潜在“真实”图像或运动场与之对应。例如，在去模糊中，许多不同的清晰图像经过模糊后可能得到相同的观测结果。</li>
+<li><strong>不稳定性：</strong> 观测数据中微小的噪声变化，可能导致恢复结果发生剧烈的、不可接受的变化。</li>
+<li><strong>缺失的先验信息：</strong> 为了解决不适定性，我们必须引入关于解（即清晰图像、平滑运动场）应该是什么样子的<strong>先验知识（Prior Knowledge）</strong>。</li>
+</ol>
+<p>PDE 和 GP 正是提供这种数学上严格且富有洞察力的<strong>先验结构</strong>的工具。</p>
+<hr />
+<h2 id="12">1.2 图像与视频的数学表示：从离散像素到连续场</h2>
+<h3 id="121">1.2.1 连续化：图像作为函数</h3>
+<p>在连续建模中，数字图像 $I_{i, j}$ 被视作对定义在连续空间域 $\Omega \subset \mathbb{R}^2$ 上的亮度函数 $I(\mathbf{x}): \Omega \to \mathbb{R}$ 的采样。对于彩色图像或向量（如光流），其值域扩展到 $\mathbb{R}^n$。</p>
+<p>$$
+I(\mathbf{x}) = I(x, y) \quad \text{或} \quad I(\mathbf{x}, t) = I(x, y, t) \quad (\text{对于视频})
+$$</p>
+<p>这种转变使得我们能够运用多元微积分的语言来描述图像的局部特性：</p>
+<ul>
+<li><strong>梯度 $\nabla I$：</strong> 表示图像亮度变化最快的方向和速率（用于边缘检测）。</li>
+<li><strong>散度 $\nabla \cdot \mathbf{V}$：</strong> 描述向量场 $\mathbf{V}$ 的局部流入或流出量（用于光流或能量守恒）。</li>
+<li><strong>拉普拉斯算子 $\Delta I = \nabla \cdot (\nabla I)$：</strong> 描述函数在某点相对于周围环境的平均差异（用于平滑和检测点特征）。</li>
+</ul>
+<h3 id="122">1.2.2 函数空间与度量</h3>
+<p>当我们讨论“平滑”或“去噪”时，我们实际上在讨论函数 $I(\mathbf{x})$ 属于哪个<strong>函数空间</strong>。</p>
+<ol>
+<li>
+<p><strong>$L^2$ 空间：</strong> 包含平方可积的函数。许多传统的线性滤波（如高斯滤波）和最小二乘优化都在 $L^2$ 框架下进行。它天然地惩罚大偏差。
+    $$
+E_{L^2}(I) = \int_{\Omega} (I(\mathbf{x}) - I_{\text{target}}(\mathbf{x}))^2 d\mathbf{x}
+$$</p>
+</li>
+<li>
+<p><strong>Sobolev 空间 ($W^{k, p}$)：</strong> 包含其 $k$ 阶导数在 $L^p$ 空间中的函数。在 CV 中，我们经常关注 $W^{1, 2}$（平滑解）或 $W^{1, 1}$（具有尖锐边缘的解，与全变差 TV 相关）。</p>
+</li>
+</ol>
+<p><strong>Rule-of-Thumb (连续模型与函数空间)：</strong></p>
+<blockquote>
+<p>在选择去噪或重建模型时，选择不同的正则化项（如 $L^2$ 梯度 vs. $L^1$ 梯度）本质上是要求恢复的图像属于不同的函数空间，这决定了模型能否保留尖锐边缘。</p>
+</blockquote>
+<p><strong>ASCII 图示：微积分与图像结构</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="w">   </span><span class="n">I</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="w">    </span><span class="o">^</span>
+<span class="w">    </span><span class="o">|</span><span class="w">    </span><span class="o">/</span><span class="w"> </span><span class="err">\</span>
+<span class="w">    </span><span class="o">|</span><span class="w">   </span><span class="o">/</span><span class="w">   </span><span class="err">\</span><span class="w">    </span><span class="p">(</span><span class="err">尖锐边缘</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">大梯度</span><span class="p">)</span>
+<span class="w">    </span><span class="o">|</span><span class="w">  </span><span class="o">/</span><span class="w">     </span><span class="err">\</span>
+<span class="w">    </span><span class="o">+---------------------&gt;</span><span class="w"> </span><span class="n">x</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="o">|</span><span class="w">  </span><span class="o">~~~~~~~~~~~</span><span class="w">         </span><span class="p">(</span><span class="err">平滑区域</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="err">小梯度，小拉普拉斯</span><span class="p">)</span>
+<span class="w">    </span><span class="o">|</span>
+<span class="w">    </span><span class="o">+---------------------&gt;</span><span class="w"> </span><span class="n">x</span>
+
+<span class="n">I</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="err">是连续亮度函数。</span>
+<span class="n">nabla</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="p">(</span><span class="err">梯度</span><span class="p">)</span><span class="w"> </span><span class="err">描述了局部变化率。</span>
+<span class="n">Delta</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="p">(</span><span class="err">拉普拉斯</span><span class="p">)</span><span class="w"> </span><span class="err">描述了局部凹凸性。</span>
+</code></pre></div>
+
+<hr />
+<h2 id="13-pde">1.3 为什么需要 PDE 与概率模型？</h2>
+<h3 id="131-pde">1.3.1 PDE 的作用：局部驱动与变分原理</h3>
+<p>PDE 框架的核心思想是：通过定义一个<strong>能量泛函（Energy Functional）</strong>，找到使其最小化的函数 $I(\mathbf{x})$。</p>
+<p>$$
+\min_{I} E(I) = E_{\text{data}}(I) + \lambda E_{\text{prior}}(I)
+$$</p>
+<p>PDE 是实现这一最小化过程的<strong>梯度流（Gradient Flow）</strong>。通过<strong>欧拉-拉格朗日方程</strong>，我们从全局的能量泛函推导出局部满足的微分方程（PDE）。</p>
+<p>$$
+\frac{\partial I}{\partial t} = -\frac{\delta E}{\delta I} \quad (\text{梯度下降流})
+$$</p>
+<ul>
+<li><strong>确定性演化：</strong> PDE 描述了一个确定性的时间演化过程。</li>
+<li><strong>局部依赖性：</strong> PDE 的解在时间 $t+1$ 处的值，仅依赖于其在 $t$ 时刻的局部邻域状态。这种局部传播特性使得 PDE 非常适合描述物理现象（如扩散、波传播）。</li>
+<li><strong>结构约束：</strong> 通过选择合适的 $E_{\text{prior}}$（如梯度平方、曲率），我们可以精确控制图像的平滑结。</li>
+</ul>
+<h3 id="132-gp">1.3.2 高斯过程 (GP) 的作用：贝叶斯与不确定性</h3>
+<p>GP 是一个强大的<strong>非参数贝叶斯模型</strong>。它将函数 $f(\mathbf{x})$ 本身视为一个随机变量。</p>
+<p>$$
+f(\mathbf{x}) \sim \mathcal{GP}(m(\mathbf{x}), k(\mathbf{x}, \mathbf{x}'))
+$$</p>
+<ul>
+<li><strong>先验定义：</strong> GP 的均值函数 $m(\mathbf{x})$ 和协方差核函数 $k(\mathbf{x}, \mathbf{x}')$ 共同定义了函数的先验分布。核函数 $k$ 是关键，它编码了我们对函数平滑性和相似性的假设（例如，“空间上接近的像素倾向于具有相似的亮度”）。</li>
+<li><strong>概率推理：</strong> 一旦观测到数据 $D$，GP 使用贝叶斯公式推导出后验分布。后验分布本身仍然是一个高斯过程，它提供了：<ol>
+<li><strong>均值：</strong> 最优的预测函数（与许多插值方法类似）。</li>
+<li><strong>方差：</strong> 预测的不确定性，在数据稀疏或噪声大的区域会显著增大。</li>
+</ol>
+</li>
+</ul>
+<p><strong>Rule-of-Thumb (PDE vs. GP 的数学视角)：</strong></p>
+<blockquote>
+<p>PDE 关注<strong>微分结构</strong>（如 $\Delta I$）；GP 关注<strong>积分结构</strong>（通过核函数 $k$ 定义的相关性积分）。</p>
+</blockquote>
+<hr />
+<h2 id="14">1.4 “局部算子 + 全局结构”的统一视角</h2>
+<p>尽管方法论截然不同，PDE 和 GP 在解决 CV 问题的本质上是统一的，即通过局部机制来约束全局解。</p>
+<p>| 维度 | 偏微分方程 (PDE) 框架 | 高斯过程 (GP) 框架 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">偏微分方程 (PDE) 框架</th>
+<th style="text-align: left;">高斯过程 (GP) 框架</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>基础数学</strong></td>
+<td style="text-align: left;">微分方程、变分法、梯度流</td>
+<td style="text-align: left;">贝叶斯统计、线性代数、核方法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>结构编码</strong></td>
+<td style="text-align: left;"><strong>微分算子</strong>的选择和<strong>边界条件</strong></td>
+<td style="text-align: left;"><strong>核函数</strong>（协方差函数）的设计</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>信息传播</strong></td>
+<td style="text-align: left;">通过时间迭代（$t \to t+\Delta t$）的<strong>局部扩散</strong></td>
+<td style="text-align: left;">通过协方差矩阵的<strong>全局相关性</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>求解器定位</strong></td>
+<td style="text-align: left;">寻找满足 PDE 的<strong>确定性函数</strong></td>
+<td style="text-align: left;">计算给定数据下的<strong>后验概率分布</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>处理不适定性</strong></td>
+<td style="text-align: left;">通过强大的<strong>正则化项</strong></td>
+<td style="text-align: left;">通过<strong>函数先验</strong>（Prior over Functions）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>计算挑战</strong></td>
+<td style="text-align: left;">数值稳定性和收敛速度</td>
+<td style="text-align: left;">大矩阵求逆和储（$O(N^3)$ 或 $O(N^2)$）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="15-pde">1.5 PDE 在计算机视觉中的经典应用回顾</h2>
+<h3 id="151">1.5.1 图像滤波与恢复</h3>
+<p><strong>各向异性扩散 (Anisotropic Diffusion)：</strong> 这是 PDE 在 CV 中的里程碑式应用。</p>
+<ul>
+<li><strong>核心思想：</strong> 传统的线性平滑（如热方程）在平滑噪声的同时也模糊了边缘。各向异性扩散引入一个依赖于图像梯度的扩散系数 $c(|\nabla I|)$。</li>
+<li><strong>驱动方程：</strong> $\frac{\partial I}{\partial t} = \nabla \cdot (c(|\nabla I|) \nabla I)$。</li>
+<li><strong>效果：</strong> 在平坦区域 ($|\nabla I| \approx 0$) 扩散系数大，平滑强烈；在边缘区域 ($|\nabla I|$ 大) 扩散系数小，平滑被抑制，从而保护了边缘。</li>
+</ul>
+<h3 id="152">1.5.2 运动估计（光流）</h3>
+<p><strong>Horn-Schunck (H-S) 模型：</strong> 最早将 PDE 引入光流估计。</p>
+<ul>
+<li><strong>核心思想：</strong> 光流 $\mathbf{u}=(u, v)$ 场应满足两个约束：<ol>
+<li><strong>数据约束（亮度恒定假设）：</strong> $I_t + \nabla I \cdot \mathbf{u} = 0$ (一个一阶 PDE)。</li>
+<li><strong>平滑约（正则项）：</strong> 假设光流场应该是平滑的。</li>
+</ol>
+</li>
+<li>H-S 模型通过最小化结合了这两项的能量泛函，最终导出了两个耦合的椭圆型 PDE，描述了全局平滑的光流场。</li>
+</ul>
+<h3 id="153">1.5.3 几何与形状演化</h3>
+<ul>
+<li><strong>水平集方法 (Level Set Methods)：</strong> 通过求解一个特定的双曲型 PDE（Hamilaton-Jacobi 方程）来演化一个隐式函数 $\phi(x, y)$，其零等值线表示感兴趣的几何形状（如轮廓）。该方法自然处理拓扑结构的变化（如一条曲线断裂成两条）。</li>
+</ul>
+<hr />
+<h2 id="16">1.6 高斯过程在机器学习与视觉中的角色</h2>
+<p>虽然 GP 在 CV 中的应用不如 PDE 历史悠久，但随着计算能力的提升，它在需要不确定性信息的领域越来越重要。</p>
+<h3 id="161">1.6.1 图像场建模与内插</h3>
+<p>当图像数据稀疏时（例如，只有少数深度传感器测量值，需要推断整个深度图），GP 是强大的工具。</p>
+<ul>
+<li><strong>稀疏数据推断：</strong> GP 能够利用训练数据点之间的协方差关系，对未知域进行概率插值，并给出插值结果的可信度。</li>
+<li><strong>超分辨率：</strong> 可以将低分辨率图像视为对高分辨率连续场的稀疏观测，利用 GP 的平滑先验恢复高分辨率细节。</li>
+</ul>
+<h3 id="162">1.6.2 结构化预测与模型校准</h3>
+<ul>
+<li><strong>几何校准：</strong> 在相机标定或传感器融合中，GP 可用于建模传感器误差（如镜头畸变）这一系统误差场，因为它能提供一个非参数且带有不确定性的误差估计。</li>
+<li><strong>时空建模：</strong> 对于视频或目标跟踪，GP 可以定义一个随时间变化的光滑轨迹先验，有效地平滑观测噪声，并预测目标在未来时刻的位置分布（第 9 章）。</li>
+</ul>
+<hr />
+<h2 id="17">1.7 本书结构说明与学习路径建议</h2>
+<p>本教程将循序渐进，确保读者既掌握数学原理，也了解实际应用。</p>
+<p>| 章节编号 | 主题侧重 | 关键概念 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">章节编号</th>
+<th style="text-align: left;">主题侧重</th>
+<th style="text-align: left;">关键概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>第 2 - 3 章</strong></td>
+<td style="text-align: left;">数学与数值基础</td>
+<td style="text-align: left;">梯度、散度、拉普拉斯；椭圆/抛物/双曲型 PDE</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第 4 - 6 章</strong></td>
+<td style="text-align: left;">经典 PDE 模型</td>
+<td style="text-align: left;">各向异性扩散、变分法、全变差、水平集方法</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第 7 - 9 章</strong></td>
+<td style="text-align: left;">经典 GP 模型</td>
+<td style="text-align: left;">核函数、后验推断、超参数优化、时空 GP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>第 10 - 11 章</strong></td>
+<td style="text-align: left;">融合与实战</td>
+<td style="text-align: left;">PDE 约束的 GP、不确定性量化、工程实现</td>
+</tr>
+</tbody>
+</table>
+<p><strong>学习路径建议：</strong>
+强烈建议读者不要跳过第 2 章和第 3 章的数学基础。深入理解有限差分和 PDE 分类，是避免后续数值算法中出现不稳定的关键。如果你侧重于概率建模，请将第 7 章作为重点，它是理解所有 GP 应用的基石。</p>
+<hr />
+<h2 id="18">1.8 本章小结与阅读扩展</h2>
+<p>本章明确了计算机视觉中的许多底层任务可以通过将图像视为连续函数来建模。PDE 提供了描述结构演化和最小化能量的确定性路径，而 GP 提供了在函数空间上进行概率推断和不确定性量化的强大框架。两者都通过引入数学先验来解决 CV 中的不适定问题。后续章节将对这些工具进行深入探讨。</p>
+<hr />
+<h2 id="19">1.9 题与参考答案（答案折叠）</h2>
+<h3 id="50">基础题 (50%)</h3>
+<h4 id="11_1">1.1 图像平滑与拉普拉斯算子</h4>
+<p>在连续域上，拉普拉斯算子 $\Delta I$ 可以用来描述一个函数在某个点是局部最大值、局部最小值还是平坦。请解释为什么经典的线性平滑（如热方程 $\partial I / \partial t = \Delta I$）会同时模糊图像的细节和噪声？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>拉普拉斯算子是二阶导数，对所有频率（包括细节和噪声）都具有高通滤波的特性，且热方程的演化方向是消除拉普拉斯值的方向。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>热方程描述了能量（亮度）从高浓度区域向低浓度区域扩散的过程。其演化方向是使 $\Delta I \to 0$，即消除局部凹凸性和曲率。</p>
+<ol>
+<li><strong>噪声：</strong> 噪声通常表现为高频、孤立的局部极大值或极小值，这些点的 $\Delta I$ 绝对值较大。热方程会迅速将这些尖峰扩散掉，实现去噪。</li>
+<li><strong>节/边缘：</strong> 图像细节和尖锐边缘同样包含高频信息，并表现为较大的局部曲率（$\Delta I$ 值大）。由于热方程是<strong>各向同性</strong>的（在所有方向上平滑程度一致），它无法区分噪声引起的高频和边缘引起的高频，因此在平滑噪声的同时，也会模糊和弱化边缘细节。</li>
+</ol>
+</details>
+<h4 id="12_1">1.2 协方差核与函数属性</h4>
+<p>在高斯过程 $f(\mathbf{x}) \sim \mathcal{GP}(m(\mathbf{x}), k(\mathbf{x}, \mathbf{x}'))$ 中，协方差核函数 $k$ 是定义函数先验的关键。如果使用径向基函数（RBF）核 $k(\mathbf{x}, \mathbf{x}') = \sigma^2 \exp(-\frac{\Vert \mathbf{x} - \mathbf{x}' \Vert^2}{2l^2})$，请解释超参数 $l$（长度尺度，Lengthscale）如何控制 GP 建模的函数的平滑程度。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>考虑 $l$ 很大或很小时，两个相距 $\Vert \mathbf{x} - \mathbf{x}' \Vert$ 的点之间的相关性变化。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>长度尺 $l$ 控制了函数在输入空间中相关性的衰减速度，即：<strong>相隔多远的点仍然是相关的？</strong></p>
+<ul>
+<li><strong>$l$ 值很大：</strong> 核函数的衰减速度慢。这意味着即使两个点 $\mathbf{x}$ 和 $\mathbf{x}'$ 相距较远，它们之间的协方差 $k(\mathbf{x}, \mathbf{x}')$ 仍然很高。GP 相信函数变化很慢，倾向于产生<strong>非常平滑</strong>的函数（全局平滑）。</li>
+<li><strong>$l$ 值很小：</strong> 核函数的衰减速度快。只有非常接近的点才被认为是相关的。GP 相信函数可能在短距离内剧烈变化，倾向于产生<strong>细节丰富甚至粗糙</strong>的函数（局部变化剧烈）。</li>
+</ul>
+</details>
+<h4 id="13">1.3 变分法与梯度流的桥梁</h4>
+<p>许多 PDE（如扩散方程）都可以通过最小化一个能量泛函 $E(I)$ 来推导。这个连接是通过<strong>欧拉-拉格朗日方程</strong>实现的，该方程描述了使泛函稳定的条件。请解释“梯度流” $\frac{\partial I}{\partial t} = -\frac{\delta E}{\delta I}$ 在图像恢复任务中的物理意。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>在优化理论中，函数值沿负梯度方向下降。这在时间维度上对应了什么过程？</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>梯度流 $\frac{\partial I}{\partial t} = -\frac{\delta E}{\delta I}$ 描述了函数 $I$ 随着虚拟时间 $t$ 演化的过程。</p>
+<ul>
+<li><strong>物理意义：</strong> 它模拟了一个<strong>系统寻找平衡状态（最低能量）</strong>的过程。函数 $I$ 的变化率 $\frac{\partial I}{\partial t}$ 总是指向能量泛函 $E$ 下降最快的方向（负变分导数 $-\frac{\delta E}{\delta I}$）。</li>
+<li><strong>图像恢复意义：</strong> 如果 $E$ 是图像去噪的能量，那么梯度流就是图像从初始的、高噪声/高能量状态，逐步迭代、平滑，最终收敛到能量最小化的清晰图像 $I^*$ 的过程。当 $\frac{\partial I}{\partial t} \approx 0$ 时，系统达到稳定解，即恢复后的图像。</li>
+</ul>
+</details>
+<h4 id="14-tv-l1">1.4 TV 正则项与 $L^1$ 范数</h4>
+<p>在变分法框架中，全变差 (Total Variation, TV) 正则项通常定义为 $E_{\text{TV}}(I) = \int_{\Omega} |\nabla I| d\mathbf{x}$。请问，为什么使用梯度的 $L^1$ 范数而非 $L^2$ 范数（如 Tikhonov 正则项 $E_{L^2} = \int_{\Omega} |\nabla I|^2 d\mathbf{x}$）能够更好地实现边缘保持？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>比较 $f(x)=x^2$ 和 $f(x)=|x|$ 在 $x$ 值较大（对应边缘）和 $x$ 值较小（对应平坦区域）时的惩罚力度差异。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>关键在于两种范数对大梯度值的惩罚方式：</p>
+<ol>
+<li><strong>$L^2$ 范数 ($|\nabla I|^2$)：</strong> 对大梯度值进行<strong>平方惩罚</strong>。这意味着它会强烈惩罚任何大的梯度（无论是噪声还是真实边缘）。因此，为了最小化能量，它倾向于将所有梯度都抹平，导致边缘模糊。</li>
+<li><strong>$L^1$ 范数 ($|\nabla I|$)：</strong> 对梯度值进行<strong>线性惩罚</strong>。当梯度较大时（对应清晰边缘），其惩罚力度相对增长缓慢。这意味着模型愿意接一个大的梯度（即尖锐的边缘）作为代价，以换取数据项的良好拟合。因此，TV 正则化鼓励解是<strong>分段光滑</strong>的，即在平坦区域平滑，但在边缘区域保持尖锐。</li>
+</ol>
+</details>
+<h3 id="50_1">挑战题 (50%)</h3>
+<h4 id="15-pde-gp">1.5 局部性与全局性：PDE 和 GP 的信息传播</h4>
+<p>描述 PDE 的信息传播机制（如扩散方程）和 GP 的后验推断机制（通过协方差矩阵 $K$）在<strong>局部性</strong>和<strong>全局性</strong>上有何根本区别。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>考虑一个像素点的亮度变化如何影响其远处的像素点。PDE 需要时间；GP 瞬间完成。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>PDE (局部传播，依赖时间)：</strong>
+PDE 是一种本质上的局部模型。一个点的变化（如去噪）只直接影响其最近的邻居。信息（如平滑信息）必须通过连续的、有限时间步的迭代才能从一个区域<strong>扩散</strong>到遥远的区域。在热方程中，信息以有限的速度传播。因此，PDE 求解器是局部性的，但在足够长的时间尺度上体现全局结构。</p>
+<p><strong>GP (全局相关性，瞬时影响)：</strong>
+GP 是一种本质上的全局模型。后验分布的计算涉及到对整个协方差矩阵 $K$ 的求逆，该矩阵包含了所有观测点和预测点之间的相关性。这意味着，一个观测点的变化会<strong>瞬时</strong>地、<strong>全局</strong>地影响所有其他点的预测均值和方差（无论它们在空间上相距多远，只要核函数 $k$ 赋予它们非零相关性）。GP 模型的全局性体现在其协方差结构中。</p>
+</details>
+<h4 id="16-cfl">1.6 连续模型的数值稳定性与 CFL 条件</h4>
+<p>在数值求解时间演化 PDE（如扩散方程）时，我们通常使用显式时间步进方案。如果时间步长 $\Delta t$ 选得太大，数值解可能会发散（爆炸）。这被称为违反了 CFL (Courant–Friedrichs–Lewy) 条件。请从直观上解释，为什么 $\Delta t$ 必须与空间步长 $\Delta x$ 的平方 $\Delta x^2$ 保持特定的比例关系才能保持稳定？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>考虑在离散时间步中，信息传播的最大“速度”。如果物理信息传播得太慢，但数值信息跳得太远，就会不稳定。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>CFL 条件要求数值模型中的信息传播速度必须大于或等于物理模型中的实际信息传播速度。</p>
+<p>在扩散方程中，信息（如热量或亮度变化）是通过物理扩散过程传播的。扩散过程的特点是传播速度与 $\Delta x^2$ 成正比。</p>
+<p>如果 $\Delta t$ 相对于 $\Delta x^2$ 过大：
+在一个时间步 $\Delta t$ 内，数值模型允许一个点的亮度变化基于其邻居信息进行更新。如果 $\Delta t$ 太大，相当于在短时间内给予了过多的权重给邻居信息，导致数值解“超调”（Overshoot）并开始振荡和爆炸，因为离散的数值传播速度超过了物理上连续扩散允许的速度。因此，$\Delta t$ 必须限制在 $\Delta x^2$ 的一定比例（对于一维热方程，通常 $\Delta t \leq \frac{1}{2} \Delta x^2$），以确保数值解能够及时、平稳地收敛到物理上合理的解。</p>
+</details>
+<h4 id="17-green">1.7 核函数与 Green 函数的联系（开放性思考）</h4>
+<p>在某些特定情况下，高斯过程的协方差核函数 $k(\mathbf{x}, \mathbf{x}')$ 可以与某个 PDE 的 Green 函数 $G(\mathbf{x}, \mathbf{x}')$ 建立联系。请从概念上思考，如果 GP 的核函数与某个微分算子 $L$ 的 Green 函数相关，这在物理意义上暗示了什么？</p>
+<p>（注：Green 函数 $G$ 是 $L$ 的逆算子，即 $L G = \delta$，其中 $\delta$ 是 Dirac 脉冲函数。）</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>思考 Green 函数如何描述系统对点扰动的响应。如果核函数定义了相关性，那么这种相关性是否可以被视为某种微分约束的解？</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>这种联系暗示了 GP 的函数先验<strong>隐式地由一个 PDE 约束定义</strong>。</p>
+<ol>
+<li><strong>物理意：</strong> Green 函数 $G(\mathbf{x}, \mathbf{x}')$ 描述了在 $\mathbf{x}'$ 处施加一个单位脉冲激励时，整个系统在 $\mathbf{x}$ 处的响应。如果 GP 的核函数 $k$ 是 $L$ 的 Green 函数，那么 GP 抽样出来的函数 $f$ 满足 $L f(\mathbf{x}) = \epsilon(\mathbf{x})$，其中 $\epsilon(\mathbf{x})$ 是白噪声。</li>
+<li><strong>结构意义：</strong> 这意味着 GP 抽样的函数是<strong>满足 PDE $L$ 约束下的随机场</strong>。例如，如果 $L$ 是拉普拉斯算子 $\Delta$，那么核函数可以定义为泊松方程 $\Delta f = \epsilon$ 的解。这使得 GP 抽样的函数是“光滑的”（因为拉普拉斯算子约束了平滑性），但又具有随机性，从而将 PDE 的确定性结构约束与 GP 的概率不确定性结合起来。</li>
+</ol>
+</details>
+<h4 id="18_1">1.8 区分插值与贝叶斯推断</h4>
+<p>当使用高斯过程进行图像补全（Inpainting）时，我们不仅得到了缺失像素的最优估计（均值），还得到了该估计的不确定性（方差）。为什么传统确定性插值方法（如双线性插值或样条插值）无法提供这种不确定性度量？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>确定性插值方法关注的是如何构造一个通过已知点的函数；贝叶斯推断关注的是所有可能的函数分布。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>传统确定性插值：</strong>
+这些方法（如双线性、三次样条）通过预设的、固定的数学规则或基函数来构造一个唯一的函数，使其精确地穿过或平滑地接近所有已知数据点。其输出 $I^*(\mathbf{x})$ 是一个<strong>唯一的数值</strong>。它们没有引入任何概率模型或随机变量的概念，因此无法计算估计值的方差或置信区间。</p>
+<p><strong>高斯过程 (贝叶斯推断)：</strong>
+GP 不寻找一个单一的最佳函数，而是计算一个<strong>后验分布 $P(f|D)$</strong>，即在看到数据 $D$ 后，函数 $f$ 可能是什么样子的概率分布。</p>
+<ul>
+<li><strong>均值：</strong> 后验分布的均值 $\mu(\mathbf{x})$ 是对函数值的点估计。</li>
+<li><strong>方差：</strong> 后验分布的方差 $\sigma^2(\mathbf{x})$ 量化了该点的<strong>预测不确定性</strong>。在观测点附近方差很低，但在远离观测点的缺失区域（如大的 Inpainting 区域），方差会显著增大，反映了模型对该区域缺乏信息。这是确定性模型无法提供的。</li>
+</ul>
+</details>
+<hr />
+<h2 id="110-gotchas">1.10 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>陷阱：混淆各向同性与各向异性</strong></p>
+<ul>
+<li><strong>描述：</strong> 认为只要是 PDE 扩散就具有边缘保持能力。</li>
+<li><strong>正确理解：</strong> 只有<strong>各向异性</strong>扩散（如 Perona-Malik 模型）才能在不同的空间方向上（沿着边缘 vs. 垂直于边缘）施加不同的平滑力度。经典的线性热方程是<strong>各向同性</strong>的，它在所有方向上均匀平滑，必然会模糊边缘。在设计 PDE 模型时，必须通过<strong>扩散系数</strong>或<strong>张量</strong>来明确引入各向异性。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：过分依赖 $L^2$ 范数</strong></p>
+<ul>
+<li><strong>描述：</strong> 习惯性地使用最小二乘（$L^2$）来设计据项或正则项。</li>
+<li><strong>后果：</strong> $L^2$ 范数对离群值和噪声非常敏感，并且过度平滑边缘。在图像恢复中，除非噪声确实是纯粹的高斯分布，否则应当考虑使用更鲁棒的范数（如 $L^1$）或特定的核函数来处理复杂噪声。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：忽略 GP 的计算复杂度</strong></p>
+<ul>
+<li><strong>描述：</strong> 认为 GP 可以轻易应用于高分辨率图像（数百万像素）。</li>
+<li><strong>正确理解：</strong> 标准高斯过程需要计算 $N \times N$ 的协方差矩阵，其中 $N$ 是数据点数量（像素数）。求解后验分布涉及矩阵求逆，复杂度通常为 $O(N^3)$，这对于高分辨率图像是不可接受的。因此，在 CV 应用中，通常需要采用<strong>稀疏 GP</strong>、<strong>局部 GP</strong> 或 <strong>Patch-wise</strong> 策略来降低复杂度。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：GP 超参数的非凸优化</strong></p>
+<ul>
+<li><strong>描述：</strong> 认为 GP 的超参数（如核函数的长度尺度 $l$）的学习是一个简单的凸优化问题。</li>
+<li><strong>正确理解：</strong> GP 通最大化<strong>边缘似然 (Marginal Likelihood)</strong> 来学习超参数，这个目标函数通常是高度非凸的。这意味着优化过程很容易陷入局部最优。超参数的学习是 GP 应用中最困难和最关键的一步，常常需要多次随机初始化或使用复杂的优化技巧。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="index.html" class="nav-link prev">← 计算机视觉中的 PDE 与高斯过程应用教程</a><a href="chapter2.html" class="nav-link next">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

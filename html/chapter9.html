@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="9-chapter9md">第 9 章 时空高斯过程与运动估计 / 跟踪 — <a href="chapter9.html">chapter9.md</a></h1>
+<h2 id="90">9.0 开篇段落</h2>
+<p>视频数据天然地处于时空域 $X \times T \subset \mathbb{R}^2 \times \mathbb{R}$。在计算机视觉中，运动估计（如光流）和目标跟踪是理解动态场景的核心任务。这些运动场和轨迹本质上是连续的、具有内在平滑性的函数。本章深入探讨如何将高斯过程（GP）这一强大的非参数概率模型应用于时空建模。我们将学习如何设计合适的时空协方差函数（核函数）来编码空间相关性与时间依赖性，并构建基于亮度恒定假设的 GP 光流模型。此外，本章将详细对比 GP 与传统基于 PDE 的运动正则化方法以及基于状态估计的跟踪方法（如 Kalman 滤波），重点关注 GP 在提供不确定性量化和全局平滑方面的独特优势。</p>
+<h2 id="91">9.1 视频与时空连续建模的动机</h2>
+<h3 id="911">9.1.1 图像序列到时空场的过渡</h3>
+<p>一帧图像 $I(\mathbf{x})$ 是二维空间场。视频 $V(\mathbf{x}, t)$ 是一个三维时空场。我们关心的运动，如光流 $\mathbf{v}(\mathbf{x}, t)$ 或轨迹 $\mathbf{p}(t)$，都是从时空坐标到运动矢量的映射。</p>
+<p><strong>建模运动场 $f(\mathbf{x}, t)$ 的挑战：</strong></p>
+<ol>
+<li><strong>数据稀疏性与观测噪声：</strong> 运动估计通常是病态的逆问题（Ill-Posed Problem）。观测数据（如图像亮度梯度）仅提供稀疏且嘈杂的局部约束。</li>
+<li><strong>不确定性与遮挡：</strong> 运动预测的不确定性会随着时间累积，尤其是在遮挡或快速运动区域。</li>
+<li><strong>平滑性先验的编码：</strong> 物理运动在时空上是平滑连续的，但在物体边界处需要允许不连续。</li>
+</ol>
+<h3 id="912-gp">9.1.2 GP 作为时空先验</h3>
+<p>GP 通过核函数将平滑先验直接内置到函数分布中。对于任何时空点 $(\mathbf{x}, t)$，我们不仅获得运动的估计均值 $\mathbb{E}[f]$，还得到其协方差 $\text{Var}[f]$。</p>
+<p>$$
+f(\mathbf{x}, t) \sim \mathcal{GP}(m(\mathbf{x}, t), k((\mathbf{x}, t), (\mathbf{x}', t')))
+$$
+其中， $m$ 是均值函数（通常设为零），$k$ 是时空核函数。</p>
+<h2 id="92">9.2 时空核设计：分离核与非分离核的深度解析</h2>
+<p>时空核 $k$ 决定了视频中任意两点 $(\mathbf{x}, t)$ 和 $(\mathbf{x}', t')$ 上的运动相关程度。</p>
+<h3 id="921-separable-kernels">9.2.1 分离核 (Separable Kernels) 的代数结构</h3>
+<p>如 9.2 节所述，分离核 $k_{\text{sep}} = k_S \cdot k_T$ 假设空间和时间相关性彼此独立。尽管存在物理缺陷，分离核在计算上具有巨大优势：</p>
+<p>$$
+\mathbf{K}_{\text{sep}} = \mathbf{K}_T \otimes \mathbf{K}_S
+$$
+其中 $\mathbf{K}$ 是 $N \times N$ 的协方差矩阵，$\mathbf{K}_T$ 是时间协方差矩阵，$\mathbf{K}_S$ 是空间协方差矩阵，$\otimes$ 是 Kronecker 积。这种结构允许利用 Kronecker 积的性质进行高效的矩阵求逆和行列式计算，将 $O(N^3)$ 复杂度显著降低。</p>
+<h3 id="922-motion-aware-kernels">9.2.2 非分离核与运动感知 (Motion-Aware Kernels)</h3>
+<p>非分离核旨在解决分离核的局限性，即物体运动会改变周围的空间相关结构。</p>
+<ol>
+<li><strong>协方差的各向异性 (Anisotropy):</strong>
+对于静止图像，我们常假设空间相关性是各向同性的（即相关性只依赖于距离 $||\mathbf{x}-\mathbf{x}'||$）。但在视频中，运动场 $\mathbf{v}$ 本身引入了各向异性。</li>
+</ol>
+<p>$$
+k_{\text{aniso}}(\mathbf{x}, \mathbf{x}') \propto \exp \left( -\frac{(\mathbf{x}-\mathbf{x}')^T \Sigma^{-1} (\mathbf{x}-\mathbf{x}')}{2} \right)
+$$
+其中，$\Sigma$ 是一个 $2 \times 2$ 的结构矩阵。如果 $\Sigma$ 是对角矩阵，则相关性在 $x$ 和 $y$ 方向上是分离的。对于运动场，$\Sigma$ 往往是非对角矩阵，其主轴应与局部运动方向对齐。</p>
+<ol start="2">
+<li><strong>传输核 (Transport Kernels):</strong>
+基于物理传输方程（如平流方程）的核函数是更高级的非分离核。这些核函数通过假设场 $f$ 沿着某些流线（运动轨迹）保持其值不变来建模相关性。</li>
+</ol>
+<p>$$
+k_{\text{transport}}((\mathbf{x}, t), (\mathbf{x}', t')) = k_0(\mathbf{x} - \Phi(t, t', \mathbf{x}'), \mathbf{x}')
+$$
+其中 $\Phi(t, t', \mathbf{x}')$ 是一个流函数，它将点 $\mathbf{x}'$ 从 $t'$ 时刻传送到 $t$ 时刻的位置。如果运动 $\mathbf{v}$ 是平滑且已知的，则 $\Phi$ 是确定的。如果 $\mathbf{v}$ 本身是需要推断的随机场，这导致了一个复杂的嵌套 GP 模型。</p>
+<blockquote>
+<p><strong>Rule-of-Thumb (时空核设计):</strong></p>
+<ol>
+<li>对于大规模、计算受限或变化缓慢的问题，使用分离核。</li>
+<li>对于需要捕捉复杂动态（如湍流、非刚体运动）的问题，必须使用非分离或运动感知核，但需要高度稀疏化策略以应对计算复杂度的急剧增加。</li>
+</ol>
+</blockquote>
+<h2 id="93-pde">9.3 光流估计问题：与 PDE 正则化的对比基础</h2>
+<p>光流估计的目标是找到最小化能量泛函 $E$ 的运动场 $\mathbf{v}=(u, v)$。</p>
+<h3 id="931-pde">9.3.1 传统 PDE 模型的正则化</h3>
+<p>经典的 Horn-Schunck (HS) 模型通过引入显式的拉普拉斯平滑项作为正则化项：
+$$
+E(\mathbf{v}) = E_{\text{data}}(\mathbf{v}) + \lambda E_{\text{smooth}}(\mathbf{v})
+$$
+$$
+E_{\text{smooth}}(\mathbf{v}) = \iint \left( |\nabla u|^2 + |\nabla v|^2 \right) \, dx dy
+$$
+最小化 $E$ 导致一个<strong>椭圆型</strong>的 PDE（拉普拉斯算子），它在空间上实现<strong>全局</strong>平滑。参数 $\lambda$ 是一个<strong>确定性</strong>的超参数，用于平衡数据保真度和平滑度。</p>
+<h3 id="932-lucas-kanade">9.3.2 Lucas-Kanade 的局部方法</h3>
+<p>Lucas-Kanade (LK) 使用局部加权最小二乘来估计光流。它本质上是一种局部分析，缺乏全局或时空的连续性约束，容易受到孔径问题（Aperture Problem）的影响。GP 提供了一种将局部观测与全局（由核函数定义的）连续性先验结合的方法。</p>
+<h2 id="94-gp">9.4 使用 GP 建模光流场：概率先验与数据耦合</h2>
+<h3 id="941-gp">9.4.1 GP 先验：取代确定性正则化</h3>
+<p>在 GP 框架下，我们不需要显式的 $E_{\text{smooth}}$ 项。<strong>核函数 $k$ 的长度尺度 $l$</strong> 直接控制了 GP 先验的平滑度。</p>
+<ul>
+<li><strong>PDE 视角：</strong> $\lambda \to \infty$ 对应于极度平滑。</li>
+<li><strong>GP 视角：</strong> $l \to \infty$ 对应于极度平滑。</li>
+</ul>
+<p>GP 的优势在于，其正则化参数（核函数的超参数）可以通过最大化数据的边缘似然（Maximum Likelihood, ML）自动学习，而不是手动调整 $\lambda$。</p>
+<h3 id="942-ofe">9.4.2 OFE 观测模型的构建</h3>
+<p>我们假设光流场 $\mathbf{v}(\mathbf{x}, t) = (u, v)^T$ 是 MOGP。对于任意时空点 $(\mathbf{x}, t)$，观测 $y$ 服从：</p>
+<p>$$
+y(\mathbf{x}, t) = \underbrace{I_x(\mathbf{x}, t) u(\mathbf{x}, t) + I_y(\mathbf{x}, t) v(\mathbf{x}, t) + I_t(\mathbf{x}, t)}_{\text{OFE Residual}} + \epsilon
+$$</p>
+<p>其中 $I_x, I_y, I_t$ 是图像在 $x, y, t$ 方向的梯度（可从数据中计算），$\epsilon \sim \mathcal{N}(0, \sigma_n^2)$ 是观测噪声。</p>
+<p><strong>关键差异：</strong></p>
+<ol>
+<li><strong>数据的权重：</strong> 在 PDE 中，数据项权重是固定的。在 GP 中，数据项的权重由观测噪声方差 $\sigma_n^2$ 控制。如果 $\sigma_n^2$ 小，模型将更严格地遵守 OFE 约束；如果 $\sigma_n^2$ 大，则更依赖 GP 先验（更平滑）。</li>
+<li><strong>不确定性输出：</strong> GP 推断提供光流矢量的方差 $\text{Var}[u]$ 和 $\text{Var}[v]$，用于标记光流估计不可信的区域（如均匀区域，即孔径问题严重的区域）。</li>
+</ol>
+<h2 id="95">9.5 目标轨迹建模：动态系统与非参数平滑</h2>
+<h3 id="951">9.5.1 轨迹平滑与预测</h3>
+<p>在目标跟踪中，观测 $\mathbf{y}_t$ 是目标位置 $p(t)$ 的嘈杂估计。</p>
+<p>$$
+\mathbf{y}_t = \mathbf{p}(t) + \mathbf{\eta}_t, \quad \mathbf{\eta}_t \sim \mathcal{N}(0, \Sigma)
+$$</p>
+<p>GP 作为轨迹先验 $\mathbf{p}(t) \sim \mathcal{GP}(m, k_T)$，其后验推断 $\mathbb{E}[\mathbf{p}(t) | D]$ 提供了最优的平滑轨迹。</p>
+<h3 id="952-kalman">9.5.2 与 Kalman 滤波的比较（再深入）</h3>
+<p>| 特征 | 高斯过程 (GP) | 经典 Kalman 滤波 (KF) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特征</th>
+<th style="text-align: left;">高斯过程 (GP)</th>
+<th style="text-align: left;">经典 Kalman 滤波 (KF)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>先验形式</strong></td>
+<td style="text-align: left;">核函数 (非参数化)</td>
+<td style="text-align: left;">线性/非线性状态转移矩阵 (参数化)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>模型假设</strong></td>
+<td style="text-align: left;"><strong>平稳性</strong> (Stationarity)，即统计特性不随时间变化（如果使用标准核）。</td>
+<td style="text-align: left;"><strong>马尔可夫性</strong> (Markovian)，即当前态只依赖于前一状态。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>应用场景</strong></td>
+<td style="text-align: left;">轨迹<strong>平滑</strong>、<strong>回溯</strong>分析、全局优化。</td>
+<td style="text-align: left;"><strong>实时预测</strong>、增量更新。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>复杂度</strong></td>
+<td style="text-align: left;">$O(N^3)$ (标准)， $O(M^2 N)$ (稀疏)</td>
+<td style="text-align: left;">$O(T \cdot d^3)$ (与时间步数 $T$ 线性，与状态维度 $d$ 立方)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GP State-Space Models (GP-SSM):</strong> 这是结合二者的桥梁。它用 GP 来建模状态转移函数 $f(\mathbf{x}_{t-1}) = \mathbf{x}_t$，从而实现非线性的、基于数据的动态模型，同时保留了 Kalman 滤波的顺序更新能力。</p>
+<h2 id="96">9.6 多目标与交互：结构化高斯过程</h2>
+<h3 id="961-lmc">9.6.1 线性协区域化模型 (LMC)</h3>
+<p>多输出高斯过程（MOGP）的实际实现通常采用线性协区域化模型 (LMC)。LMC 假设 $Q$ 个输出 $f_1, \dots, f_Q$ 是由 $P$ 个独立的基本 GP $g_1, \dots, g_P$ 的线性组合构成：</p>
+<p>$$
+f_i(x) = \sum_{j=1}^{P} A_{i j} g_j(x)
+$$
+其中 $A$ 是一个 $Q \times P$ 的混合矩阵，用于捕捉输出间的相关性。如果 $P &lt; Q$，这是一种低秩近似</p>
+<h3 id="962">9.6.2 交互建模：多智能体轨迹</h3>
+<p>在自动驾驶或机器人领域，预测多个智能体（行人、车辆）的运动需要建模它们的相互作用（如社交距离、避障）。</p>
+<ul>
+<li><strong>方法：</strong> 通过将交互特征（如距离、相对速度）作为辅助输入加入到 MOGP 的核函数中。</li>
+<li><strong>挑战：</strong> 交互项通常是非平稳的（Non-Stationary），即相关性依赖于输入值本身（而非仅仅距离）。这要求使用非平稳核，进一步增加了模型的复杂性。</li>
+</ul>
+<h2 id="97">9.7 大规模视频数据上的近似推断策略</h2>
+<p>对于长度 $T$ 帧，每帧 $W \times H$ 像素的视频，总数据点 $N = TWH$ 很容易达到数百万。</p>
+<h3 id="971">9.7.1 稀疏高斯过程的深入</h3>
+<p>稀疏 GP 通过引入诱导点 $Z$ 将后验近似为：</p>
+<p>$$
+p(f | D) \approx p(f | f_Z) \int p(f_Z | D) df_Z
+$$</p>
+<p>常用的稀疏近似方法：</p>
+<ol>
+<li><strong>Fully Independent Training Conditional (FITC):</strong> 假设观测 $y$ 在给定诱导点 $f_Z$ 的条件下是独立的。计算效率高但会低估后验方差。</li>
+<li><strong>Variational Free Energy (VFE):</strong> 基于变分推断，最小化 KL 散度，提供了更好的后验近似，尤其是在不确定性量化方面。</li>
+</ol>
+<h3 id="972-partitioning">9.7.2 时空分治法 (Partitioning)</h3>
+<p>由于时空 GP 具有局部相关性，我们可以沿时间或空间轴分割数据。</p>
+<ol>
+<li><strong>时间分块：</strong> 将视频切成重叠的短片段 $T_1, T_2, \dots$。在每个片段内使用稀疏 GP。关键在于处理片段边界，确保运动的平滑过渡（例如，在重叠区域进行加权平均）。</li>
+<li><strong>空间分块：</strong> 尤其适用于光流估计。将图像分成块，在每个块内使用 GP 估计光流。需要确保块间的光流场连续性，通常通过在块边界附近的观测引入额外的耦合。</li>
+</ol>
+<h2 id="98-pde-pde-cgp">9.8 PDE-约束高斯过程 (PDE-CGP)：动力学与概率的结合</h2>
+<p>在许多运动估计任务中，我们已经拥有一个基于物理或运动学的先验模型 $L(\mathbf{v}) = 0$（如平流方程或弹性形变模型）。</p>
+<p><strong>方法：</strong> 我们将 GP 作为运动场的全局先验，而是让 GP 建模物理模型无法解释的<strong>残差</strong>或<strong>偏差</strong>。</p>
+<ol>
+<li><strong>确定性部分 $L(\mathbf{v}) = 0$：</strong> 运动 $\mathbf{v}$ 被分解为由物理模型决定的部分 $\mathbf{v}_{\text{phys}}$ 和一个随机修正项 $\mathbf{v}_{\text{gp}}$。</li>
+<li><strong>GP 修正项：</strong> $\mathbf{v}_{\text{gp}} \sim \mathcal{GP}(0, k)$.</li>
+</ol>
+<p>这个修正项 $\mathbf{v}_{\text{gp}}$ 捕获了由于未知外力、建模误差或噪声导致的局部偏差。通过这种方式，GP 帮助校准或增强了传统的 PDE 模型，并在不牺牲物理一致性的前提下提供了不确定性量化。</p>
+<h2 id="99">9.9 本章小结</h2>
+<p>本章探讨了时空高斯过程作为连续运动场建模工具的优势。我们了解到，通过精心设计的时空核函数（特别是运动感知核），GP 能有效编码物理运动的平滑性和相关性，避免了传统 PDE 中对梯度正则化的硬性依赖。在光流中，GP 将亮度恒定假设转化为概率观测，并能输出运的不确定性。在跟踪中，GP 提供了强大的全局轨迹平滑能力，并与顺序滤波器（如 Kalman）形成互补。处理大规模视频数据则依赖于稀疏 GP 和时空分块策略。</p>
+<h3 id="_1">关键概念与公式总结</h3>
+<p>| 概念 | 描述 | 核心数学表达式 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">描述</th>
+<th style="text-align: left;">核心数学表达式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>时空场</strong></td>
+<td style="text-align: left;">运动矢量作为时空坐标的连续函数</td>
+<td style="text-align: left;">$\mathbf{v}: \mathbb{R}^3 \to \mathbb{R}^2$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>分离核结构</strong></td>
+<td style="text-align: left;">空间和时间相关性的简化解耦</td>
+<td style="text-align: left;">$\mathbf{K} = \mathbf{K}_T \otimes \mathbf{K}_S$ (Kronecker 积)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>光流观测似然</strong></td>
+<td style="text-align: left;">亮度恒定约束作为 GP 的带噪观测</td>
+<td style="text-align: left;">$y \sim \mathcal{N}(I_x u + I_y v + I_t, \sigma_n^2)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LMC 模型</strong></td>
+<td style="text-align: left;">多输出 GP 的常用实现，用基函数线性组合</td>
+<td style="text-align: left;">$f_i(x) = \sum A_{ij} g_j(x)$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>稀疏 GP (VFE)</strong></td>
+<td style="text-align: left;">基于变分推断的大规模近似方法</td>
+<td style="text-align: left;">使用诱导点 $Z$ 最小化 KL 散度</td>
+</tr>
+</tbody>
+</table>
+<h2 id="910">9.10 习题与参考答案（答案折叠）</h2>
+<h3 id="_2">基础题</h3>
+<p><strong>9.1 (Matern 核与轨迹可微性)</strong>
+如果使用 Matern 3/2 核来建模目标轨迹 $\mathbf{p}(t)$，这意味着轨迹的哪些阶导数是连续的？如果你需要轨迹具有连续的加速度（即平滑的力），你应该选择哪一种 Matern 核（Matern $\nu/2$）？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>Matern $\nu/2$ 核意味着函数是 $\lfloor \nu/2 \rfloor$ 阶可微的。速度是轨迹的一阶导数，加速度是二阶导数。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>Matern 3/2 核的函数是<strong>一次可微</strong>的。这意味着轨迹本身是连续的，并且其<strong>速度</strong>（一阶导数）是连续的。
+如果需要轨迹具有连续的加速度（二阶导数连续），则应选择 $\lfloor \nu/2 \rfloor \geq 2$，即 $\nu \geq 4$。因此，应选择 <strong>Matern 5/2 核</strong>（二次可微）。</p>
+</details>
+<p><strong>9.2 (GP 与孔径问题)</strong>
+光流估计中的孔径问题（Aperture Problem）发生在图像局部区域缺乏纹理变化时（如均匀灰度区域）。在这种区域，亮度梯度 $I_x, I_y$ 接近于。请解释 GP 如何利用其先验来“解决”孔径问题，并指出在这种区域 GP 预测的不确定性（方差）会如何变化。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>如果数据观测（似然）信息不足，GP 将回归到其先验。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>在孔径问题区域，OFE 约束 $I_x u + I_y v + I_t \approx 0$ 几乎不包含关于 $u$ 和 $v$ 的信息（因为 $I_x, I_y \approx 0$）。</p>
+<ol>
+<li><strong>解决方式：</strong> GP 依靠其<strong>时空核先验</strong>提供的平滑性。它会从周围纹理丰富的区域平滑地“传播”光流信息到该模糊区域。这与 PDE 的拉普拉斯正则项的作用类似，但 GP 是概率性的。</li>
+<li><strong>不确定性变化：</strong> 在这些缺乏观测约束的区域，GP 的后验方差（不确定性）会<strong>显著增大</strong>。这准确地反映了模型对该区域光流估计的低信心度。</li>
+</ol>
+</details>
+<p><strong>9.3 (Kronecker 结构与计算)</strong>
+解释分离核 $\mathbf{K} = \mathbf{K}_T \otimes \mathbf{K}_S$ 计算 GP 推断（求 $\mathbf{K}^{-1}$）时带来的主要计算优势。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>Kronecker 积的逆矩阵具有特定结构。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>如果 $\mathbf{K} = \mathbf{K}_T \otimes \mathbf{K}_S$，那么它的逆矩阵可以简单地表示为：
+$$
+\mathbf{K}^{-1} = (\mathbf{K}_T \otimes \mathbf{K}_S)^{-1} = \mathbf{K}_T^{-1} \otimes \mathbf{K}_S^{-1}
+$$
+假设 $\mathbf{K}_T$ 是 $T \times T$ 矩阵，$\mathbf{K}_S$ 是 $P \times P$ 矩阵。直接计算 $\mathbf{K}^{-1}$ 的复杂度是 $O((TP)^3)$。利用 Kronecker 结构，我们只需要计算 $\mathbf{K}_T^{-1}$ 和 $\mathbf{K}_S^{-1}$，总复杂度降为 $O(T^3 + P^3)$，大大提高了计算效率。</p>
+</details>
+<p><strong>9.4 (时空域的输入标准化)</strong>
+在训练时空 GP 时，对时间输入 $t$ 和空间输入 $\mathbf{x}$ 进行标准化（Normalization）至关重要。如果 $t \in [0, 100]$ 秒， $\mathbf{x} \in [0, 1000] \times [0, 1000]$ 像素。如果不对入进行标准化，核函数的超参数（如长度尺度）在优化过程中可能会遇到什么问题？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>超参数对不同尺度的输入的敏感度会非常不同。</p>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← 第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</a><a href="chapter10.html" class="nav-link next">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

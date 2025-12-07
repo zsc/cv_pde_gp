@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="8-chapter8md">第 8 章 高斯过程在低层视觉任务中的应用 — <a href="chapter8.html">chapter8.md</a></h1>
+<h2 id="81-gp">8.1 低层视觉任务与 GP 框架的引入</h2>
+<p>低层视觉（Low-Level Vision, LLCV）是计算机视觉的基础，旨在解决图像信号的重建和恢复问题。核心任务包括去噪、超分辨率、去模糊和图像修复。这些任务的共同特点是：需要从有噪声、不完整或退化的观测数据中推断出一个潜在的、平滑且结构合理的图像信号。</p>
+<p>传统的 LLCV 方法多依赖确定性的优化（如 TV 最小化）或局部滤波。高斯过程（Gaussian Process, GP）提供了一种强大的<strong>贝叶斯非参数</strong>方法，它将图像场 $I(\mathbf{x})$ 建模为一个连续的随机函数 $f(\mathbf{x})$。GP 的核心优势在于其<strong>先验建模能力</strong>和对<strong>预测不确定性的量化</strong>。通过选择不同的核函数，我们可以灵活地定义对图像平滑度和局部结构的先验假设。</p>
+<p><strong>本章学习目标：</strong></p>
+<ol>
+<li>掌握 GP 如何将图像强场视为连续函数进行建模。</li>
+<li>理解 GP 在去噪、超分辨率和图像修复中的观测模型与推断步骤。</li>
+<li>学习解决 GP 在高维图像数据上面临的计算复杂度挑战的策略。</li>
+<li>能够对比 GP 概率模型与传统 PDE 确定性模型的优劣。</li>
+</ol>
+<h2 id="82">8.2 将图像强度场建模为高斯过程</h2>
+<p>我们假设潜在的、无噪声的图像强度 $f$ 是定义在空间域 $\Omega \subset \mathbb{R}^2$ 上的函数，服从一个高斯过程：
+$$
+f(\mathbf{x}) \sim \mathcal{GP}(\mu(\mathbf{x}), k(\mathbf{x}, \mathbf{x}'))
+$$
+在图像处理中，通常设定 $\mu(\mathbf{x}) = 0$，并假设所有结构信息都由协方差函数 $k(\cdot, \cdot)$ 定义。</p>
+<h3 id="821">8.2.1 结构先验与核函数选择</h3>
+<p>核函数 $k(\mathbf{x}, \mathbf{x}')$ 编码了像素 $\mathbf{x}$ 和 $\mathbf{x}'$ 之间的相似性。合适的核函数是成功应用 GP 的关键。</p>
+<ol>
+<li>
+<p><strong>Matern 核族的优越性：</strong>
+    图像信号通常在边缘处表现为尖锐的不连续性，但在平坦区是光滑的。</p>
+<ul>
+<li><strong>平方指数 (SE) 核</strong>假设 $f$ 是无限可微的 ($C^\infty$)，这会过度惩罚图像中的高频细节，导致过度平滑。</li>
+<li><strong>Matern 核</strong>通过参数 $\nu$ 控制函数的平滑度。例如，Matern $\nu=3/2$ 假设 $f$ 仅具有 $C^1$ 连续性，Matern $\nu=5/2$ 假设 $f$ 具有 $C^2$ 连续性。这些先验假设更符合真实图像的特性。</li>
+</ul>
+</li>
+<li>
+<p><strong>长度尺度 $l$ 的作用 (Rule-of-Thumb):</strong>
+    长度尺度 $l$ 是控制图像局部相关性的关键超参数。</p>
+<ul>
+<li>如果 $l$ <strong>过小</strong>，模型假设像素间的相关性衰减得很快，结果将变得粗糙，类似于低通滤波效果减弱。</li>
+<li>如果 $l$ <strong>过大</strong>，则相关性衰减慢，模型倾向于全局平滑，可能会平滑掉重要的边缘和纹理。</li>
+<li>在实际应用中，$l$ 应该通过最大化边缘似然从数据中学习得到，以实现数据驱动的自适应平滑。</li>
+</ul>
+</li>
+</ol>
+<h3 id="822">8.2.2 各向同性与各向异性核</h3>
+<ul>
+<li><strong>各向同性核 (Isotropic):</strong> 协方差只依赖于距离 $r = |\mathbf{x} - \mathbf{x}'|$，与方向无关。例如标准 SE 核。这种核对图像所有方向提供相同的平滑度。</li>
+<li><strong>各向异性核 (Anisotropic):</strong> 协方差依赖于方向。通过引入度量矩阵 $\mathbf{\Lambda}$，允许不同空间维度有不同的长度尺度。这对于建模拉伸或非对称结构非常重要。</li>
+</ul>
+<p>$$
+k_{Anisotropic}(\mathbf{x}, \mathbf{x}') = \sigma^2 \exp\left( - \frac{1}{2} (\mathbf{x} - \mathbf{x}')^T \mathbf{\Lambda}^{-1} (\mathbf{x} - \mathbf{x}') \right)
+$$</p>
+<h2 id="83-gp-wiener">8.3 GP 在图像去噪中的应用：Wiener 滤波的推广</h2>
+<p>图像去噪是最直接的 GP 应用。我们观测到噪声图像 $\mathbf{y}$，目标是恢复真实图像 $\mathbf{f}$。</p>
+<p><strong>观测模型：</strong> 假设加性高斯白噪声。
+$$
+\mathbf{y} = \mathbf{f} + \boldsymbol{\epsilon}, \quad \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \sigma_n^2 \mathbf{I})
+$$
+其中 $\mathbf{f} \sim \mathcal{N}(\mathbf{0}, \mathbf{K})$。</p>
+<h3 id="831">8.3.1 后验均值与维滤波器</h3>
+<p>GP 的后验均值 $\boldsymbol{\mu}_{post}$ 提供了图像 $\mathbf{f}$ 的最小均方误差 (MMSE) 估计，这被称为<strong>贝叶斯最优估计</strong>：
+$$
+\boldsymbol{\mu}_{post} = \mathbf{K} (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}
+$$
+在频域分析中，当 $\mathbf{K}$ 具有特定结构时，这一形式与经典的<strong>维纳滤波器</strong>（Wiener Filter）表达式高度一致。GP 去噪可以被视为一种数据驱动、自适应参数的维纳滤波。</p>
+<h3 id="832-vs">8.3.2 局部 vs. 全局去噪</h3>
+<p>由于计算限制，实际操作中，通常采用<strong>局部 GP (Patch-wise GP)</strong> 去噪。</p>
+<ol>
+<li><strong>局部 GP 策略：</strong> 将图像切分为重叠的小块（例如 $16 \times 16$），对每个小块独立执行 GP 推断。</li>
+<li><strong>优势：</strong> 计算复杂度显著降低；可以利用局部结构信息（如在纹理丰富的块中使用较小的 $l$，在平坦块中使用较大的 $l$）。</li>
+<li><strong>挑战：</strong> 如何有效地融合重叠块的预测结果（如通过加权平均）以消除块应，是工程上的难点。</li>
+</ol>
+<h2 id="84-gp-sr">8.4 高斯过程超分辨率 (GP-SR)：隐式函数插值</h2>
+<p>超分辨率是将低分辨率（LR）图像 $\mathbf{y}_{LR}$ 重建成高分辨率（HR）图像 $\mathbf{f}_{HR}$。</p>
+<h3 id="841-h">8.4.1 观测算子 $H$ 的建模</h3>
+<p>关键在于准确建模从 HR 场 $f(\mathbf{x})$ 到 LR 观测 $\mathbf{y}_{LR}$ 的线性观测算子 $H$。</p>
+<p>$$
+\mathbf{y}_{LR} = H \mathbf{f}_{HR} + \boldsymbol{\epsilon}
+$$
+$H$ 通常包括<strong>模糊</strong>（如高斯模糊）和<strong>下采样</strong>（抽样）。如果 $f(\mathbf{x})$ 是连续的，LR 像素 $y_{LR, i}$ 是 $f(\mathbf{x})$ 在一个区域 $R_i$ 上的积分或平均。</p>
+<p>为了进行 GP 推断，我们需要计算 $\mathbf{K}_{LR, HR}$ (LR 观测与 HR 像素之间的协方差) 和 $\mathbf{K}_{LR, LR}$ (LR 观测之间的协方差)。</p>
+<p>$$
+K_{LR, LR}(i, j) = \text{Cov}(y_{LR, i}, y_{LR, j})
+$$
+如果 $y_{LR, i} = \int_{R_i} f(\mathbf{x}) d\mathbf{x} / |R_i|$，那么 $K_{LR, LR}$ 就需要涉及到核函数 $k(\cdot, \cdot)$ 的二次积分。这在解析上是复杂的，但对于简单的矩形或高斯模糊核，可以推导出闭式解或有效的数值近似。</p>
+<h3 id="842-gp-sr">8.4.2 GP-SR 的优势</h3>
+<p>GP-SR 的重建是基于概率的，这意味着插值结果 $\boldsymbol{\mu}_{post}$ 旨在最小化重建误差，并自然地考虑到观测模型 $H$ 和先验 $\mathbf{K}$ 的影响。它避免了传统插值方法（如双线性、双三次）的局限性，提供了更平滑且与先验一致的 HR 结果。</p>
+<h2 id="85-inpainting">8.5 图像修复 (Inpainting)：贝叶斯不确定性量化</h2>
+<p>图像修复旨在恢复图像中被遮挡或缺失的区域（Holes）。</p>
+<h3 id="851">8.5.1 缺失数据的推断</h3>
+<p>假设我们将像素集划分为观测集 $\mathbf{y}_{obs}$ 和缺失集 $\mathbf{f}_{miss}$。我们只需计算 GP 的条件分布 $p(\mathbf{f}_{miss} \mid \mathbf{y}_{obs})$。</p>
+<p><strong>后验均值 $\boldsymbol{\mu}_{miss}$ (修复结果):</strong>
+$$
+\boldsymbol{\mu}_{miss} = \mathbf{K}_{miss, obs} \mathbf{K}_{obs, obs}^{-1} \mathbf{y}_{obs}
+$$
+这表明修复结果是观测数据 $\mathbf{y}_{obs}$ 的线性组合，权重由协方差矩阵决定。</p>
+<h3 id="852">8.5.2 不确定性可视化</h3>
+<p>GP 修复的关键价值在于其提供的<strong>后验方差 $\mathbf{\Sigma}_{miss}$</strong>。</p>
+<ul>
+<li>方差图直观地显示了模型对每个缺失像素的置信度。</li>
+<li>在修复区域的中心，由于信息传播距离远，方差最高（不确定性大）。</li>
+<li>靠近已知边缘的区域，方差较低。</li>
+</ul>
+<p><strong>Rule-of-Thumb (Inpainting):</strong> 在评估图像修复算法时，不仅要看修复后的图像质量 ($\boldsymbol{\mu}_{miss}$)，更要检查方差图。如果方差图在缺失区域中心显示出不合理的低值，说明模型可能过度自信或使用了过于平滑的先验。</p>
+<h2 id="86-pde">8.6 与 PDE 模型的对比：连续性与局部性</h2>
+<p>GP 和 PDE 都是连续建模的工具，但在图像重建中的机制不同。</p>
+<p>| 特征 | GP 模型 (贝叶斯回归) | PDE 模型 (扩散/TV) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">特征</th>
+<th style="text-align: left;">GP 模型 (贝叶斯回归)</th>
+<th style="text-align: left;">PDE 模型 (扩散/TV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>基础哲学</strong></td>
+<td style="text-align: left;">全局函数先验（协方差结构）。</td>
+<td style="text-align: left;">局部物理/几何规（微分算子）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>信息传播</strong></td>
+<td style="text-align: left;"><strong>全局传播：</strong> 由核函数在整个域上定义。一次性计算。</td>
+<td style="text-align: left;"><strong>局部迭代：</strong> 通过有限差分在网格上逐时间步/迭代传播。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>正则化</strong></td>
+<td style="text-align: left;">隐含在核函数的平滑性假设中（如 Matern 的 $C^k$ 连续性）。</td>
+<td style="text-align: left;">显式正则项（如梯度的 $L^2$ 或 $L^1$ 范数）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>边缘处理</strong></td>
+<td style="text-align: left;">默认各向同性平滑；各向异性需要复杂的非平稳核。</td>
+<td style="text-align: left;">容易通过扩散系数或 TV 泛函实现<strong>边缘保持</strong>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>结果</strong></td>
+<td style="text-align: left;">提供均值和不确定性（方差）。</td>
+<td style="text-align: left;">确定性解，不提供置信度。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>深入对比：</strong>
+PDE（特别是扩散方程）在物理上模拟了信息从高信噪比区域到低信噪比区域的流动，是一种迭代的局部优化过程。而 GP 是通过最小化平方误差和满足先验平滑度约束来获得全局最优解，其预测值是所有观测数据的加权平均。</p>
+<h2 id="87">8.7 计算优化：应对高维图像数据的挑战</h2>
+<p>对于 $N$ 个像素的像，标准 GP 需要 $O(N^3)$ 的时间复杂度和 $O(N^2)$ 的空间复杂度，这对于百万像素级的图像是不可接受的。</p>
+<h3 id="871-sparse-gp">8.7.1 稀疏高斯过程 (Sparse GP)</h3>
+<p>稀疏 GP 通过引入 $M \ll N$ 个<strong>诱导点</strong>（Inducing Points, $\mathbf{Z}$）来近似协方差矩阵。</p>
+<p>$$
+\mathbf{K} \approx \mathbf{Q} = \mathbf{K}_{N, M} \mathbf{K}_{M, M}^{-1} \mathbf{K}_{M, N}
+$$</p>
+<ul>
+<li><strong>FITC (Fully Independent Training Conditional):</strong> 假设数据点仅通过诱导点相互关联，减少了数据点之间的相关性。</li>
+<li><strong>DTC (Deterministic Training Conditional):</strong> 采用更严格的近似，但计算速度更快。</li>
+</ul>
+<p>使用稀疏 GP 后，计算复杂度通常降至 $O(N M^2)$ 或 $O(N M^3)$。关键是选择合适的诱导点集合 $\mathbf{Z}$，它们应该能够有效地代表图像的复杂结构（例如，放置在边缘或高变异性区域）。</p>
+<h3 id="872-fft">8.7.2 结构化核与 FFT 加速</h3>
+<p>如果核函数 $k(\cdot, \cdot)$ 具有<strong>平稳性</strong>（Stationary），并且网格是规则的，们可以利用其矩阵的 Toeplitz 或 Block-Toeplitz 结构。</p>
+<ul>
+<li>当使用周期性边界条件时，协方差矩阵 $\mathbf{K}$ 可以近似为循环矩阵（Circulant Matrix）。</li>
+<li><strong>优势：</strong> 循环矩阵可以通过 FFT 对角化，使得矩阵的求逆或线性系统求解可以在 $O(N \log N)$ 的复杂度下完成。这使得全尺寸 GP 在图像去噪等任务中变得可行。</li>
+<li><strong>局限：</strong> 这种方法要求核函数是平稳的，并且边界条件必须是周期性的（这与真实图像的边界条件不符，可能在边缘引入误差）。</li>
+</ul>
+<h2 id="88-gp">8.8 实验：GP 图像插值与不确定性分析</h2>
+<p>以概念性实验为例，说明 GP 在插值任务中提供的独特优势：不确定性图。</p>
+<p><strong>场景：</strong> 目标是根据 100 个随机采样的像素点 $y_{obs}$，重建一个 $100 \times 100$ 的图像。</p>
+<ol>
+<li><strong>确定性插值（如双三次插值）：</strong> 只产生一个重建图像 $I_{rec}$。它无法告知我们哪些区域的重建是可靠的，哪些是纯粹的测。</li>
+<li><strong>GP 插值：</strong> 产生两个图。<ul>
+<li><strong>均值图 $\boldsymbol{\mu}_{post}$：</strong> 重建图像，提供最佳估计。</li>
+<li><strong>方差图 $\text{diag}(\mathbf{\Sigma}_{post})$：</strong> 不确定性图。</li>
+</ul>
+</li>
+</ol>
+<p>如果图像中的某些区域（如平坦天空）被采样密集，方差图在该区域显示低值。如果纹理复杂的区域（如树叶）被采样稀疏，方差图在该区域显示高值。</p>
+<div class="codehilite"><pre><span></span><code><span class="nf">graph</span><span class="w"> </span><span class="n">TD</span>
+<span class="w">    </span><span class="n">A</span><span class="p">[</span><span class="err">稀疏观测数据</span><span class="w"> </span><span class="n">y_obs</span><span class="p">]</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">B</span><span class="p">{</span><span class="n">GP</span><span class="w"> </span><span class="err">推断</span><span class="p">};</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="err">核函数</span><span class="w"> </span><span class="n">K</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">C</span><span class="p">[</span><span class="err">后验均值</span><span class="w"> </span><span class="p">(</span><span class="err">重建图像</span><span class="p">)];</span>
+<span class="w">    </span><span class="n">B</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="err">观测噪声</span><span class="w"> </span><span class="n">sigma_n</span><span class="o">^</span><span class="mi">2</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">D</span><span class="p">[</span><span class="err">后验方差</span><span class="w"> </span><span class="p">(</span><span class="err">不确定性图</span><span class="p">)];</span>
+<span class="w">    </span><span class="n">D</span><span class="w"> </span><span class="o">--&gt;</span><span class="w"> </span><span class="n">E</span><span class="p">(</span><span class="err">指导后续数据采集或决策</span><span class="p">);</span>
+</code></pre></div>
+
+<p><strong>Rule-of-Thumb (不确定性):</strong> 方差图在图像修复和传感器融合中至关重要。例如，在自动驾驶中，GP 的方差输出可以用来指导模型是否应该信任当前的视觉估计，或转而依赖其他传感器。</p>
+<h2 id="89">8.9 本章小结</h2>
+<p>高斯过程为低层视觉任务提供了一个强大的、基于概率的框架。通过将图像场建模为 GP，我们可以利用灵活的核函数来定义平滑先验，并将去噪、超分辨率和修复等任务转化为贝叶斯推断。GP 的核心价值在于其提供的<strong>后验均值</strong>（最优估计）和<strong>后验方差</strong>（不确定性量化）。尽管 $O(N^3)$ 的计算复杂度对大规模图像构成挑战，但通过局部化、稀疏化和利用结构化核/FFT 加速等技术，GP 仍然是解决 LLCV 问题，特别是需要明确不确定性的场景的有效工具。</p>
+<hr />
+<h2 id="810">8.10 习题与参考答案（答案折叠）</h2>
+<h3 id="_1">基础题</h3>
+<p><strong>B1. 核函数与信号频率</strong>
+在高斯过程图像去噪中，假设观测噪声 $\sigma_n^2$ 固定。请解释当长度尺度 $l$ 减小时，GP 后验均值对图像中高频信号（细节/纹理）的保留程度如何变化？</p>
+<details>
+<summary>Hint</summary>
+<p>$l$ 越大，相关性越强，平滑度越高。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>当长度尺度 $l$ 减小时，核函数 $k(\mathbf{x}, \mathbf{x}')$ 衰减得更快，意味着模型假设相距较远的像素之间相关性很弱。这使得 GP 先验对函数变化的约束减弱。因此，后验均值将<strong>更加倾向于拟合数据</strong>，对高频信号的惩罚减少，从而<strong>保留更多的细节和纹理</strong>（即平滑度降低）。</p>
+</details>
+<p><strong>B2. GP 与 Tikhonov 正则化</strong>
+在图像去噪中，Tikhonov 正则化寻求最小化 $\frac{1}{2}|\mathbf{y} - \mathbf{f}|^2 + \lambda | \mathbf{L}\mathbf{f}|^2$，其中 $\mathbf{L}$ 是微分算子。请解释 GP 的后验均值公式 $\boldsymbol{\mu}_{post} = \mathbf{K} (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}$ 如何体现了数据保真度项和正则化项的平衡？</p>
+<details>
+<summary>Hint</summary>
+<p>$\sigma_n^2$ 与数据保真度相关。 $\mathbf{K}$ 与先验平滑度相关。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>在 GP 后验均值公式中：</p>
+<ol>
+<li><strong>数据保真度：</strong> $\sigma_n^2$ 代表观测噪声方差。当 $\sigma_n^2 \to 0$ 时，模趋向于完全拟合数据 $\mathbf{y}$，即保真度最高。</li>
+<li><strong>正则化：</strong> $\mathbf{K}$ 代表先验协方差矩阵。GP 推断隐含了一个正则化项，它惩罚了那些与核函数定义先验不一致的函数。$\mathbf{K}$ 相当于通过贝叶斯方式引入的平滑约束。
+因此，$\mathbf{K} + \sigma_n^2 \mathbf{I}$ 矩阵的求逆，就是平衡先验约束（由 $\mathbf{K}$ 决定）和观测误差（由 $\sigma_n^2$ 决定）的过程。</li>
+</ol>
+</details>
+<p><strong>B3. 图像修复中的边界效应</strong>
+在图像修复中，如果使用局部 GP 策略（将图像切块处理），在缺失区域（Hole）边缘可能会出现什么问题？应如何工程上缓解？</p>
+<details>
+<summary>Hint</summary>
+<p>局部 GP 独立计算，只依赖于局部观测。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>问题：</strong> 局部 GP 推断只考虑当前块内的观测数据。如果缺失区域较大，边缘处的块可能依赖于其自身的、非常有限的观测数据进行推断，导致修复结果在块与块的交界处出现<strong>不连续性</strong>或“块效应”（Artifacts）。
+<strong>缓解方法：</strong> 使用<strong>重叠块</strong>策略，并采用加权平均或融合技术（如使用高斯权重的窗口）来平滑重叠区域的预测结果，以确保空间平滑过渡。</p>
+</details>
+<p><strong>B4. 稀疏 GP 的诱导点选择</strong>
+稀疏高斯过程（Sparse GP）中的诱导点 $\mathbf{Z}$ 应该如何选择，才能最大限度地保留图像的结构信息？如果随机选择诱导点，可能会导致什么问题？</p>
+<details>
+<summary>Hint</summary>
+<p>诱导点应代表数据的关键信息。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>选择原则：</strong> 诱导点 $\mathbf{Z}$ 应该选择在<strong>信息量高</strong>或<strong>函数变化剧烈</strong>的区域，例如图像的边缘、纹理丰富的区域或特征点附近。它们作为信息瓶颈，需要能够有效捕获数据的变异性。
+<strong>随机选择的问题：</strong> 随机选择的诱导点可能集中在平坦区域，而忽略了关键的边和高频结构。这会导致稀疏模型无法准确地近似完整的协方差矩阵，从而丢失图像细节，造成重建误差。</p>
+</details>
+<h3 id="_2">挑战题</h3>
+<p><strong>C1. 非高斯噪声的处理</strong>
+高斯过程标准框架假设观测噪声是高斯分布。如果图像受到<strong>椒盐噪声</strong>（Salt-and-Pepper Noise，一种非高斯、重尾分布噪声）的影响，如何修改 GP 框架以进行鲁棒去噪？</p>
+<details>
+<summary>Hint</summary>
+<p>核心是修改似然函数 $p(\mathbf{y} \mid \mathbf{f})$。非高斯噪声需要非高斯似然。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>标准 GP 假设 $p(\mathbf{y} \mid \mathbf{f})$ 是高斯似然。处理椒盐噪声需要使用<strong>鲁棒的非高斯似然函数</strong>：</p>
+<ol>
+<li><strong>修改似然：</strong> 可以使用学生 $t$ 分布（Student's t-distribution）或拉普拉斯分布（Laplace Distribution）作为观测似然。这些分布具有更重的尾部，对异常值（即椒盐点）的惩罚较小。</li>
+<li><strong>近似推断：</strong> 由于后验分 $p(\mathbf{f} \mid \mathbf{y})$ 不再是高斯分布，无法获得解析解。需要使用<strong>近似推断技术</strong>，例如变分推断（Variational Inference）或期望传播（Expectation Propagation, EP）来求解近似后验分布。</li>
+</ol>
+</details>
+<p><strong>C2. GP 超分辨率与几何变换</strong>
+在实际的超分辨率任务中，观测算子 $H$ 通常包含一个未知的<strong>几何配准误差</strong>（例如，轻微的平移或旋转）。请讨论这种非线性、非固定的观测模型 $H$ 如何挑战标准 GP-SR 框架，并提出一个概念性的贝叶斯解决方案。</p>
+<details>
+<summary>Hint</summary>
+<p>几何参数本身也需要被推断。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>挑战：</strong> 几何变换（如平移 $T$）使观测算子 $H=D \circ B \circ T$ 成为潜在 HR 场 $\mathbf{f}_{HR}$ 的非线性函数。标准 GP 框架依赖于线性高斯观测模型。这种非线性使得联合分布 $p(\mathbf{y}_{LR}, \mathbf{f}_{HR})$ 不再是高斯分布，后验推断变得困。</p>
+<p><strong>贝叶斯解决方案：</strong></p>
+<ol>
+<li><strong>参数扩展：</strong> 将未知的几何变换参数 $\boldsymbol{\theta}$（如平移量、旋转角度）作为模型中的隐变量。</li>
+<li><strong>联合推断：</strong> 目标是推断增强的后验分布 $p(\mathbf{f}_{HR}, \boldsymbol{\theta} \mid \mathbf{y}_{LR})$。</li>
+<li><strong>MCMC 或变分推断：</strong> 由于后验复杂，需要使用马尔可夫链蒙特卡罗（MCMC）方法或变分贝叶斯方法来采样或近似后验，同时推断 HR 图像 $\mathbf{f}_{HR}$ 和几何参数 $\boldsymbol{\theta}$。</li>
+</ol>
+</details>
+<p><strong>C3. 时空 GP 在视频插帧中的应用</strong>
+考虑视频插帧（Video Frame Interpolation）任务，它涉及时间和空间两个维度。如何设计一个合适的<strong>时空核函数</strong> $k((\mathbf{x}, t), (\mathbf{x}', t'))$ 来建模视频场的平滑先验？请讨论使用“分离核”和“非分离核”的区别。</p>
+<details>
+<summary>Hint</summary>
+<p>视频场 $f(\mathbf{x}, t)$ 应该在空间和时间上都平滑，但运动会使得时间和空间的关联复杂化。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<ol>
+<li><strong>分离核 (Separable Kernel):</strong>
+$$
+k_{sep}((\mathbf{x}, t), (\mathbf{x}', t')) = k_{space}(\mathbf{x}, \mathbf{x}') \cdot k_{time}(t, t')
+$$</li>
+</ol>
+<ul>
+<li><strong>含义：</strong> 假设空间相关性与时间相关性是相互独立的。</li>
+<li><strong>缺点：</strong> 无法捕获<strong>运动</strong>的影响。例如，如果一个物体在 $t$ 时刻移动到 $\mathbf{x}$，那么它在 $t'$ 时刻的像素值应该与移动后的位置 $\mathbf{x}'$ 相关，而不是与原始 $\mathbf{x}'$ 相关。分离核未能体现这种因果关系。</li>
+</ul>
+<ol start="2">
+<li><strong>非分离核 (Non-Separable Kernel) / 运动建模：</strong>
+为了更好地建模运动，可以引入<strong>流核 (Flow Kernel)</strong> 或在核函数中考虑运动矢量 $\mathbf{v}$：
+$$
+k_{flow}((\mathbf{x}, t), (\mathbf{x}', t')) = k_{space}(\mathbf{x} - \mathbf{v}(t'-t), \mathbf{x}') \cdot k_{time}(t, t')
+$$</li>
+</ol>
+<ul>
+<li><strong>含义：</strong> 空间相关性是通过对时间差异 $(t'-t)$ 进行运动补偿后计算的。</li>
+<li><strong>挑战：</strong> 动场 $\mathbf{v}$ 是未知的，通常也需要作为隐变量，或者通过预先估计的光流场引入模型中，这使得推断复杂度极高。</li>
+</ul>
+</details>
+<p><strong>C4. 计算机视觉中的深度核学习 (Deep Kernel Learning)</strong>
+高斯过程的性能受限于手工设计的核函数。近年来，研究人员尝试用深度神经网络 (DNN) 来取代或参数化核函数。请解释 DNN 是如何用于增强 GP 在图像任务中的性能的（即深度核学习 DKL 的核心思想）。</p>
+<details>
+<summary>Hint</summary>
+<p>DNN 可以学习数据的复杂特征表示（嵌入空间）。核函数在特征空间中定义距离。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>深度核学习 (DKL) 的核心思想是利用 DNN 强大的特征提取能力来定义一个更灵活、更具表现力的核函数。</p>
+<ol>
+<li><strong>特征映射：</strong> DNN 充当一个非线性映射 $\phi_{\theta}(\mathbf{x})$，将原始输入空间 $\mathbf{x}$ 映射到一个低维、信息丰富的特征空间 $\mathbf{z}$</li>
+<li>
+<p><strong>核函数定义：</strong> 核函数 $k(\mathbf{x}, \mathbf{x}')$ 不再直接作用于原始坐标 $\mathbf{x}$，而是作用于特征映射后的空间 $\mathbf{z}$：
+    $$
+k(\mathbf{x}, \mathbf{x}') = k_{base}(\phi_{\theta}(\mathbf{x}), \phi_{\theta}(\mathbf{x}'))
+$$
+    其中 $k_{base}$ 可能是简单的 Matern 或 RBF 核。</p>
+</li>
+<li>
+<p><strong>优势：</strong> DNN 学习了一个“数据驱动的度量”，允许模型在像素坐标 $(x, y)$ 上进行平滑，但在语义相似的区域（即使在坐标上不接近）也表现出高相关性，从而更好地保留结构和纹理，避免了传统核函数的各向同性限制。</p>
+</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter7.html" class="nav-link prev">← 第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</a><a href="chapter9.html" class="nav-link next">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

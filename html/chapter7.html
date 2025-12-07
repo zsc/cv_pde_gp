@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="7-chapter7md">第 7 章 高斯过程基础：从核方法到函数先验 — <a href="chapter7.html">chapter7.md</a></h1>
+<h2 id="71">7.1 随机过程与函数分布的基本概念</h2>
+<h3 id="_1">开篇段落</h3>
+<p>在计算机视觉的前半部分，我们专注于确定性的连续模型，即偏微分方程（PDE）。PDE 帮助我们找到一个满足特定局部约束（如扩散或最小化能量）的<strong>唯一</strong>函数。本章标志着教程的第二部分开始，我们将引入<strong>高斯过程 (Gaussian Process, GP)</strong>，这是一个强大的<strong>非参数贝叶斯框架</strong>。GP 不试图寻找单一的最佳函数，而是定义了一个在<strong>函数空间</strong>上的概率分布。本章目标是建立 GP 的数学基础，理解核函数如何编码我们对函数特性的先验假设，以及如何利用观测数据进行贝贝叶斯推断，并量化不确定性。理解 GP，是通往概率化连续建模的关键一步。</p>
+<h3 id="_2">从离散到连续的概率建模</h3>
+<p>传统的机器学习模型（如神经网络）通常学习一个参数集合 $\mathbf{w}$，并基于此参数集合对输出 $y$ 进行预测 $p(y|\mathbf{x}, \mathbf{w})$。</p>
+<p>高斯过程则直接将函数 $f(\mathbf{x})$ 视为建模对象。一个随机过程 $\{f(\mathbf{x}), \mathbf{x} \in \mathcal{X}\}$ 可以被看作是无限数量的随机变量的集合，每个输入点 $\mathbf{x}$ 对应一个随机变量 $f(\mathbf{x})$。</p>
+<p>GP 使得我们能够将对函数的先验信念（例如“函数应该是平滑的”）直接转化为数学上的协方差结构。</p>
+<h2 id="72">7.2 高斯过程的形式化定义与直观理解</h2>
+<h3 id="_3">形式化定义</h3>
+<p>一个随机过程 $f(\mathbf{x})$ 是一个高斯过程，当且仅当对于任意有限集合的输入点 $\{\mathbf{x}_1, \dots, \mathbf{x}_N\}$，相应的函数值向量 $\mathbf{f} = [f(\mathbf{x}_1), \dots, f(\mathbf{x}_N)]^T$ 总是服从一个多元高斯分布。</p>
+<p>$$
+f(\mathbf{x}) \sim \mathcal{GP}(m(\mathbf{x}), k(\mathbf{x}, \mathbf{x}'))
+$$</p>
+<ul>
+<li><strong>均值函数 $m(\mathbf{x})$:</strong> 定义先验期望。在无观测数据时，GP 的预测均值就 $m(\mathbf{x})$。通常设为 $m(\mathbf{x})=0$，表示我们先验上对函数值没有偏好。</li>
+<li><strong>协方差函数 $k(\mathbf{x}, \mathbf{x}')$ (核函数):</strong> 定义了函数值 $f(\mathbf{x})$ 和 $f(\mathbf{x}')$ 之间的协方差。这是 GP 的核心，它编码了函数所有可能的形状、平滑度和结构。</li>
+</ul>
+<p>$$
+\text{Cov}[f(\mathbf{x}), f(\mathbf{x}')] = k(\mathbf{x}, \mathbf{x}')
+$$</p>
+<h3 id="_4">直观理解：从向量到函数</h3>
+<p>将高斯过程视为在函数空间上采样的过程。核函数 $k(\mathbf{x}, \mathbf{x}')$ 决定了采样的函数族。</p>
+<p>如果 $k(\mathbf{x}, \mathbf{x}')$ 值大，则表明 $f(\mathbf{x})$ 和 $f(\mathbf{x}')$ 倾向于同时高或同时低，即函数在这些点之间是平滑且相关的。如果 $k(\mathbf{x}, \mathbf{x}')$ 接近零，则 $f(\mathbf{x})$ 和 $f(\mathbf{x}')$ 相互独立，函数可能出现剧烈波动。</p>
+<p><strong>示例：GP 先验的函数采样</strong>
+（假设一维输入 $x$）</p>
+<div class="codehilite"><pre><span></span><code>      k(x, x&#39;) 很大 (平滑)        k(x, x&#39;) 较小 (粗糙)
+f(x) ^                          f(x) ^
+     |                          |
+   /---\                        |  /\
+  /     \                       |_/  \__/\_
+ /       \                      |
++-----------x                  +-----------x
+</code></pre></div>
+
+<h2 id="73-rbfmatern">7.3 核函数 / 协方差函数：RBF、Matern、线性核等</h2>
+<p>一个有效的协方差函数 $k(\mathbf{x}, \mathbf{x}')$ 必须满足<strong>正半定性 (Positive Semi-Definiteness)</strong>，以确保由它构造的协方差矩阵 $\mathbf{K}$ 是正半定的，从而保证任何有限维截断都对应一个合法的多元高斯分布。</p>
+<h3 id="_5">常见核函数与特性</h3>
+<ol>
+<li>
+<p><strong>RBF 核 (Squared Exponential Kernel):</strong>
+    $$
+k_{RBF}(\mathbf{x}, \mathbf{x}') = \sigma_f^2 \exp \left( -\frac{1}{2} \sum_{d=1}^D \frac{(x_d - x'_d)^2}{l_d^2} \right)
+$$</p>
+<ul>
+<li><strong>特征:</strong> 产生的函数是<strong>无限可微</strong>的。在视觉应用中，它倾向于过度平滑 sharp 边缘。</li>
+<li><strong>各向异性:</strong> 如果使用不同的长度尺度 $l_d$ 处理不同的输入维度 $d$（例，在图像的 $x$ 和 $y$ 方向使用不同的平滑度），则称为各向异性核。</li>
+</ul>
+</li>
+<li>
+<p><strong>Matern 核族:</strong>
+    Matern 核通过参数 $\nu$ 调节平滑度。例如，Matern 3/2 (一次可微) 和 Matern 5/2 (两次可微)。</p>
+<ul>
+<li><strong>视觉应用:</strong> Matern 核比 RBF 核在建模现实世界的信号（如图像，它们通常不是无限可微的）时更受欢迎，因为它允许一定的“粗糙度”而不过度惩罚高频变化。</li>
+</ul>
+</li>
+<li>
+<p>**线性核 $k_{Lin}(\mathbf{x}, \mathbf{x}') = \mathbf{x}^T \mathbf{x}' + c$: **
+    当使用线性核时，GP 模型退化为贝叶斯线性回归。它假设函数在输入空间中具有线性趋势。</p>
+</li>
+</ol>
+<h3 id="rule-of-thumb-71">Rule-of-Thumb 7.1：核函数的工程组合</h3>
+<blockquote>
+<p><strong>组合核函数：</strong> GP 的强大之处在于可以通过代数运算组合基本核函数来创建复杂的先验结构。</p>
+<ol>
+<li><strong>叠加 (Addition):</strong> $k_{sum} = k_1 + k_2$。这对应于函数是两个独立高斯过程的和 $f(\mathbf{x}) = f_1(\mathbf{x}) + f_2(\mathbf{x})$。用于建模多度现象（例如，图像 = 平滑背景 + 细节纹理）。</li>
+<li><strong>乘积 (Multiplication):</strong> $k_{prod} = k_1 \cdot k_2$。这对应于两个独立高斯过程的乘积 $f(\mathbf{x}) = f_1(\mathbf{x}) f_2(\mathbf{x})$。用于建模非平稳或输入依赖的周期性（例如，信号的振幅随输入变化）。</li>
+</ol>
+</blockquote>
+<h2 id="74-gp">7.4 GP 回归：先验、似然与后验推导</h2>
+<p>我们有 $N$ 个观测数据 $\mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i=1}^N$ 和 $N^*$ 个测试点 $\mathbf{X}^*$.</p>
+<h3 id="1">1. 联合先验分布</h3>
+<p>首先，我们定义所有已知点 $\mathbf{X}$ 和所有待预测点 $\mathbf{X}^*$ 上的函数值 $\mathbf{f}$ 和 $\mathbf{f}^*$ 的联合先验分布：</p>
+<p>$$
+\begin{pmatrix} \mathbf{f} \\ \mathbf{f}^* \end{pmatrix} \sim \mathcal{N}\left( \mathbf{0}, \begin{pmatrix} \mathbf{K} &amp; \mathbf{K}_* \\ \mathbf{K}_*^T &amp; \mathbf{K}_{**} \end{pmatrix} \right)
+$$</p>
+<ul>
+<li>$\mathbf{K}$: $N \times N$ 观测点间的协方差矩阵。</li>
+<li>$\mathbf{K}_*$: $N \times N^*$ 观测点与测试点间的协方差矩阵。</li>
+<li>$\mathbf{K}_{**}$: $N^* \times N^*$ 测试点间的协方差矩阵。</li>
+</ul>
+<h3 id="2">2. 考虑观测噪声</h3>
+<p>实际观测值 $\mathbf{y}$ 包含独立高斯噪声 $\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0}, \sigma_n^2 \mathbf{I})$。
+$$
+\mathbf{y} = \mathbf{f} + \boldsymbol{\epsilon}
+$$
+因此，观测值 $\mathbf{y}$ 与待预测函数值 $\mathbf{f}^*$ 的联合分布为：
+$$
+\begin{pmatrix} \mathbf{y} \\ \mathbf{f}^* \end{pmatrix} \sim \mathcal{N}\left( \mathbf{0}, \begin{pmatrix} \mathbf{K} + \sigma_n^2 \mathbf{I} &amp; \mathbf{K}_* \\ \mathbf{K}_*^T &amp; \mathbf{K}_{**} \end{pmatrix} \right)
+$$</p>
+<h3 id="3">3. 后验预测（高斯条件分布）</h3>
+<p>给定观测数据 $\mathbf{y}$，预测 $\mathbf{f}^*$ 的后验分布 $p(\mathbf{f}^* | \mathbf{X}^*, \mathcal{D})$ 仍是高斯分布 $\mathcal{N}(\boldsymbol{\mu}^*, \boldsymbol{\Sigma}^*)$，其参数为：</p>
+<p><strong>后验均值 (Prediction Mean):</strong>
+$$
+\boldsymbol{\mu}^* = \mathbf{K}_*^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}
+$$
+<strong>后验协方差 (Prediction Covariance):</strong>
+$$
+\boldsymbol{\Sigma}^* = \mathbf{K}_{**} - \mathbf{K}_*^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{K}_*
+$$</p>
+<h3 id="rule-of-thumb-72-gp">Rule-of-Thumb 7.2：理解 GP 预测公式</h3>
+<blockquote>
+<p><strong>GP 预测是核平滑器：</strong></p>
+<ol>
+<li>将 $\boldsymbol{\alpha} = (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}$ 视为一组<strong>数据权重向量</strong>。</li>
+<li>后验均值 $\boldsymbol{\mu}^* = \mathbf{K}_*^T \boldsymbol{\alpha}$ 可以解释为：对测试点 $\mathbf{X}^*$ 的预测是观测点 $\mathbf{y}$ 的线性组合，其中权重 $\boldsymbol{\alpha}$ 和核相似度 $\mathbf{K}_*$ 共同决定了每个观测点对预测的贡献。</li>
+<li>协方差 $\boldsymbol{\Sigma}^*$ 是先验协方差 $\mathbf{K}_{**}$ 减去一项“信息增益” $\mathbf{K}_*^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{K}_*$。观测数据提供的约束越多，减去的项越大，不确定性越小。</li>
+</ol>
+</blockquote>
+<h2 id="75">7.5 噪声建模与预测不确定性</h2>
+<p>GP 是贝叶斯方法，能够自然地量化两种关键类型的不确定性</p>
+<h3 id="1-aleatoric-uncertainty">1. 偶然不确定性 (Aleatoric Uncertainty)</h3>
+<p>这源于数据本身的固有噪声 $\sigma_n^2$。它反映了即使我们知道函数 $f(\mathbf{x})$ 的确切值，实际观测值 $y$ 仍然会波动的程度。</p>
+<ul>
+<li><strong>体现在:</strong> $\mathbf{K} + \sigma_n^2 \mathbf{I}$ 的对角线。观测噪声方差 $\sigma_n^2$ 必须是一个超参数，通过边缘似然进行学习。</li>
+</ul>
+<h3 id="2-epistemic-uncertainty">2. 认知不确定性 (Epistemic Uncertainty)</h3>
+<p>这源于模型知识的缺乏，即我们对真实的潜在函数 $f(\mathbf{x})$ 的形状不确定。</p>
+<ul>
+<li><strong>体现在:</strong> 后验方差 $\boldsymbol{\Sigma}^*$。</li>
+<li><strong>特性:</strong> 认知不确定性是<strong>可被数据减少</strong>的。当我们向模型中添加更多观测点时，$\boldsymbol{\Sigma}^*$ 会减小。在远离观测数据的区域，认知不确定性会很高（回归到先验）。</li>
+</ul>
+<p>在计算机视觉中，例如在深度估计任务中：</p>
+<ul>
+<li><strong>Aleatoric:</strong> 传感器噪声导致的像素深度观测误差。</li>
+<li><strong>Epistemic:</strong> 图像中低纹理区域（如天）或遮挡区域，模型无法确定正确的深度值，导致高后验方差。</li>
+</ul>
+<h2 id="76">7.6 超参数学习：边缘似然与梯度优化</h2>
+<p>核函数 $k(\cdot, \cdot)$ 中的参数（如长度尺度 $l$，信号方差 $\sigma_f^2$）和噪声方差 $\sigma_n^2$ 统称为超参数 $\boldsymbol{\theta}$。</p>
+<p>我们通过最大化<strong>对数边缘似然 (Log Marginal Likelihood, LML)</strong> 来“训练”GP：
+$$
+\log p(\mathbf{y} | \mathbf{X}, \boldsymbol{\theta}) = -\frac{1}{2} \mathbf{y}^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y} - \frac{1}{2} \log |\mathbf{K} + \sigma_n^2 \mathbf{I}| - \frac{N}{2} \log(2\pi)
+$$</p>
+<p><strong>LML 的三个关键组成部分：</strong></p>
+<ol>
+<li><strong>数据拟合项 (Data Fit):</strong> $-\frac{1}{2} \mathbf{y}^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}$。衡量了数据与模型均值的接近程度。越小（负值越大），拟合得越好。</li>
+<li><strong>复杂度惩罚项 (Complexity Penalty):</strong> $-\frac{1}{2} \log |\mathbf{K} + \sigma_n^2 \mathbf{I}|$。该项惩罚模型过于灵活。果模型过于相信数据（$\mathbf{K}$ 趋向于奇异），则行列式 $|\mathbf{K}|$ 变小，惩罚增大。这起到了<strong>贝叶斯正则化</strong>的作用。</li>
+<li><strong>常数项:</strong> $-\frac{N}{2} \log(2\pi)$。</li>
+</ol>
+<p>最大化 LML 是一个非凸优化问题，通常使用梯度下降或二阶优化方法（如 L-BFGS）来寻找超参数 $\boldsymbol{\theta}$ 的最优值。</p>
+<h2 id="77-gp">7.7 多输出 / 向量值 GP 与协同建模</h2>
+<p>在视觉任务中，我们经常需要同时对多个相关的输出场进行建模，例如：</p>
+<ul>
+<li>RGB 图像的 R, G, B 三个通道。</li>
+<li>光流估计的 $u$ (水平速度) 和 $v$ (垂直速度) 分量。</li>
+<li>图像去噪中的强度和深度信息。</li>
+</ul>
+<p><strong>多输出高斯过程 (MOGP)</strong> 允许模型通过输出之间的相关性（例如，如果 R 通道的一个区域很亮，G 通道也可能很亮）来提高整体预测精度。</p>
+<h3 id="icm">核心方法：内联协同区域化模型 (ICM)</h3>
+<p>ICM 是最常用的 MOGP 架构之一。它假设两个输出 $f_i$ 和 $f_j$ 之间的协方差 $k_{ij}(\mathbf{x}, \mathbf{x}')$ 可以分解为空间相关性 $k_{space}(\mathbf{x}, \mathbf{x}')$ 和输出相关性矩阵 $\mathbf{B}$ 的乘积：</p>
+<p>$$
+k_{ij}(\mathbf{x}, \mathbf{x}') = B_{ij} \cdot k_{space}(\mathbf{x}, \mathbf{x}')
+$$</p>
+<ul>
+<li>$k_{space}$: 一个标准的空间核（如 RBF），描述了输入空间中的任何两个点之间的相似性。</li>
+<li>$\mathbf{B}$: 一个 $Q \times Q$ 的矩阵 ($Q$ 是输出数量)，衡量了不同输出通道之间的相关性。如果 $B_{12}$ 很大，说明输出 1 和输出 2 倾向于同步变化。</li>
+</ul>
+<p>通过 MOGP，我们可以使用一个统一的模型来平滑和预测多通道数据，确保空间平滑度和通道相关性得到联合优化。</p>
+<h2 id="78">7.8 计算复杂度与稀疏高斯过程简介</h2>
+<p>GP 的主要瓶颈是其计算复杂度，这极大地限制了其在高清图像和视频等大规模数据集上的应用。</p>
+<h3 id="_6">复杂度分析</h3>
+<p>对于 $N$ 个观测点，协方差矩阵 $\mathbf{K}$ 的尺寸为 $N \times N$。</p>
+<ol>
+<li><strong>训练 / 边缘似计算:</strong> 涉及 $\mathbf{K}$ 的矩阵求逆 $\mathbf{K}^{-1}$ 和行列式 $\log |\mathbf{K}|$ 的计算。标准算法的复杂度为 $O(N^3)$。</li>
+<li><strong>预测:</strong> 涉及 $\mathbf{K}^{-1}$ 与向量的乘法，复杂度为 $O(N^2)$。</li>
+</ol>
+<p><strong>举例:</strong> 对于一张 $512 \times 512$ 的图像， $N \approx 2.6 \times 10^5$。 $N^3 \approx 1.8 \times 10^{16}$ 次浮点运算。这使得标准 GP 无法应用于现代计算机视觉任务。</p>
+<h3 id="sparse-gp">稀疏高斯过程 (Sparse GP)</h3>
+<p>为了解决 $O(N^3)$ 问题，引入稀疏化，通过使用 $M$ 个<strong>诱导点 (Inducing Points)</strong> $\mathbf{Z}$ ($M \ll N$) 来总结整个数据集的信息。</p>
+<p><strong>核心思想:</strong> 近似后验 $p(f | \mathcal{D})$ 被 $p(f | \mathbf{f}_M)$ 近似，其中 $\mathbf{f}_M$ 是诱导点上的函数值。</p>
+<p>$$
+\text{复杂度降低至} \ O(N M^2) + O(M^3)
+$$</p>
+<p>常见的稀疏方法（如 Variational GP, VGP）将 $M$ 选为 $100$ 到 $5000$ 之间，使得 $N M^2$ 成为主要的计算项，从而实现对百万级数据的线性扩展。诱导点 $\mathbf{Z}$ 本身也可以作为超参数，通过优化 LML 来学习其最佳位置。</p>
+<h2 id="79">7.9 本章小结</h2>
+<p>高斯过程是一个强大的非参数贝叶斯框架，它将概率分布直接定义在函数空间上。</p>
+<ul>
+<li><strong>定义:</strong> 由均值函数 $m(\mathbf{x})$ 和核函数 $k(\mathbf{x}, \mathbf{x}')$ 完全确定。</li>
+<li><strong>核函数:</strong> 充当先验知识的编码器，决定了函数平滑度和结构。</li>
+<li><strong>推断:</strong> 基于高斯条件分布公式，提供预测均值和至关重要的不确定性量化（后验方差）。</li>
+<li><strong>超参数:</strong> 通过最大化对数边缘似然（LML）自动优化，实现了贝叶斯式的正则化。</li>
+<li><strong>挑战:</strong> 计算复杂度 $O(N^3)$ 是大规模视觉任务的瓶颈，需要稀疏化（诱导点）和分块处理来解决。</li>
+</ul>
+<hr />
+<h2 id="710">7.10 习题与参考答案</h2>
+<h3 id="_7">基础题</h3>
+<p><strong>练习 7.1 (核函数的正定性)</strong>
+为什么要求高斯过程的协方差函数 $k(\mathbf{x}, \mathbf{x}')$ 必须是正半定核（Positive Semi-Definite Kernel）？果使用的核函数不是正半定的，在 GP 推断中会遇到什么数学问题？</p>
+<p><strong>提示:</strong> 协方差矩阵必须保证对应的多元高斯分布是有效的。</p>
+<details>
+<summary>参考答案 7.1</summary>
+<p>正半定性是确保任何有限集合 $\{\mathbf{x}_1, \dots, \mathbf{x}_N\}$ 构造的协方差矩阵 $\mathbf{K}$ 是<strong>正半定</strong>的。</p>
+<ol>
+<li><strong>数学要求:</strong> 协方差矩阵 $\mathbf{K}$ 必须是正半定的，这是定义一个有效的多元高斯分布 $\mathcal{N}(\mathbf{0}, \mathbf{K})$ 的先决条件。</li>
+<li><strong>遇到的问题:</strong> 如果 $\mathbf{K}$ 不是正半定的，它可能包含负的特征值。这意味着由 $\mathbf{K}$ 定义的方差（或协方差）可能不是正数。在 GP 推断中，这会导致后验方差 $\Sigma^*$ 出现负值，这在概率和物理意义上都是不可能的（方差必须非负）。</li>
+</ol>
+</details>
+<p><strong>练习 7.2 (噪声与预测均值)</strong>
+在 GP 回归的后验均值公式 $\boldsymbol{\mu}^* = \mathbf{K}_*^T (\mathbf{K} + \sigma_n^2 \mathbf{I})^{-1} \mathbf{y}$ 中，如果观测噪声方差 $\sigma_n^2$ 趋近于零（即我们极度信任数据），预测均值 $\boldsymbol{\mu}^*$ 在观测点 $\mathbf{X}$ 上会趋近于什么？这种行为在数据处理中有什么潜在风险？</p>
+<p><strong>提示:</strong> 矩阵 $(\mathbf{K} + \epsilon \mathbf{I})^{-1}$ 在 $\epsilon \to 0$ 时的性质。</p>
+<details>
+<summary>参考答案 7.2</summary>
+<ol>
+<li><strong>预测结果:</strong> 如果 $\sigma_n^2 \to 0$，则 GP 倾向于<strong>精确插值 (Exact Interpolation)</strong> 数据点。在观测点 $\mathbf{x}_i$ 处，预测均值 $\mu(\mathbf{x}_i)$ 将趋近于观测值 $y_i$。</li>
+<li><strong>潜在风险:</strong><ul>
+<li><strong>过度拟合 (Overfitting):</strong> 如果观测数据 $\mathbf{y}$ 中包含噪声，精确插值会导致模型拟合噪声而非潜在的真实函数，模型泛化能力差。</li>
+<li><strong>数值不稳定:</strong> 矩阵 $\mathbf{K}$ 可能接近奇异，求逆 $(\mathbf{K})^{-1}$ 会导致数值计算不稳定和误差放大。</li>
+</ul>
+</li>
+</ol>
+</details>
+<p><strong>练习 7.3 (Aleatoric vs. Epistemic Uncertainty)</strong>
+在一张高分辨率图像上应用 GP 对深度场进行建模。如果图像的某个区域是完全平坦的、无纹理的墙面（传感器读数一致但可能包含少量随机噪声），请问该区域的 Aleatoric Uncertainty 和 Epistemic Uncertainty 哪个会更高？为什么？</p>
+<p><strong>提示:</strong> 认知不确定性是否能被数据减少？</p>
+<details>
+<summary>参考答案 7.3</summary>
+<ol>
+<li><strong>Aleatoric Uncertainty (偶然不确定性):</strong> 保持中等到高位。因为传感器本身的随机测量噪声 $\sigma_n^2$ 始终存在，与图像内容无关。</li>
+<li><strong>Epistemic Uncertainty (认知不确定性):</strong> 保持低位。尽管是无纹理区域，但如果观测数据点是连续且一致的（如深度值都为 $D$），GP 能够非常确定地推断出该区域的深度值就是 $D$（通过核函数约束）。观测数据约束了函数 $f(\mathbf{x})$ 的形状，因此认知不确定性很低。</li>
+</ol>
+<p><strong>结论:</strong> 在数据点稠密且一致的区域，即使数据有噪声，认知不确定也会被"消除"。</p>
+</details>
+<p><strong>练习 7.4 (多输出核函数)</strong>
+在光流估计任务中，我们同时建模水平速度 $u(\mathbf{x})$ 和垂直速度 $v(\mathbf{x})$。为什么单独使用两个独立的 RBF 核（即 $k_u$ 和 $k_v$）建模不如使用 ICM（内联协同区域化模型）核建模更合理？</p>
+<p><strong>提示:</strong> 运动的物理约束。</p>
+<details>
+<summary>参考答案 7.4</summary>
+<p>光流的 $u$ 和 $v$ 分量在物理上是强相关的。一个物体运动时，其水平和垂直速度通常来自同一个潜在的运动场。</p>
+<ol>
+<li><strong>独立 RBF 核:</strong> 假设 $u$ 和 $v$ 是两个完全不相关的函数。如果 $u$ 的观测数据稀疏，模型无法利用 $v$ 的密集观测信息来辅助 $u$ 的预测。</li>
+<li><strong>ICM 核:</strong> ICM 通过输出相关性矩阵 $\mathbf{B}$ 显式建模 $u$ 和 $v$ 之间的协方差 $B_{uv}$。这允许模型进行<strong>信息共享 (Information Sharing)</strong>。例如，如果 $v$ 分量在某一区域表现出高度平滑性，ICM 可以利用这一信息加强 $u$ 分量的平滑先验，即使 $u$ 的观测数据质量较差。这导致更准确、更一致的向量场预测。</li>
+</ol>
+</details>
+<h3 id="_8">挑战题与开放性思考</h3>
+<p><strong>练习 7.5 (LML 的正则化作用)</strong>
+请详细解释在最大化对数边缘似然 (LML) 的过程中，复杂度惩罚项 $-\frac{1}{2} \log |\mathbf{K} + \sigma_n^2 \mathbf{I}|$ 如何鼓励模型选择一个更大的长度尺度 $l$，从而实现正则化。</p>
+<p><strong>提示:</strong> $l$ 越大，相距较远的点相关性越强，$\mathbf{K}$ 矩阵的非对角线元素越大。</p>
+<details>
+<summary>参考答案 7.5</summary>
+<p>当长度尺度 $l$ 增大时：</p>
+<ol>
+<li><strong>协方差矩阵变化:</strong> $\mathbf{K}$ 的所有元素（非对角线）都增大，矩阵变得更“饱满”。</li>
+<li><strong>行列式变化:</strong> 矩阵 $\mathbf{K}$ 的非对角线元素增大，意味着点之间的线性依赖性增强，这使得 $\mathbf{K}$ 的行列式 $|\mathbf{K}|$ <strong>增大</strong>。</li>
+<li><strong>惩罚项变化:</strong> 当 $|\mathbf{K}|$ 增大时，惩罚项 $-\frac{1}{2} \log |\mathbf{K}|$ 会<strong>减小</strong>（即惩罚减轻）。</li>
+</ol>
+<p><strong>结论:</strong> LML 优化鼓励 $|\mathbf{K}|$ 增大，意味着它倾向于选择更大的 $l$（更平滑的函数）来降低模型的复杂度惩罚。这与传统的 $L_2$ 正则化类似，鼓励模型选择更简单的函数先验，防止过度灵活导致过度拟合。</p>
+</details>
+<p><strong>练习 7.6 (稀疏化的局限性)</strong>
+稀疏高斯过程 (Sparse GP) 依赖于诱导点 $\mathbf{Z}$ 来近似推断。对于图像处理任务，假设我们只在图像的角落和中心放置了诱导点。请讨论这种稀疏化方法对图像边缘（例如，一个清晰的物体轮廓）建模的负面影响，以及在视觉任务中应该如何策略性地选择或优化诱导点的位置。</p>
+<p><strong>提示:</strong> 图像边缘是高频信息，诱导点应该集中在哪里？</p>
+<details>
+<summary>参考答案 7.6</summary>
+<ol>
+<li><strong>负面影响:</strong> 图像的边缘是高频信息密集、梯度变化最大的区域。如果诱导点没有放置在这些关键的边缘区域，模型将无法有效地总结和捕捉这些局部高频特征。结果是稀疏 GP 的预测 $\mu^*$ 会在边缘附近过度平滑（欠拟合），导致边缘模糊或失真。</li>
+<li><strong>策略性选择:</strong> 在视觉任务中，诱导点不应该均匀分布，而应该集中在：<ul>
+<li><strong>信息量大的区域:</strong> 图像的边缘、角点、纹理密集的区域（高梯度或高信息熵区域）。</li>
+<li><strong>高不确定性区域:</strong> 在半监督学习中，放置在模型最不确定的区域进行主动学习。</li>
+</ul>
+</li>
+<li><strong>优化方法:</strong> 在 VGP 等方法中，诱导点 $\mathbf{Z}$ 的坐标本身是可优化的超参数。通过最大化 LML，算法会尝试将诱导点移动到最能代表数据的区域，即高信息量区域。</li>
+</ol>
+</details>
+<p><strong>练习 7.7 (GP 与 PDE 的平滑对比)</strong>
+扩散方程（第四章）通过局部梯度驱动实现了图像平滑，是一种确定性、局部化的模型。GP 通过核函数实现平滑，是一种概率性、全局相关的模型。请讨论 GP 在图像平滑或插中，相比于热方程，最大的一个优势和一个劣势。</p>
+<p><strong>提示:</strong> 优势在于概率和不确定性；劣势在于计算范围。</p>
+<details>
+<summary>参考答案 7.7</summary>
+<p><strong>优势 (不确定性量化):</strong>
+GP 最大的优势在于其贝叶斯框架提供了对<strong>预测不确定性</strong>的量化（后验方差）。热方程（PDE）只给出单一确定的解。在图像修复（Inpainting）或超分辨率中，GP 可以清晰地指示哪些像素点是高置信度的，哪些是模型推测的结果（高方差），这对于后续决策系统至关重要。</p>
+<p><strong>劣势 (全局计算与计算量):</strong>
+GP 的协方差矩阵 $\mathbf{K}$ 是<strong>全局相关</strong>的，即使使用局部核函数，推断过程也需要涉及所有 $N$ 个数据点（至少在 $O(N^2)$ 级别）。热方程（及其离散化）是高度<strong>局部化</strong>的，每个点的演化只依赖于其邻域，数值求解通常具有稀疏结构，且在大型系统上可高效迭代，复杂度通常为 $O(N)$。因此，GP 的计负担远高于传统 PDE 方法。</p>
+</details>
+<h2 id="711-gotchas">7.11 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li><strong>超参数初始化不合理:</strong> LML 优化景观是复杂的、非凸的。如果超参数（尤其是长度尺度 $l$）初始化不当，优化器可能陷入局部最优。如果 $l$ 初始化过小，模型可能一开始就过度拟合。<ul>
+<li><strong>Rule:</strong> 长度尺度 $l$ 初始值应设置为输入空间总范围的 10% 到 50%，以确保初始 $\mathbf{K}$ 矩阵不是对角矩阵，允许全局相关性存在。</li>
+</ul>
+</li>
+<li><strong>混淆 Jitter 和 Noise:</strong> 在数值实现中，我们必须添加一个微小的正值 $\epsilon$ (jitter) 到 $\mathbf{K}$ 的对角线上来稳定矩阵求逆。这与可学习的观测噪声 $\sigma_n^2$ 是两回事！ $\sigma_n^2$ 是模型的一部分，而 $\epsilon$ 仅用于数值计算。<ul>
+<li><strong>Rule:</strong> Jitter $\epsilon$ 应该是一个非常小的定值（如 $10^{-6}$），而 $\sigma_n^2$ 应该被优化器学习。</li>
+</ul>
+</li>
+<li><strong>假设所有输入维度是同等重要的 (各向性误区):</strong> 在图像中，输入通常是二维坐标 $\mathbf{x}=(x, y)$。如果使用简单的各向同性 RBF 核（即 $l_x = l_y = l$），但图像在 $x$ 方向比 $y$ 方向变化更快，GP 就会在其中一个方向上平滑过度或不足。<ul>
+<li><strong>调试技巧:</strong> 优先使用<strong>各向异性核</strong>（即允许 $x$ 和 $y$ 具有不同的长度尺度 $l_x, l_y$），让优化器决定哪个方向需要更大的平滑度。</li>
+</ul>
+</li>
+<li><strong>忽略稀疏 GP 中诱导点的位置:</strong> 稀疏 GP 的性能对诱导点 $\mathbf{Z}$ 的选择非常敏感。简单地随机选择 $M$ 个点通常会导致模型无法捕捉关键细节。<ul>
+<li><strong>Rule:</strong> 对于视觉数据，如果不能优化 $\mathbf{Z}$ 的位置，应尝试基于数据密度的聚类方法（如 k-means）来放置诱导点，使其更好地代表数据的分布和重要特征。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter6.html" class="nav-link prev">← 第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</a><a href="chapter8.html" class="nav-link next">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

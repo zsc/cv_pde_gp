@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="2-chapter2md">第 2 章 数学与数值基础：从微积分到离散网格 — <a href="chapter2.html">chapter2.md</a></h1>
+<p>本章是连接连续理论（PDE、GP）与离散计算（图像处理）的核心桥梁。计算机视觉中的图像和视频本质上是离散的像素网格，而我们构建的许多强大的数学模型（如扩散方程、变分泛函）却是在连续函数域上定义的。因此，我们需要扎实的数学基础来理解这些模型的内在逻辑，并掌握将连续算子转化为可计算的离散形式的方法——有限差分法。本章将回顾关键的多元微积分概念、线性代数工具，并详细介绍离散化的过程和数值稳定性问题。</p>
+<h2 id="21">2.1 多元微积分回顾：梯度、散度与拉普拉斯算子</h2>
+<p>图像函数 $u(\mathbf{x}): \Omega \to \mathbb{R}$ 是定义在二维或三维域上的标量场。描述这个场的局部变化，是所有基于 PDE 的视觉算法的起点。</p>
+<h3 id="gradient">梯度（Gradient）：局部变化的方向与强度</h3>
+<p>梯度 $\nabla u$ 是一个向量场，表示 $u$ 增长最快的方向，其大小反映了该方向的变化率。</p>
+<p>$$
+\nabla u = \left( \frac{\partial u}{\partial x}, \frac{\partial u}{\partial y} \right)^T
+$$</p>
+<p>在图像中，梯度的模长 $|\nabla u|$ 是边缘强度的直接度量，是各向异性扩散和分割模型（第 4 章和第 6 章）中关键的局部特征。</p>
+<h3 id="divergence">散度（Divergence）：流量的净流入/流出</h3>
+<p>散度 $\nabla \cdot \mathbf{v}$ 作用于向量场 $\mathbf{v} = (v_x, v_y)^T$，计算的是在给定点上，场量是聚集还是分散。</p>
+<p>$$
+\nabla \cdot \mathbf{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y}
+$$</p>
+<p><strong>视觉意义：</strong> 在光流场（运动向量场）中，散度为零（$\nabla \cdot \mathbf{v} = 0$）意味着运动是<strong>无压缩的</strong>；非零散度则表示局部区域的扩张或收缩。</p>
+<h3 id="laplacian">拉普拉斯算子（Laplacian）：局部平均值与曲率</h3>
+<p>拉普拉斯算子 $\Delta u = \nabla \cdot (\nabla u)$ 是最基本的二阶微分算子。</p>
+<p>$$
+\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}
+$$</p>
+<p><strong>直观理解：</strong> 拉普拉斯算子在点 $\mathbf{x}$ 处的值正比于 $u(\mathbf{x})$ 与其邻域平均值之间的差异。</p>
+<ul>
+<li>如果 $\Delta u &gt; 0$，则 $u(\mathbf{x})$ 小于邻域平均值（局部凹陷）。</li>
+<li>如果 $\Delta u &lt; 0$，则 $u(\mathbf{x})$ 大于邻域平均值（局部峰值）。</li>
+</ul>
+<p>在稳态问题中（如 $\Delta u = 0$，拉普拉斯方程），解 $u$ 必须是<strong>调和函数</strong>，这意味着在内部没有“源”或“汇”，且每一点的值等于邻域的平均值，这正是图像平滑的数学基础。</p>
+<h3 id="hessian">附：Hessian 矩阵</h3>
+<p>二阶导数的完整信息由 Hessian 矩阵 $\mathbf{H}$ 捕获：
+$$
+\mathbf{H}(u) = \begin{pmatrix}
+\frac{\partial^2 u}{\partial x^2} &amp; \frac{\partial^2 u}{\partial x \partial y} \\
+\frac{\partial^2 u}{\partial y \partial x} &amp; \frac{\partial^2 u}{\partial y^2}
+\end{pmatrix}
+$$
+Hessian 矩阵的特征值和特征向量定义了图像局部曲率的主方向主强度，是各向异性滤波和特征点检测（如 LoG 算子）的关键。</p>
+<h2 id="22">2.2 线性代数回顾：向量空间、特征值与正定矩阵</h2>
+<p>将连续函数 $u$ 离散化为向量 $\mathbf{u} \in \mathbb{R}^N$ 后，连续算子 $\mathcal{L}$ 变为大型矩阵 $A \in \mathbb{R}^{N \times N}$，PDE 求解问题就变成了线性代数问题 $A\mathbf{u} = \mathbf{b}$。</p>
+<h3 id="_1">稀疏矩阵与离散算子</h3>
+<p>有限差分法只涉及局部邻域（例如 5 点模板），因此离散算子矩阵 $A$ 具有高度的<strong>稀疏性</strong>（Sparse）。对于一个 $N \times N$ 的图像，矩阵 $A$ 的维度是 $N^2 \times N^2$。</p>
+<p><strong>Rule of Thumb (稀疏矩阵):</strong></p>
+<blockquote>
+<p><strong>显式迭代用卷积，隐式求解用稀疏矩阵。</strong> 对于时间步进的显式方法，直接使用卷积（滤波）操作最高效；对于隐式方法或泊松方程，必须构造并求解稀疏线性系统，这是计算复杂度主要来源。</p>
+</blockquote>
+<h3 id="_2">正定矩阵与能量凸性</h3>
+<p>在第 5 章变分法中，我们最小化能量泛函 $E(u)$。离散化后，我们最小化二次函数 $E(\mathbf{u}) = \frac{1}{2} \mathbf{u}^T A \mathbf{u} - \mathbf{b}^T \mathbf{u}$。</p>
+<p>如果矩阵 $A$ 是<strong>对称正定矩阵 (SPD)</strong>，则保证：</p>
+<ol>
+<li>该二次能量函数是<strong>严格凸的</strong>。</li>
+<li>线性系统 $A\mathbf{u} = \mathbf{b}$ 有<strong>唯一的解</strong> $\mathbf{u}^*$，并且该解就是能量的全局最小值。</li>
+</ol>
+<p>这种凸性保证是 PDE 和变分模型在优化方面具有稳定性和可控性的关键。</p>
+<h3 id="_3">特征值与频率分析（谱分析）</h3>
+<p>拉普拉斯算子（以及其离散形式 $A$）的特征值 $\lambda$ 对应于图像的不同空间频率。</p>
+<ul>
+<li><strong>小特征值 ($\lambda \approx 0$):</strong> 对应于低频、平滑的模式（解的基底）。</li>
+<li><strong>大特征值 ($\lambda \gg 0$):</strong> 对应于高频、快速变化的模式（噪声和尖锐边缘）。</li>
+</ul>
+<p>在分析数值稳定性时，通常需要检查矩阵 $A$ 的<strong>谱半径</strong> $\rho(A) = \max_i |\lambda_i|$。在显式时间步进中，$\Delta t$ 必须与 $\rho(A)$ 成反比以抑制高频模式的爆炸性增长。</p>
+<h2 id="23-l2-h1">2.3 函数空间与内积：$L^2$ 与 $H^1$ 空间的直观理解</h2>
+<h3 id="l2">$L^2$ 空间：度量相似性和误差</h3>
+<p>$L^2(\Omega)$ 空间衡量函数的大小基于其平方的积分。</p>
+<p>$$
+|u|_2^2 = \int_{\Omega} u(\mathbf{x})^2 d\mathbf{x}
+$$</p>
+<ul>
+<li><strong>应用：</strong> 在图像去噪中，数据保真项通常是 $L^2$ 误差：最小化 $|u - u_0|_2^2$，其中 $u$ 是去噪结果，$u_0$ 是原始含噪图像。</li>
+</ul>
+<h3 id="sobolev-h1">Sobolev 空间 $H^1$：光滑性的惩罚</h3>
+<p>在变分法中，我们不仅关注函数值本身，还关注其光滑程度。Sobolev 空间 $H^1(\Omega)$ 包含那些自身平方可积，<strong>并且其一阶导数（梯度）的平方也可积</strong>的函数。</p>
+<p>$$
+|u|_{H^1}^2 = |u|_2^2 + |\nabla u|_2^2 = \int_{\Omega} \left( u^2 + |\nabla u|^2 \right) d\mathbf{x}
+$$</p>
+<ul>
+<li><strong>应用：</strong> 正则化项 $|\nabla u|_2^2$ 惩罚梯度的大小。这是 Tikhonov 正则化（或称 $L^2$ 正则化）的基础，它鼓励解 $u$ 变得光滑。在连续域中最小化 $|\nabla u|_2^2$ 导出的 PDE 正是拉普拉斯方程。</li>
+</ul>
+<h2 id="24">2.4 线性算子与卷积：从信号处理到卷积核</h2>
+<h3 id="_4">线性叠加原理</h3>
+<p>对于线性 PDE，如热方程，如果 $u_1$ 和 $u_2$ 都是解，那么它们的线性组合 $c_1 u_1 + c_2 u_2$ 也是解。这个性质使得我们可以使用傅里叶变换进行分析，并将解表示为输入与<strong>格林函数</strong>（Green's Function）的卷积。</p>
+<h3 id="_5">格林函数与卷积解</h3>
+<p>格林函数 $G(\mathbf{x}, t)$ 描述了在时空原点处的一个点源在时间 $t$ 时的扩散情况。热方程的解 $u(\mathbf{x}, t)$ 可以表示为初始条件 $u_0(\mathbf{x})$ 与格林函数的卷积：</p>
+<p>$$
+u(\mathbf{x}, t) = (G(\cdot, t) * u_0)(\mathbf{x})
+$$</p>
+<p>对于热方程，格林函数就是<strong>高斯核</strong>。因此，热方程的演化过程在图像处理中等价于使用不断增大的高斯核进行平滑。</p>
+<h2 id="25">2.5 网格与差分：有限差分公式的构建</h2>
+<p>有限差分法（FDM）的核心思想是利用离散网格点上的数值，通过泰勒级数来近似导数。</p>
+<h3 id="fdm">FDM 精度与偏差</h3>
+<p>我们主要关注<strong>精度</strong>（导数近似误差随 $h$ 的变化率 $O(h^p)$）和<strong>偏差</strong>（Approximation Bias）。</p>
+<p>| 差分类型 | 公式 (一维) | 精度 | 偏差 | 应用场景 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">差分类型</th>
+<th style="text-align: left;">公式 (一维)</th>
+<th style="text-align: left;">精度</th>
+<th style="text-align: left;">偏差</th>
+<th style="text-align: left;">应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>前向差分 $D_+$</strong></td>
+<td style="text-align: left;">$\frac{u_{i+1} - u_i}{h}$</td>
+<td style="text-align: left;">$O(h)$ (一阶)</td>
+<td style="text-align: left;">易用于边界点计算。</td>
+<td style="text-align: left;">一阶 PDE，需要单边导数。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>中心差分 $D_0$</strong></td>
+<td style="text-align: left;">$\frac{u_{i+1} - u_{i-1}}{2h}$</td>
+<td style="text-align: left;">$O(h^2)$ (二阶)</td>
+<td style="text-align: left;">在内部网格点上精度最高。</td>
+<td style="text-align: left;">几乎所有高精度 FDM。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>二阶中心差分 $D_{xx}$</strong></td>
+<td style="text-align: left;">$\frac{u_{i+1} - 2u_i + u_{i-1}}{h^2}$</td>
+<td style="text-align: left;">$O(h^2)$ (二阶)</td>
+<td style="text-align: left;">拉普拉斯算子基础。</td>
+<td style="text-align: left;">扩散方程、泊松方程。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of Thumb (精度与网格):</strong></p>
+<blockquote>
+<p><strong>尽量使用中心差分。</strong> 中心差分在相同的计算量下提供了更高的精度 ($O(h^2)$ vs $O(h)$)，能显著减少网格依赖性。但注意，在非线性 PDE (如水平集) 中，为了满足数值耗散要求可能需要使用带偏差（Upwind）的差分。</p>
+</blockquote>
+<h3 id="_6">离散梯度（一阶差分）</h3>
+<p>二维图像 $U$ 的离散梯度 $\nabla_h U$ 通常由 $x$ 和 $y$ 方向的一阶中心差分近似：
+$$
+(\nabla_h U)_{i, j} = \left( D_x U_{i, j}, D_y U_{i, j} \right)^T
+$$
+其中， $D_x U_{i, j} = \frac{U_{i+1, j} - U_{i-1, j}}{2h}$ 等。</p>
+<h3 id="_7">离散拉普拉斯（二阶差分）</h3>
+<p>在 2D 上的标准 5 点模板，是拉普拉斯算子最常用的 $O(h^2)$ 近似：</p>
+<p>$$
+\Delta_h U_{i, j} \approx \frac{1}{h^2} \begin{pmatrix}
+&amp; 1 &amp; \\
+1 &amp; -4 &amp; 1 \\
+&amp; 1 &amp;
+\end{pmatrix} * U_{i, j}
+$$</p>
+<h2 id="26-dirichlet-neumann">2.6 边界条件：Dirichlet / Neumann / 周期边界的数值处理</h2>
+<p>边界条件（BCs）是数值实现中处理网格边缘的关键。</p>
+<h3 id="1-dirichlet">1. Dirichlet 边界条件（固定值）</h3>
+<p><strong>处理方法：</strong> 简单地将边界处的像素值 $U_{boundary}$ 固定为 $g$，并在计算内部点的差分时使用这些固定的边界值。</p>
+<h3 id="2-neumann">2. Neumann 边界条件（零通量）</h3>
+<p>零 Neumann 条件 $\frac{\partial u}{\partial \mathbf{n}} = 0$ 意味着在边界上没有信息流进或流出。这在图像去噪中是常用的，它避免了在图像边界产生伪影。</p>
+<p><strong>处理方法：鬼影单元 (Ghost Cells) / 反射填充：</strong>
+为了计算边界点 $U_{1, j}$ 处的导数，我们需要 $U_{0, j}$ 的值（即图像外部的值）。对于零 Neumann 条件：
+$$
+\frac{\partial u}{\partial x}|_{1, j} \approx \frac{u_{2, j} - u_{0, j}}{2h} = 0 \quad \Rightarrow \quad u_{0, j} = u_{2, j}
+$$
+我们设置一个虚拟的“鬼影单元” $U_{0, j}$，使其值等于内部对称点 $U_{2, j}$。这等价于对图像进行<strong>反射填充</strong>（Mirror Padding）。</p>
+<h3 id="3">3. 周期性边界条件</h3>
+<p><strong>处理方法：</strong> 当计算边界点 $U_{1, j}$ 时，需要左侧点 $U_{0, j}$，我们将其设置为最右侧的点 $U_{N, j}$（假设图像大小为 $N \times N$）。</p>
+<h2 id="27-cfl">2.7 数值稳定性与 CFL 条件：为何显式方法如此脆弱</h2>
+<h3 id="_8">显式与隐式时间步进</h3>
+<p>对于时间演化方程（如热方程 $\frac{\partial u}{\partial t} = \Delta u$），我们需要从 $t^n$ 时刻的解 $U^n$ 推进到 $t^{n+1}$ 时刻的解 $U^{n+1}$。</p>
+<ul>
+<li>
+<p><strong>显式方法：</strong> 用 $U^n$ 上的空间差分来计算 $U^{n+1}$。计算简单，但有 CFL 限制。
+    $$
+U^{n+1} = U^n + \Delta t \cdot \Delta_h U^n
+$$</p>
+</li>
+<li>
+<p><strong>隐式方法：</strong> 用 $U^{n+1}$ 上的空间差分来计算 $U^{n+1}$。无条件稳定，但每一步都需要解一个线性系统 $A U^{n+1} = B$。</p>
+</li>
+</ul>
+<h3 id="cfl">CFL 条件的定量分析</h3>
+<p>对于二维线性热方程的显式 FDM 方案，要求时间步长 $\Delta t$ 满足：
+$$
+\frac{4 \Delta t}{h^2} \leq 1 \quad \text{或} \quad \Delta t \leq \frac{h^2}{4}
+$$
+这个 $h^2$ 项意味着：如果空间分辨率提高一倍（$h \to h/2$），那么允许的时间步长 $\Delta t$ 必须减少四倍！这使得高分辨率图像上的显式扩散过程计算极其缓慢。</p>
+<h3 id="dissipation-and-dispersion">数值耗散与色散（Dissipation and Dispersion）</h3>
+<p>在更复杂的 PDE（如对流项）中，除了稳定性，我们还要关注数值误差的类型：</p>
+<ul>
+<li><strong>耗散（Dissipation）：</strong> 导致波峰变矮、解过度平滑。通常与奇数阶导数的近似有关。</li>
+<li><strong>色散（Dispersion）：</strong> 导致不同频率分量以错误的速度传播，造成数值解在波形后面出现尾巴或震荡。</li>
+</ul>
+<h2 id="28-python-numpy">2.8 Python / NumPy 中的离散算子实现</h2>
+<p>在实践中，我们通常使用以下两种方式实现离散算子：</p>
+<ol>
+<li>
+<p><strong>基于卷积：</strong> 利用图像处理库（如 SciPy 或深度学习框架）的高效卷积操作来实现小核模板。例如，拉普拉斯算子可以定义为一个 $[-1, -1, 4, -1, -1]$ 的核。</p>
+</li>
+<li>
+<p><strong>基于稀疏矩阵：</strong> 当需要使用隐式求解器或处理大型线性系统时，必须使用稀疏矩阵。</p>
+<ul>
+<li>使用 <code>scipy.sparse</code> 库构建稀疏矩阵 $A$（例如，使用 <code>scipy.sparse.diags</code> 构造对角线）。</li>
+<li>使用 <code>scipy.sparse.linalg</code> 库中的迭代求解器（如共轭梯度法 <code>cg</code>）来解 $A\mathbf{u} = \mathbf{b}$。</li>
+</ul>
+</li>
+</ol>
+<p>这种矩阵表示不仅用于隐式 PDE，也是高斯过程在大规模网格上做推断时采用的<strong>精确推断</strong>方法的基础（第 7 章）。</p>
+<hr />
+<h2 id="29">2.9 本章小结</h2>
+<p>| 概念 | 连续数学角色 | 离散数值实现 | 视觉应用 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">连续数学角色</th>
+<th style="text-align: left;">离散数值实现</th>
+<th style="text-align: left;">视觉应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>梯度</strong> $\nabla u$</td>
+<td style="text-align: left;">局部方向和变化率</td>
+<td style="text-align: left;">中心差分 $O(h^2)$</td>
+<td style="text-align: left;">边缘检测，光流，非线性扩散。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>拉普拉斯</strong> $\Delta u$</td>
+<td style="text-align: left;">局部平均差异，曲率</td>
+<td style="text-align: left;">5点模板卷积 $O(h^2)$</td>
+<td style="text-align: left;">图像平滑，泊松重建。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>$L^2$ 范数</strong> $|u|_2$</td>
+<td style="text-align: left;">能量，误差度量</td>
+<td style="text-align: left;">像素值的平方和 $\sum U_{i, j}^2$</td>
+<td style="text-align: left;">数据保真项，MSE。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>$H^1$ 范数</strong> $|\nabla u|_2$</td>
+<td style="text-align: left;">光滑性惩罚</td>
+<td style="text-align: left;">梯度平方和 $\sum</td>
+<td style="text-align: left;">\nabla_h U</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>边界条件</strong></td>
+<td style="text-align: left;">域的约束</td>
+<td style="text-align: left;">反射填充 (Neumann)，固定值 (Dirichlet)</td>
+<td style="text-align: left;">影响数值解的稳定性与边界伪影。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CFL 条件</strong></td>
+<td style="text-align: left;">数值稳定性要求</td>
+<td style="text-align: left;">$\Delta t \leq C \cdot h^2$</td>
+<td style="text-align: left;">限制显式时间步长，迫使高分辨率使用隐式方法。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="210-gotchas">2.10 常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li><strong>梯度与散度的单位错误：</strong> 梯度 $\nabla u$ 是向量场，散度 $\nabla \cdot \mathbf{v}$ 是标量场。在计算非线性项如 $|\nabla u|$ 时，必须先正确计算梯度向量，再求其模长。</li>
+<li><strong>不正确的边界处理导致高频噪声：</strong> 在计算拉普拉斯或梯度时，如果简单地将图像外区域用 0 填充（零填充），这相当于在边界上引入了剧烈的强度跳变（Dirichlet 0 条件），会导致边界处产生不自然的、计算错误的高频信息。应根据模型的物理意义（通常是反射填充，即 Neumann 0）。</li>
+<li><strong>$L^2$ 惩罚过度平滑：</strong> $L^2$ 正则化（即最小化 $|\nabla u|_2^2$）虽然数学上简单，但它惩罚所有的梯度，导致图像整体平滑，包括锐利的边缘。这引出了全变差（TV）等非光滑正则化（第 5 章）。</li>
+<li><strong>$h$ 因子遗漏：</strong> 在比较不同的数值结果时，如果 $h$ 没有标准化，结果将毫无意义。例如，拉普斯算子的离散化公式中通常带有 $1/h^2$ 因子，在实际实现中，如果设置 $h=1$（像素距离），则可以省略，但如果需要精确控制空间尺度，必须保留 $h$。</li>
+</ol>
+<hr />
+<h2 id="211">2.11 习题与参考答案（答案折叠）</h2>
+<h3 id="_9">基础题</h3>
+<h4 id="21_1">练习 2.1：一维前向差分的精度</h4>
+<p>请使用泰勒级数展开证明一维前向差分公式 $\frac{u_{i+1} - u_i}{h}$ 对一阶导数 $\frac{\partial u}{\partial x}|_i$ 的近似误差是 $O(h)$（即一阶精度）。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>展开 $u_{i+1} = u_i + h u'_i + \frac{h^2}{2} u''_i + O(h^3)$。误差项的最低阶将决定精度。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>泰勒展开：
+$$
+u_{i+1} = u_i + h u'_i + \frac{h^2}{2!} u''_i + O(h^3)
+$$
+代入前向差分公式：
+$$
+\frac{u_{i+1} - u_i}{h} = \frac{(u_i + h u'_i + \frac{h^2}{2} u''_i + O(h^3)) - u_i}{h} \\
+\frac{u_{i+1} - u_i}{h} = u'_i + \frac{h}{2} u''_i + O(h^2)
+$$
+近似误差项的最低阶是 $\frac{h}{2} u''_i$，精度为 $O(h)$ (一阶精度)。</p>
+</details>
+<h4 id="22_1">练习 2.2：离散散度计算</h4>
+<p>考虑二维向量场 $\mathbf{V} = (V_x, V_y)$，其中 $V_x$ 和 $V_y$ 是图像。假设 $h=1$。
+$$
+V_x = \begin{pmatrix}
+1 &amp; 3 &amp; 1 \\
+2 &amp; 5 &amp; 2 \\
+1 &amp; 4 &amp; 1
+\end{pmatrix}, \quad V_y = \begin{pmatrix}
+0 &amp; 0 &amp; 0 \\
+3 &amp; 6 &amp; 3 \\
+0 &amp; 0 &amp; 0
+\end{pmatrix}
+$$
+请使用中心差分公式计算中心点 $(2, 2)$ 处的离散散度 $\nabla \cdot \mathbf{V}|_{2, 2}$。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>散度是两个一阶导数的和：$\nabla \cdot \mathbf{V} = \frac{\partial V_x}{\partial x} + \frac{\partial V_y}{\partial y}$。使用中心差分：$D_x V_x|_{2, 2} = \frac{V_x(3, 2) - V_x(1, 2)}{2h}$。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<ol>
+<li>
+<p>计算 $x$ 方向的导数：
+$$
+\frac{\partial V_x}{\partial x}|_{2, 2} \approx \frac{V_x(3, 2) - V_x(1, 2)}{2} = \frac{4 - 2}{2} = 1
+$$</p>
+</li>
+<li>
+<p>计算 $y$ 方向的导数：
+$$
+\frac{\partial V_y}{\partial y}|_{2, 2} \approx \frac{V_y(2, 3) - V_y(2, 1)}{2} = \frac{3 - 3}{2} = 0
+$$</p>
+</li>
+<li>
+<p>散度：
+$$
+\nabla \cdot \mathbf{V}|_{2, 2} = 1 + 0 = 1
+$$
+该点散度为正，意味着这是一个局部“源”点（信息向外流出）。</p>
+</li>
+</ol>
+</details>
+<h4 id="23">练习 2.3：边界条件的数值实现</h4>
+<p>在实现一维热方程 $\frac{\partial u}{\partial t} = \frac{\partial^2 u}{\partial x^2}$ 的显式 FDM 时，考虑一个 $N$ 个点的网格 ($i=1, \dots, N$)。如果采用零 Neumann 边界条件 $\frac{\partial u}{\partial x}|_{x=0} = 0$，那么在计算边界点 $u_1$ 处的二阶导数 $\frac{\partial^2 u}{\partial x^2}|_1$ 时，应使用哪个值来代替 $u_0$？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>回顾零 Neumann 条件下的鬼影单元/反射填充原则。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>零 Neumann 条件要求法向通量为零，即 $\frac{\partial u}{\partial x}|_{1} = 0$。
+使用中心差分近似：$\frac{u_2 - u_0}{2h} = 0$，因此我们应该设置：
+$$
+u_0 = u_2
+$$
+即虚拟的网格点 $u_0$ 应该等于网格内部的称点 $u_2$。</p>
+</details>
+<h3 id="_10">挑战题</h3>
+<h4 id="24h1-tikhonov">练习 2.4：$H^1$ 范数的离散化与 Tikhonov 正则化</h4>
+<p>我们知道 $H^1$ 范数包含对梯度的惩罚。请将 $H^1$ 范数的光滑项 $|\nabla u|_2^2 = \int |\nabla u|^2 d\mathbf{x}$ 离散化，并写出它对离散向量 $\mathbf{u}$ 的贡献（假设 $h=1$）。这个离散能量项在矩阵形式 $E_{reg} = \frac{1}{2} \mathbf{u}^T A \mathbf{u}$ 中，对应矩阵 $A$ 的哪个经典形式？</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>$|\nabla u|_2^2$ 可以通过分部积分法与拉普拉斯算子联系起来（需要边界条件）。或者直接将其离散为 $\sum_{i, j} (D_x U_{i, j}^2 + D_y U_{i, j}^2)$。如果你使用中心差分，这个矩阵 $A$ 应该看起来非常像离散拉普拉斯矩阵。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p>在连续域中，通过分部积分（格林第一恒等式），并在零 Neumann 边界条件下：
+$$
+\int_{\Omega} |\nabla u|^2 d\mathbf{x} = - \int_{\Omega} u \Delta u d\mathbf{x}
+$$
+离散化后，该能量项为：
+$$
+E_{reg} = \sum_{i, j} (D_x U_{i, j})^2 + (D_y U_{i, j})^2
+$$
+如果使用中心差分，可以证明，最小化此项等价于求解线性方程组 $A\mathbf{u} = 0$，其中 $A$ 是<strong>离散拉普拉斯矩阵</strong>（即负的拉普拉斯算子矩阵）。因此，这个正则化项对应于 PDE 理论中的<strong>耗散算子</strong>，并保证了矩阵 $A$ 的半正定性（如果考虑边界条件，通常是正定或接近正定）。</p>
+</details>
+<h4 id="25-pde-advection">练习 2.5：一阶双曲型 PDE 的稳定性 (Advection)</h4>
+<p>考虑简单的一阶线性对流方程（Advection Equation）：
+$$
+\frac{\partial u}{\partial t} + c \frac{\partial u}{\partial x} = 0, \quad (c &gt; 0 \text{是速度})
+$$
+如果使用<strong>前向时间差分</strong>和<strong>中心空间差分</strong>（FTCS 方案）来离散这个方程，这个方案是否稳定？请简要解释原因。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>中心差分是 $O(h^2)$ 精度，但它缺少必要的“数值耗散”（Dissipation）来处对流过程。考虑在 CFL 条件下，显式方法引入的数值误差类型。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>答案：该 FTCS 方案是无条件不稳定的。</strong></p>
+<p><strong>解释：</strong>
+尽管中心差分 $D_0$ 精度高 ($O(h^2)$)，但它是一个<strong>非耗散</strong>的近似，它没有引入足够的“数值粘性”来平滑由对流过程带来的高频振荡。
+对于对流方程这种双曲型 PDE，数值方案需要满足一个更强的条件：<strong>信息必须沿着物理特征线方向传播</strong>（即迎风/Upwind 差分）。中心差分从两侧平均信息，无法区分信息是从左侧还是右侧流入。在任何时间步长 $\Delta t &gt; 0$ 下，该方案都会放大高频误差，导致剧烈的、爆炸性的数值发散。</p>
+<p>要稳定求解对流方程，需要使用<strong>迎风差分</strong>（Upwind Scheme），即当 $c&gt;0$ 时，空间导数应使用向后差分 $D_-$；当 $c&lt;0$ 时，应使用向前差分 $D_+$。</p>
+</details>
+<h4 id="26">练习 2.6：数值精度与计算代价的权衡</h4>
+<p>假设你正在编写一个高分辨率（$N=4096 \times 4096$）图像上的线性扩散去噪器。你可以在以下两种方案中选择：</p>
+<ol>
+<li><strong>显式 FDM：</strong> 简单实现，但必须遵守 $\Delta t \propto h^2$。</li>
+<li><strong>隐式 FDM：</strong> 需要在每一步求解一个 $N^2 \times N^2$ 的稀疏线性系统 $A\mathbf{u} = \mathbf{b}$，但可以取较大的 $\Delta t$。</li>
+</ol>
+<p>请解释在处理高分辨率图像时，为什么隐式方法通常是<strong>更优越</strong>的选择，即使单步计算成本（矩阵求解）远高于显式方法。</p>
+<details>
+<summary>提示 (Hint)</summary>
+<p>比较达到稳定状态所需的总时间步数 $T/\Delta t$。考虑 $h$ 减小时，两种方法的步数如何变化。</p>
+</details>
+<details>
+<summary>参考答案</summary>
+<p><strong>核心原因：单步计算成本的增长速度远慢于显式方法的步数增长速度。</strong></p>
+<p>假设我们想在总时间 $T$ 内完成扩散：</p>
+<ol>
+<li>
+<p><strong>显式方法总成本：</strong></p>
+<ul>
+<li>单步成本：$O(N^2)$ (卷积)。</li>
+<li>总步数 $M_{exp} \propto T / \Delta t$。由于 $\Delta t \propto h^2$，且 $N \propto 1/h$，所以 $\Delta t \propto 1/N^2$。</li>
+<li>总步数 $M_{exp} \propto N^2$。</li>
+<li><strong>总成本 $\approx O(N^4)$。</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>隐式方法总成本：</strong></p>
+<ul>
+<li>隐式方法通常无条件稳定，允许 $\Delta t \approx O(1)$ 或 $O(h)$（取决于误差控制，但远大于 $O(h^2)$）。总步数 $M_{imp}$ 非常小，可能与 $N$ 无关。</li>
+<li>单步成本：求解稀疏线性系统 $A\mathbf{u}=\mathbf{b}$，使用共轭梯度法 (CG) 成本通常为 $O(N^2)$ 或略高（取决于迭代次数，通常低于 $O(N^4)$）。</li>
+<li><strong>总成本 $\approx M_{imp} \cdot O(N^2)$。</strong></li>
+</ul>
+</li>
+</ol>
+<p>在高分辨率下， $N$ 很大，$O(N^4)$ 与 $O(N^2)$ 的差异是巨大的。因此，隐式方法虽然每一步需要解一个复杂的系统，但由于它可以采用极大的时间步长，<strong>在达到稳定解所需的时间步数上节省了巨大的开销，使得总计算时间更短。</strong></p>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</a><a href="chapter3.html" class="nav-link next">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">计算机视觉中的 PDE 与高斯过程应用教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 计算机视觉与连续建模概览 — [chapter1.md](chapter1.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章 数学与数值基础：从微积分到离散网格 — [chapter2.md](chapter2.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 PDE 基础：分类、性质与简单解析解 — [chapter3.md](chapter3.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 扩散方程与图像去噪：从热传导到各向异性扩散 — [chapter4.md](chapter4.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 变分法与能量泛函：PDE 的另一种视角 — [chapter5.md](chapter5.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 曲率驱动与水平集方法：几何 PDE 在分割中的应用 — [chapter6.md](chapter6.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章 高斯过程基础：从核方法到函数先验 — [chapter7.md](chapter7.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章 高斯过程在低层视觉任务中的应用 — [chapter8.md](chapter8.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — [chapter10.md](chapter10.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="10-pde-chapter10md">第 10 章 PDE 与高斯过程的结合：数据驱动的连续模型 — <a href="chapter10.html">chapter10.md</a></h1>
+<h2 id="_1">开篇段落</h2>
+<p>传统的 PDE 方法（如第 4、5、6 章所述）是确定性的、基于固定的物理或几何假设。这些模型在数据充足且参数已知时表现出色，但在处理真实世界的噪声、稀疏数据以及模型参数不确定性时显得力不从心。本章将探索如何将高斯过程（GP）的概率建模能力和不确定性量化优势，与 PDE 的结构化约束结合起来。我们将学习如何使用 GP 来学习 PDE 中的未知函数或参数（<strong>数据驱动的 PDE</strong>），以及如何利用 PDE 的约束来定义 GP 的先验，形成一种强大的、能够进行不确定性量化的连续模型框架，即<strong>物理约束高斯过程 (Physics-Informed Gaussian Processes, PIGPs)</strong>。本章是连接前九章确定性结构模型与概率不确定性模型的核心桥梁。</p>
+<hr />
+<h2 id="101-pde-gp">10.1 为什么要结合 PDE 与 GP？优势与挑战</h2>
+<h3 id="1011-">10.1.1 偏置-差的互补性</h3>
+<p>在建模中，我们通常面临偏置（Bias）和方差（Variance）的权衡：</p>
+<ul>
+<li><strong>PDE (高偏置，低方差)：</strong> PDE 是一种强大的结构化先验，它强制解必须满足特定的局部或全局定律（例如，守恒、热传导）。这为模型引入了强烈的结构化偏置。当模型结构正确时，解非常稳定（低方差）。但如果物理假设不准确，解的偏置将很大。</li>
+<li><strong>GP (低偏置，高方差)：</strong> GP 是一种非参数模型，其先验（通过核函数）通常只要求解是平滑的。它具有极高的灵活性，可以拟合复杂的数据（低偏置）。然而，在数据稀疏区域，预测的方差非常大，解可能缺乏结构。</li>
+</ul>
+<p><strong>结合的优势：</strong> PIGP 通过将 PDE 约束嵌入到 GP 的协方差结构中，实现了最优的平衡：它继承了 PDE 的结构化（降低方差），同时保留了 GP 的灵活性和不确定性量化能力（允许适应复杂数据和量化模型误差）。</p>
+<h3 id="1012-structural-prior">10.1.2 结化先验 (Structural Prior)</h3>
+<p>PIGP 将 PDE 视为一种<strong>结构化先验</strong>。传统的 GP 先验通常是基于平滑度的（如 RBF 核），但 PIGP 的先验是基于<strong>物理可行性</strong>的。</p>
+<p>假设我们正在重建一个深度图 $Z(x, y)$。我们可以用 GP 建模 $Z$，但如果同时知道 $Z$ 必须满足一个与表面法线相关的几何 PDE，PIGP 就可以确保：
+$$
+Z(\mathbf{x}) \sim \mathcal{GP}(\text{Prior}) \quad \text{s.t.} \quad \mathcal{L}(Z)=0
+$$
+这种方式生成的解不仅拟合数据，而且在数学上或物理上是合理的。</p>
+<hr />
+<h2 id="102-pde-gp">10.2 PDE 参数的贝叶斯估计：用 GP 作为参数场先验</h2>
+<p>在许多视觉 PDE 模型中，关键参数（如扩散系数、正则化权重 $\lambda$）往往是空间变化的。传统的做法是手工设计这些参数或使用局部启发式规则。</p>
+<h3 id="1121">11.2.1 建模空间变化的参数场</h3>
+<p>我们不将参数视为一个固定值，而是将其视为一个函数 $A(\mathbf{x})$，并用 GP 对其进行建模。</p>
+<p><strong>实例：各向异性扩散</strong>
+各向异性扩散方程为：
+$$
+\frac{\partial u}{\partial t} = \nabla \cdot (g(|\nabla u|) \nabla u)
+$$
+我们希望学习扩散系数 $g(\cdot)$。我们假设 $g(\mathbf{x})$ 随空间变化，并将其建模为 GP：
+$$
+g(\mathbf{x}) \sim \mathcal{GP}(m_g(\mathbf{x}), k_g(\mathbf{x}, \mathbf{x}'))
+$$</p>
+<h3 id="1122">11.2.2 贝叶斯推断流程</h3>
+<ol>
+<li><strong>观测模型：</strong> 我们观测到带噪声的图像 $I_{\text{obs}}$，其与 PDE 的解 $U_{\text{PDE}}(g)$ 有关。</li>
+<li><strong>贝叶斯优化：</strong> 我们通过最大化边缘似然来优化 GP $g(\mathbf{x})$ 的超参数 $\theta_g$。
+$$
+p(I_{\text{obs}} | \theta_g) = \int p(I_{\text{obs}} | g) p(g | \theta_g) dg
+$$
+由于这个积分通常无法解析求解，需要依赖 MCMC（马尔可夫链蒙特卡洛）或近似推断方法（如变分推断）来推断参数场 $g(\mathbf{x})$ 的后验分布 $p(g | I_{\text{obs}})$.</li>
+</ol>
+<p><strong>结果：</strong> 推断结果是 $g(\mathbf{x})$ 的一个<strong>后验分布</strong>，这意味着我们获得了：</p>
+<ul>
+<li><strong>后验均值 $\mathbb{E}[g(\mathbf{x})]$：</strong> 最佳的空间变化参数场。</li>
+<li><strong>后验方差 $\text{Var}[g(\mathbf{x})]$：</strong> 参数场估计的不确定性。例如，在平坦区域，我们可能对 $g(\mathbf{x})$ 更有信心（方差低），而在高纹理区域，不确定性可能更高。</li>
+</ul>
+<hr />
+<h2 id="103-pigp-pde">10.3 PIGP 核心：复合核与 PDE 残差约束</h2>
+<p>PIGP 的核心在于构建一个扩展的高斯过程，其协方差矩阵同时包含数据观测和物理约束。</p>
+<h3 id="1031-gp">10.3.1 线性算子下的 GP 变换</h3>
+<p>如果 $u(\mathbf{x}) \sim \mathcal{GP}(m(\mathbf{x}), k(\mathbf{x}, \mathbf{x}'))$，并且 $\mathcal{L}$ 是一个线性微分算子（如 $\nabla^2$），那么 $v = \mathcal{L}(u)$ 仍然是一个高斯过程。</p>
+<p><strong>关键性质：</strong> $u$ 和 $v$ 之间的协方差可以通过对基础核函数 $k$ 求导得到：
+$$
+\text{Cov}[u(\mathbf{x}), v(\mathbf{x}')] = \text{Cov}[u(\mathbf{x}), \mathcal{L}(u(\mathbf{x}'))] = \mathcal{L}_{\mathbf{x}'} [k(\mathbf{x}, \mathbf{x}')]
+$$
+其中 $\mathcal{L}_{\mathbf{x}'}$ 表示算子作用于核函数的第二个变量 $\mathbf{x}'$。</p>
+<h3 id="1032-k_textext">10.3.2 构造复合协方差矩阵 $K_{\text{ext}}$</h3>
+<p>假设我们有 $N_D$ 个数据点 $\mathbf{X}_D$ 和 $N_P$ 个物理约束点 $\mathbf{X}_P$。我们定义扩展的函数向量 $\mathbf{U}_{\text{ext}}$：
+$$
+\mathbf{U}_{\text{ext}} = \begin{pmatrix} u(\mathbf{X}_D) \\ \mathcal{L}(u(\mathbf{X}_P)) \end{pmatrix}
+$$
+其联合协方差矩阵 $K_{\text{ext}}$ 可以分解为四个块：</p>
+<p>$$
+K_{\text{ext}} = \begin{pmatrix} K_{D, D} &amp; K_{D, P} \\ K_{P, D} &amp; K_{P, P} \end{pmatrix}
+$$</p>
+<ol>
+<li><strong>$K_{D, D}$ (数据-数据)：</strong> 传统的 GP 协方差矩阵。 $K_{D, D}[i, j] = k(\mathbf{x}_i, \mathbf{x}_j)$.</li>
+<li>
+<p><strong>$K_{D, P}$ (数据-物理)：</strong> 数据点 $u$ 与残差 $\mathcal{L}(u)$ 之间的协方差。
+    $$
+K_{D, P}[i, j] = \text{Cov}[u(\mathbf{x}_i), \mathcal{L}(u(\mathbf{x}_j))] = \mathcal{L}_{\mathbf{x}_j} [k(\mathbf{x}_i, \mathbf{x}_j)]
+$$</p>
+</li>
+<li>
+<p><strong>$K_{P, D}$ (物理-数据)：</strong> $K_{P, D} = K_{D, P}^T$.</p>
+</li>
+<li><strong>$K_{P, P}$ (物理-物理)：</strong> 残差 $\mathcal{L}(u)$ 与 $\mathcal{L}(u)$ 之间的协方差。
+    $$
+K_{P, P}[i, j] = \text{Cov}[\mathcal{L}(u(\mathbf{x}_i)), \mathcal{L}(u(\mathbf{x}_j))] = \mathcal{L}_{\mathbf{x}_i} \mathcal{L}_{\mathbf{x}_j} [k(\mathbf{x}_i, \mathbf{x}_j)]
+$$</li>
+</ol>
+<p>通过将观测噪声和残差噪声加入对角线，然后进行标准 GP 推断，后验分布 $p(u^* | \mathbf{U}_{\text{ext}})$ 就会被强制满足 $\mathcal{L}(u) \approx 0$ 的约束。</p>
+<blockquote>
+<p><strong>Rule-of-Thumb 10.2 (PIGP 核选择):</strong> 当 PDE 涉及 $M$ 阶微分时，为保证 $K_{P, P}$ 块的 $M$ 阶混合导数存在且平滑，必须选用至少 $2M$ 阶均方可微的核函数。对于大多数图像 PDE (涉及二阶导数 $M=2$)，RBF 核是安全且常用的选择。</p>
+</blockquote>
+<hr />
+<h2 id="104-pde">10.4 PDE 模型校准与不确定性量化</h2>
+<h3 id="1041-model-calibration">10.4.1 模型校准 (Model Calibration)</h3>
+<p>模型校准是指评估模型预测的概率与实际结果发生的频率是否一致。PIGP 不仅给出预测均值，更重要的是给出预测方，允许我们进行校准。</p>
+<p>在计算机视觉中，尤其是在三维重建、光流或深度估计任务中，模型往往在物体边界、遮挡区域或反射区域失败。</p>
+<ul>
+<li><strong>PIGP 的作用：</strong> PIGP 的高预测方差区域准确地指出了模型（或底层 PDE 约束）失效的地方。例如，在使用 Poisson 方程进行图像修复时（第 8 章），遮挡区域的方差会急剧升高，这比确定性解提供的单一插值结果更有价值。</li>
+</ul>
+<h3 id="1042-uq">10.4.2 案例：光流估计中的 UQ</h3>
+<p>传统的基于变分法的光流估计（如 Horn-Schunck 或 Lucas-Kanade）通过最小化一个能量泛函 $E(u, v)$ 来求解速度场 $(u, v)$，得到确定的解。</p>
+<p>如果我们将光流场 $(u, v)$ 建模为多输出 GP（第 7 章），并使用光流约束 PDE（如亮度守恒约束和平滑约束）作为 PIGP 的残差，我们可以得到：</p>
+<ol>
+<li><strong>均值流场 $(\mathbb{E}[u], \mathbb{E}[v])$：</strong> 最佳估计。</li>
+<li><strong>协方差场：</strong> 描述速度估计的不确定性。在物体边缘、运动模糊或遮挡处，协方差矩阵的特征值会增大，提供了一个量化的<strong>运动估计置信度地图</strong>。</li>
+</ol>
+<hr />
+<h2 id="105-gp">10.5 GP 驱动的自适应扩散 / 正则化</h2>
+<p>传统的 PDE 正则化（如第 4、5 章）依赖于固定的函数形式，例如 $g(|\nabla I|)$ 或 $\lambda(I)$。GP 驱动的方法通过数据来学习最优的正则化策略。</p>
+<h3 id="1051">10.5.1 从启发式到学习型</h3>
+<p>我们将正则化参数 $\lambda$ 视为一个函数，该函数依赖于图像的局部统计量（特征）$\mathbf{f}(\mathbf{x})$：
+$$
+\lambda(\mathbf{x}) = f_{\text{GP}}(\mathbf{f}(\mathbf{x}))
+$$
+我们希望找到 GP $f_{\text{GP}}$ 的超参数 $\theta$（核长度尺度、方差），使得将 $\lambda(\mathbf{x})$ 代入变分模型 $E(u)$ 后，最小化得到的解 $u^*$ 能够最好地匹配目标图像 $I_{\text{target}}$：
+$$
+\theta^* = \arg \min_{\theta} | u_{\text{PDE}}(I_{\text{noisy}}, \lambda_{\text{GP}}(\mathbf{f}(\mathbf{x}) ; \theta)) - I_{\text{target}} |^2
+$$</p>
+<h3 id="1052">10.5.2 特征设计与映射</h3>
+<p>在实际应用中，特征 $\mathbf{f}(\mathbf{x})$ 可以是：</p>
+<ol>
+<li><strong>低维特征：</strong> 像素强度、局部梯度模长、局部拉普拉斯值。</li>
+<li><strong>高维特征：</strong> 通过预训练的 CNN（如 VGG 或 ResNet）从局部图像块提取的深度嵌入。</li>
+</ol>
+<p>GP 的作用是将这些特征映射到一个平滑且一致的正则化权重场 $\lambda(\mathbf{x})$，这比在原始像素空间上直接建模 $\lambda(\mathbf{x})$ 更具鲁棒性。</p>
+<hr />
+<h2 id="106-dl-pigp">10.6 与深度学习的结合：DL-PIGP 混合模型</h2>
+<p>在处理大规模图像数据时，纯 GP 模型的计算瓶颈非常突出。结合深度学习可以利用其高效的特征提取和计算并行性。</p>
+<h3 id="1061-gp">10.6.1 深度核与特征空间 GP</h3>
+<p>深度核模型 (Deep Kernel Learning, DKL) 利用 CNN $\phi(\cdot)$ 来定义 GP 的输入空间，从而将欧氏距离转化为语义距离。</p>
+<p><strong>结构：</strong>
+$$
+k(\mathbf{x}_i, \mathbf{x}_j) = k_{\text{RBF}}(\phi_{\text{CNN}}(\mathbf{x}_i), \phi_{\text{CNN}}(\mathbf{x}_j))
+$$
+其中，$\mathbf{x}_i, \mathbf{x}_j$ 是图像坐标或像素值，$\phi_{\text{CNN}}$ 是 CNN 的输出嵌入。</p>
+<ul>
+<li><strong>视觉应用：</strong> 在图像补全 (inpainting) 中，DL 可以学习哪些局部块是相似的（即 $\phi(\mathbf{x}_i) \approx \phi(\mathbf{x}_j)$），GP 利用这个相似性来推断缺失区域的像素值。</li>
+</ul>
+<h3 id="1062-pde">10.6.2 深度 PDE 网络与概率约束</h3>
+<p><strong>物理信息神经网络 (PINN)</strong> 是利用神经网络作为 PDE 求解器的框架，它通过损失函数来约束 PDE 残差。PIGP 可以被视为 PINN 的贝叶斯版本。</p>
+<ul>
+<li>
+<p><strong>混合架构：</strong> 我们可以使用 DL 网络 $u_{\text{NN}}(\mathbf{x}, \theta)$ 作为 PIGP 的<strong>先验均值</strong>。
+    $$
+u(\mathbf{x}) \sim \mathcal{GP}(u_{\text{NN}}(\mathbf{x}, \theta_{\text{NN}}), k(\mathbf{x}, \mathbf{x}'))
+$$
+    DL 负责处理图像的高频信息和初始预测，而 GP 则负责：</p>
+<ol>
+<li>提供平滑的修正（基于核函数）。</li>
+<li>量化 $u_{\text{NN}}$ 预测的不确定性。</li>
+<li>确保最终解在全局上满足 PDE 约束。</li>
+</ol>
+</li>
+</ul>
+<p><strong>优势：</strong> 这种混合模型避免了从零开始求解 PDE 的复杂性，同时保持了贝叶斯框架的优势。</p>
+<hr />
+<h2 id="107">10.7 工程实战：计算优化与大规模应用</h2>
+<p>在大规模计算机视觉应用中，图像像素数 $N$ 通常高达 $10^5$ 到 $10^6$。纯 PIGP 的 $O(N^3)$ 复杂度是不可接受的。</p>
+<h3 id="1071-sparse-gps">10.7.1 稀疏高斯过程（Sparse GPs）</h3>
+<p>这是 PIGP 应用于 CV 的核心技术。目标是找到一小组<strong>伪输入点（Inducing Points, $\mathbf{Z}$）</strong>，它们能够代表整个数据集的信息。</p>
+<p>$$
+p(u | D) \approx p(u | \mathbf{f}_{\mathbf{Z}})
+$$</p>
+<p>常见的稀疏化技术包括：</p>
+<ol>
+<li><strong>DTC (Deterministic Training Conditional):</strong> 简化协方差矩阵的计算。</li>
+<li><strong>FITC (Fully Independent Training Conditional):</strong> 更精确的近似，假设观测数据之间只通过伪输入点相关。</li>
+<li><strong>变分稀疏 GP (VGP):</strong> 使用变分推断来优化伪输入点的超参数，提供更灵活的近似推断。</li>
+</ol>
+<blockquote>
+<p><strong>Rule-of-Thumb 10.3 (PIGP 缩放):</strong> 对于 $N &gt; 10^4$ 的视觉任务，必须使用稀疏高斯过程。伪输入点的数量 $M$ (通常 $M \sim 1000$ 到 $5000$) 决定了计算复杂度 $O(NM^2)$ 或 $O(M^3)$，远低于 $O(N^3)$。</p>
+</blockquote>
+<h3 id="1072-pigp">10.7.2 分块近似与局部 PIGP</h3>
+<p>对于超高分辨率图像，即使稀疏 GP 也不够快。可以采用<strong>局部 PIGP</strong> 策略：</p>
+<ul>
+<li>将图像分割成重叠的小块（Patches）。</li>
+<li>在每个 Patch 上独立应用 PIGP 推断，利用 GPU 并行计算。</li>
+<li>使用加权平均或拼接技术将局部结果合并，处理重叠区域的平滑性。这种方法牺牲了全局的 $O(N^3)$ 严格推断，换取了 $O(N_{\text{patch}} \cdot N^3_{\text{sub}})$ 的可扩展性。</li>
+</ul>
+<hr />
+<h2 id="_2">本章小结</h2>
+<p>本章详细介绍了 PDE 与 GP 结合的强大框架：物理约束高斯过程 (PIGP)。PIGP 利用 PDE 的结构化先验和 GP 的概率推断，实现了数据驱动的参数学习和不确定性量化。通过构建复合协方差矩阵，我们将微分约束转化为方差约束。在实际应用中，通过稀疏化技术和深度学习的集成，PIGP 能够解决大规模计算机视觉中的稀疏数据和模型不确定性问题。</p>
+<h3 id="_3">关键概念与公式总结</h3>
+<p>| 概念 | 公式 / 描述 |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">公式 / 描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>结构化先验</strong></td>
+<td style="text-align: left;">PDE $\mathcal{L}(u)=0$ 作为 GP 的强约束。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>复合协方差</strong></td>
+<td style="text-align: left;">$K_{D, P}[i, j] = \mathcal{L}_{\mathbf{x}_j} [k(\mathbf{x}_i, \mathbf{x}_j)]$</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PIGP 目标</strong></td>
+<td style="text-align: left;">最小化数据观测误差的同时，最小化 $\mathcal{L}(u)$ 的残差。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>参数场 GP</strong></td>
+<td style="text-align: left;">$\alpha(\mathbf{x}) \sim \mathcal{GP}$，通过边缘似然推断 $\alpha(\mathbf{x})$ 的后验分布。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>稀疏化</strong></td>
+<td style="text-align: left;">采用 DTC/FITC 或 VGP 减少 $O(N^3)$ 复杂度，使其在 $N &gt; 10^4$ 时可行。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li><strong>导数计算的数值误差：</strong> 虽然理论上 GP 核函数是连续可微的，但在实际实现 $K_{P, P}$ 时，必须精确地计算核函数的符号导数。如果依赖于数值差分逼近来算 $K$ 中的导数项，将引入大量噪声和不稳定性，尤其是在高阶导数中。<ul>
+<li><strong>纠正方法：</strong> 始终使用符号计算工具（如 SymPy, JAX 的自动微分，或 GPyTorch 的内置核函数导数）来解析计算复合核矩阵的元素。</li>
+</ul>
+</li>
+<li><strong>物理约束点的过度集中：</strong> 如果物理约束点 $\mathbf{X}_P$ 仅集中在边界或某个小区域，而 PDE 是定义在整个域上的，模型可能在该区域得到精确解，但在 $\mathbf{X}_P$ 稀疏的区域，PDE 约束会减弱，导致解的不确定性过高或不满足物理定律。<ul>
+<li><strong>纠正方法：</strong> 使用准随机序列（如 Sobol/Halton）生成 $\mathbf{X}_P$ 以均匀覆盖整个域，确保物理约束在所有地方都发挥作用。</li>
+</ul>
+</li>
+<li><strong>非线性 PDE 的处理：</strong> PIGP 框架在数学上严格依赖于 $\mathcal{L}$ 是一个线性算子。如果 PDE 是非线性的（如第 4 章的 Perona–Malik），直接应用复合核公式是不正确的。<ul>
+<li><strong>纠正方法：</strong> 必须用迭代线性化或近似方法。例如，在每一步迭代中，将非线性项视为一个已知的、确定的输入，从而将非线性 PDE 转化为一个近似的线性 PDE。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="_4">习题与参考答案（答案折叠）</h2>
+<h3 id="_5">基础题</h3>
+<p><strong>10.1 PIGP 复合核的协方差推导</strong></p>
+<p>假设 $u(\mathbf{x})$ 是一个 RBF GP，且 PDE 约束是 Poisson 方程 $\mathcal{L}(u) = \Delta u = 0$。如果 $\mathbf{x}_i$ 是一个数据点，$\mathbf{x}_j$ 是一个物理约束点。请写出 $K_{D, P}[i, j] = \text{Cov}[u(\mathbf{x}_i), \Delta u(\mathbf{x}_j)]$ 的计算步骤，并解释其中用到的数学原理。</p>
+<p><strong>Hint:</strong> $\text{Cov}[u_1, \mathcal{L}(u_2)] = \mathcal{L}_{u_2} [\text{Cov}(u_1, u_2)]$。</p>
+<details>
+<summary>参考答案 10.1</summary>
+<p>设 RBF 核 $k(\mathbf{x}_i, \mathbf{x}_j) = \sigma^2 \exp(-\frac{|\mathbf{x}_i - \mathbf{x}_j|^2}{2l^2})$，其中 $l$ 是长度尺度。
+我们要计算 $K_{D, P}[i, j] = \Delta_{\mathbf{x}_j} [k(\mathbf{x}_i, \mathbf{x}_j)]$。</p>
+<ol>
+<li><strong>数学原理</strong> 基于高斯过程的线性变换性质，$\Delta u$ 仍然是高斯过程，且其与 $u$ 的协方差是通过对核函数求导得到的。</li>
+<li><strong>计算步骤 (一维简化示例)：</strong> 设 $d=1$，$\Delta = \frac{d^2}{dx_j^2}$。
+$$
+\frac{d}{dx_j} k(x_i, x_j) = k(x_i, x_j) \cdot \frac{(x_i - x_j)}{l^2}
+$$
+继续求二阶导数 $\frac{d^2}{dx_j^2} k(x_i, x_j)$，最终结果是原始核函数乘以一个依赖于距离的复杂因子。
+$$
+K_{D, P}[i, j] = k(\mathbf{x}_i, \mathbf{x}_j) \cdot \left(\frac{|\mathbf{x}_i - \mathbf{x}_j|^2}{l^4} - \frac{D}{l^2}\right)
+$$
+其中 $D$ 是空间的维度。</li>
+</ol>
+</details>
+<p><strong>10.2 PDE 参数场的不确定性意义</strong></p>
+<p>在对扩散方程的扩散系数 $g(\mathbf{x})$ 进行 GP 贝叶斯估计后，我们发现图像中边缘区域 $E$ 的 $g(\mathbf{x})$ 后验方差高于平坦区域 $F$。这在视觉处理上意味着什么？</p>
+<p><strong>Hint:</strong> 方差代表我们对参数估计的可信度。</p>
+<details>
+<summary>参考答案 10.2</summary>
+<p>这意味着模型对边缘区域 $E$ 的最优扩散系数的估计<strong>不确定性更高</strong>（可信度低）。
+在平坦区域 $F$，最优扩散系数通常是最大值，确保强力平滑，因此 GP 对 $g(\mathbf{x})$ 的估计很自信。
+但在边缘区域 $E$，为了避免模糊边缘，扩散系数 $g(\mathbf{x})$ 必须快速下降到接近零的值。由于边缘的定义和位置对噪声非常敏感，模型很难精确确定 $g(\mathbf{x})$ 的确切衰减函数，因此后验方差更高，反映了模型对边缘保持参数的敏感性和不确定性。</p>
+</details>
+<p><strong>10.3 局部 PIGP 的优势与挑战</strong></p>
+<p>为什么在处理大型图像时，采用<strong>局部 PIGP</strong>（将图像分块处理）比使用全局稀疏 GP 更加具有工程可行性？</p>
+<p><strong>Hint:</strong> 考虑并行性和近似误差的分布。</p>
+<details>
+<summary>参考答案 10.3</summary>
+<p><strong>优势：</strong></p>
+<ol>
+<li><strong>并行性：</strong> 局部 PIGP 将一个大规模的 $O(N^3)$ 问题分解为多个小规模的 $O(N_{\text{sub}}^3)$ 问题，可以完全在 GPU 上并行处，大幅提高速度。</li>
+<li><strong>内存效率：</strong> 每个局部块所需的协方差矩阵更小，避免了存储和操作巨大的全局矩阵。</li>
+</ol>
+<p><strong>挑战：</strong></p>
+<ol>
+<li><strong>全局平滑度损失：</strong> 局部 PIGP 引入了分块边界上的误差，可能导致全局解在拼接处不连续或不满足 PDE 约束。</li>
+<li><strong>冗余计算：</strong> 为了确保平滑拼接，块之间需要重叠，导致计算有一定冗余。</li>
+</ol>
+</details>
+<h3 id="_6">挑战题与开放性思考</h3>
+<p><strong>10.4 挑战：非线性 PDE 的近似推断</strong></p>
+<p>对于非线性 PDE 约束 $\mathcal{L}(u) = 0$（例如 $u_t + u u_x = 0$），传统的 PIGP 框架不再适用。请概述一种可行的近似策略（例如，迭代或变分）来将非线性约束纳入 GP 推断。</p>
+<p><strong>Hint:</strong> 线性化是处理非线性的常用手段。</p>
+<details>
+<summary>参考答案 10.4</summary>
+<p>常用的方法是<strong>迭代线性化</strong>（类似于牛顿法或高斯-牛顿法）。</p>
+<ol>
+<li><strong>初始猜测：</strong> 首先，从数据点和简单的先验中得到函数 $u$ 的初始均值 $\mu^{(0)}$ 和协方差 $\Sigma^{(0)}$。</li>
+<li>
+<p><strong>线性化步骤：</strong> 在第 $k$ 步，将非线性算子 $\mathcal{L}(u)$ 在当前的均值解 $\mu^{(k-1)}$ 附近进行泰勒展开，得到一个线性算子 $\mathcal{L}_{\text{lin}}^{(k)}$：
+$$
+\mathcal{L}(u) \approx \mathcal{L}(\mu^{(k-1)}) + \mathcal{L}'(\mu^{(k-1)}) (u - \mu^{(k-1)}) = \mathcal{L}_{\text{lin}}^{(k)}(u) + C^{(k)}
+$$</p>
+</li>
+<li>
+<p><strong>PIGP 求解：</strong> 使用线性化的算子 $\mathcal{L}_{\text{lin}}^{(k)}$ 和修正项 $C^{(k)}$ 构建 PIGP 的复合核矩阵，求解 GP 的后验分布，得到新的均值 $\mu^{(k)}$ 和协方差 $\Sigma^{(k)}$。</p>
+</li>
+<li><strong>迭代：</strong> 重复步骤 2 和 3 直到均值收敛。
+这种方法将复杂的非线性 PIGP 问题转化为一系列可解的线性 PIGP 问题。</li>
+</ol>
+</details>
+<p><strong>10.5 挑战：深度核的推断开销</strong></p>
+<p>如果采用深度核模型 (DKL) $k_{\text{Deep}}(\mathbf{x}_i, \mathbf{x}_j)$，其中 CNN $\phi(\cdot)$ 的参数 $\theta_{\text{CNN}}$ 与 GP 的超参数 $\theta_{\text{GP}}$ 同时训练。请讨论这种联合优化对计算复杂度和训练稳定性的影响。</p>
+<p><strong>Hint:</strong> 考虑边缘似然的计算和梯度的反向传播。</p>
+<details>
+<summary>参考答案 10.5</summary>
+<p><strong>计算复杂度的影响：</strong></p>
+<ol>
+<li><strong>$O(N^3)$ 瓶颈仍然存在：</strong> 即使 CNN 能够快速计算特征，计算 GP 边缘似然仍然需要对协方差矩阵 $K$ 求逆，其复杂度仍是 $O(N^3)$（或稀疏近似下的 $O(NM^2)$）。这使得训练批次大小受到严格限制。</li>
+<li><strong>梯度计算：</strong> 优化 $\theta_{\text{CNN}}$ 需要通过 GP 推断过程（特别是 $K^{-1}$ 的计算）进行反向传播。这涉及到矩阵求逆的梯度，计算开销巨大。</li>
+</ol>
+<p><strong>训练稳定性的影响：</strong></p>
+<ol>
+<li><strong>复杂的损失面：</strong> 联合优化 GP 和 NN 的超参数，使得边缘似然目标函数变得高度非凸且复杂。</li>
+<li><strong>敏感性：</strong> CNN 的微小变化可能导致协方差矩阵 $K$ 发生剧烈变化，从而影响 $K^{-1}$ 的数值稳定性，导致训练过程容易发散。通常需要精细初始化和慢速学习率。</li>
+</ol>
+</details>
+<p><strong>10.6 开放性思考：PIGP 在目标跟踪中的应用</strong></p>
+<p>考虑一个目标跟踪任务，我们使用 PDE (如对流方程) 来建模目标的运动趋势，并使用稀疏的 LiDAR 或相机数据作为观测。描述如何使用 PIGP 框架来量化目标的未来轨迹不确定性。</p>
+<p><strong>Hint:</strong> 轨迹是一个时空函数，需要时空 PIGP。</p>
+<details>
+<summary>参考答案 10.6</summary>
+<ol>
+<li><strong>模型定义：</strong> 将目标的轨迹函数 $\mathbf{p}(t)$ 建模为时空高斯过程 $\mathcal{GP}$。</li>
+<li><strong>数据约束 (LiDAR/Camera)：</strong> 观测数据 $\mathbf{D}$ 提供在特定时间点 $t_i$ 的稀疏位置测量 $\mathbf{p}(t_i)$，这些是标准 GP 的数据观测。</li>
+<li><strong>物理约束 (PDE)：</strong> 使用对流方程（或更复杂的运动学模型）作为约束，例如 $\frac{d\mathbf{p}}{dt} = \mathbf{v}$，其中 $\mathbf{v}$ 是速度场。我们将 $\mathcal{L}(\mathbf{p}) = \frac{d\mathbf{p}}{dt} - \mathbf{v}_{\text{prior}}=0$ 作为 PIGP 的残约束。</li>
+<li><strong>不确定性量化：</strong> 通过 PIGP 推断，我们获得 $\mathbf{p}(t)$ 的后验分布。<ul>
+<li><strong>均值 $\mathbb{E}[\mathbf{p}(t)]$：</strong> 预测目标的最佳未来轨迹。</li>
+<li><strong>方差 $\text{Var}[\mathbf{p}(t)]$：</strong> 在预测时间 $t$ 上的方差会随着时间步长增加而增大，形成一个不断扩展的<strong>不确定性椭圆</strong>。这个椭圆准确地量化了在给定运动约束下，目标在未来某个时刻的可能位置范围，这对于自动驾驶的规划模块至关重要。</li>
+</ul>
+</li>
+</ol>
+</details>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter9.html" class="nav-link prev">← 第 9 章 时空高斯过程与运动估计 / 跟踪 — [chapter9.md](chapter9.md)</a><a href="chapter11.html" class="nav-link next">第 11 章 工程实战与项目指南 — [chapter11.md](chapter11.md) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
